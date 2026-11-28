@@ -41,16 +41,18 @@ export default function AdminPage() {
   if (!token) {
     return (
       <div className="page">
-        <section className="panel" style={{ maxWidth: 560, margin: '0 auto' }}>
-          <div className="eyebrow">Yönetim</div>
-          <h1>Panel Girişi</h1>
-          <p className="lead">Proje ve mesaj yönetimi. Bu alan yerel Express/MySQL sunucusu ile çalışır.</p>
-          <form className="form" onSubmit={login} style={{ marginTop: 24 }}>
-            <input className="input" value={creds.username} onChange={e=>setCreds({...creds, username:e.target.value})} placeholder="Kullanıcı adı" />
-            <input className="input" type="password" value={creds.password} onChange={e=>setCreds({...creds, password:e.target.value})} placeholder="Şifre" />
-            <button className="btn primary" type="submit"><Lock size={16}/> Giriş Yap</button>
-            {status && <small className="helper">{status}</small>}
-          </form>
+        <section className="section">
+          <div className="panel panel-pad" style={{ maxWidth: 560, margin: '0 auto' }}>
+            <div className="eyebrow">Yönetim</div>
+            <h1 style={{ fontSize: 'clamp(2rem,5vw,3.5rem)' }}>Panel Girişi</h1>
+            <p className="lead">Proje ve mesaj yönetimi. Bu alan yerel Express/MySQL sunucusu ile çalışır.</p>
+            <form className="form" onSubmit={login} style={{ marginTop: 24 }}>
+              <input className="input" value={creds.username} onChange={e=>setCreds({...creds, username:e.target.value})} placeholder="Kullanıcı adı" />
+              <input className="input" type="password" value={creds.password} onChange={e=>setCreds({...creds, password:e.target.value})} placeholder="Şifre" />
+              <button className="btn primary" type="submit"><Lock size={16}/> Giriş Yap</button>
+              {status && <small className="helper">{status}</small>}
+            </form>
+          </div>
         </section>
       </div>
     );
@@ -58,46 +60,46 @@ export default function AdminPage() {
 
   return (
     <div className="page">
-      <section className="panel">
+      <section className="section">
         <div className="section-head">
           <div><div className="eyebrow">Yönetim</div><h2>Panel</h2></div>
           <button className="btn" onClick={logout}><LogOut size={16}/> Çıkış</button>
         </div>
-        {status && <small className="helper">{status}</small>}
-      </section>
-      <section className="admin-grid">
-        <div className="panel">
-          <h3 style={{ marginBottom: 16 }}><Plus size={16} style={{verticalAlign:'-2px'}}/> Proje Ekle / Düzenle</h3>
-          <form className="form" onSubmit={save}>
-            <input className="input" placeholder="Başlık" value={form.title} onChange={e=>setForm({...form,title:e.target.value})} required />
-            <input className="input" placeholder="Tür" value={form.type} onChange={e=>setForm({...form,type:e.target.value})} />
-            <input className="input" placeholder="Yıl" value={form.year} onChange={e=>setForm({...form,year:e.target.value})} />
-            <input className="input" placeholder="Stack (virgülle)" value={form.stack} onChange={e=>setForm({...form,stack:e.target.value})} />
-            <input className="input" placeholder="URL" value={form.project_url} onChange={e=>setForm({...form,project_url:e.target.value})} />
-            <textarea className="input" rows="4" placeholder="Açıklama" value={form.description} onChange={e=>setForm({...form,description:e.target.value})} />
-            <button className="btn primary" type="submit"><Save size={16}/> Kaydet</button>
-          </form>
-        </div>
-        <div className="panel">
-          <h3 style={{ marginBottom: 16 }}>Projeler ({projects.length})</h3>
-          <div className="list" style={{ maxHeight: 320, overflow: 'auto' }}>
-            {projects.map(p => (
-              <div key={p.id} className="list-item" style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'center' }}>
-                <div><strong>{p.title}</strong><div className="muted" style={{fontSize:'.8rem'}}>{p.type} • {p.year}</div></div>
-                <div style={{display:'flex',gap:8}}>
-                  <button className="btn" style={{padding:'8px 10px'}} onClick={()=>setForm({id:p.id,title:p.title,type:p.type,year:p.year,description:p.description||'',stack:(p.stack||[]).join(', '),project_url:p.project_url||'',featured:p.featured?1:0})}>Düzenle</button>
-                  <button className="btn" style={{padding:'8px 10px'}} onClick={()=>remove(p.id)}><Trash2 size={14}/></button>
-                </div>
-              </div>
-            ))}
-            {!projects.length && <div className="muted">Proje yok veya API erişilemiyor.</div>}
+        {status && <small className="helper" style={{ display: 'block', marginBottom: 16 }}>{status}</small>}
+        <div className="admin-grid">
+          <div className="panel panel-pad">
+            <h3 style={{ marginBottom: 16 }}><Plus size={16} style={{verticalAlign:'-2px'}}/> Proje Ekle / Düzenle</h3>
+            <form className="form" onSubmit={save}>
+              <input className="input" placeholder="Başlık" value={form.title} onChange={e=>setForm({...form,title:e.target.value})} required />
+              <input className="input" placeholder="Tür" value={form.type} onChange={e=>setForm({...form,type:e.target.value})} />
+              <input className="input" placeholder="Yıl" value={form.year} onChange={e=>setForm({...form,year:e.target.value})} />
+              <input className="input" placeholder="Stack (virgülle)" value={form.stack} onChange={e=>setForm({...form,stack:e.target.value})} />
+              <input className="input" placeholder="URL" value={form.project_url} onChange={e=>setForm({...form,project_url:e.target.value})} />
+              <textarea className="input" rows="4" placeholder="Açıklama" value={form.description} onChange={e=>setForm({...form,description:e.target.value})} />
+              <button className="btn primary" type="submit"><Save size={16}/> Kaydet</button>
+            </form>
           </div>
-          <h3 style={{ margin: '24px 0 16px' }}>Mesajlar ({messages.length})</h3>
-          <div className="list" style={{ maxHeight: 240, overflow: 'auto' }}>
-            {messages.map(m => (
-              <div key={m.id} className="list-item"><strong>{m.full_name}</strong> <span className="muted">— {m.email || 'e-posta yok'}</span><div className="muted" style={{ marginTop: 6, fontSize:'.88rem' }}>{m.message}</div></div>
-            ))}
-            {!messages.length && <div className="muted">Mesaj yok.</div>}
+          <div className="panel panel-pad">
+            <h3 style={{ marginBottom: 16 }}>Projeler ({projects.length})</h3>
+            <div className="list" style={{ maxHeight: 320, overflow: 'auto' }}>
+              {projects.map(p => (
+                <div key={p.id} className="list-item" style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'center' }}>
+                  <div><strong>{p.title}</strong><div className="muted" style={{fontSize:'.8rem'}}>{p.type} • {p.year}</div></div>
+                  <div style={{display:'flex',gap:8}}>
+                    <button className="btn" style={{padding:'8px 10px'}} onClick={()=>setForm({id:p.id,title:p.title,type:p.type,year:p.year,description:p.description||'',stack:(p.stack||[]).join(', '),project_url:p.project_url||'',featured:p.featured?1:0})}>Düzenle</button>
+                    <button className="btn" style={{padding:'8px 10px'}} onClick={()=>remove(p.id)}><Trash2 size={14}/></button>
+                  </div>
+                </div>
+              ))}
+              {!projects.length && <div className="muted">Proje yok veya API erişilemiyor.</div>}
+            </div>
+            <h3 style={{ margin: '24px 0 16px' }}>Mesajlar ({messages.length})</h3>
+            <div className="list" style={{ maxHeight: 240, overflow: 'auto' }}>
+              {messages.map(m => (
+                <div key={m.id} className="list-item"><strong>{m.full_name}</strong> <span className="muted">— {m.email || 'e-posta yok'}</span><div className="muted" style={{ marginTop: 6, fontSize:'.88rem' }}>{m.message}</div></div>
+              ))}
+              {!messages.length && <div className="muted">Mesaj yok.</div>}
+            </div>
           </div>
         </div>
       </section>

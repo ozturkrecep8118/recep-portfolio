@@ -3,15 +3,15 @@ import { Bot, Play, RefreshCw, Send, Wand2 } from 'lucide-react';
 import { profile } from '../data/profile';
 
 const defaultCode = `<style>
-  body { font-family: system-ui; background: #0A0A0B; color: #f5f7fa; display:grid; place-items:center; height:100vh; margin:0; }
-  .card { padding: 40px; border-radius: 24px; background: #181A1F; border:1px solid rgba(255,255,255,.1); text-align:center; }
-  h1 { color: #C8F542; margin:0 0 8px; font-size: 2.5rem; }
-  button { margin-top:20px; padding:12px 24px; border:0; border-radius:12px; background:#C8F542; color:#0A0A0B; font-weight:700; cursor:pointer; }
+  body { font-family: system-ui; background: #0B0C0F; color: #f3f5f7; display:grid; place-items:center; height:100vh; margin:0; }
+  .card { padding: 40px; border-radius: 24px; background: #151821; border:1px solid rgba(255,255,255,.08); text-align:center; }
+  h1 { color: #D5FF5F; margin:0 0 8px; font-size: 2.5rem; letter-spacing:-0.03em; }
+  button { margin-top:20px; padding:12px 24px; border:0; border-radius:12px; background:#D5FF5F; color:#0B0C0F; font-weight:700; cursor:pointer; }
 </style>
 <div class="card">
   <h1>Merhaba!</h1>
   <p>Recep'in laboratuvarında canlı kod yazıyorsun.</p>
-  <button onclick="this.textContent='Harika! 🚀'">Tıkla</button>
+  <button onclick="this.textContent='Harika!'">Tıkla</button>
 </div>`;
 
 function answer(question) {
@@ -42,11 +42,11 @@ export default function PlaygroundPage() {
 
   return (
     <div className="page">
-      <section className="panel">
+      <section className="section">
         <div className="eyebrow">Laboratuvar</div>
         <div className="section-head">
-          <div><h1>Canlı kod, <span className="gradient-text">canlı fikir.</span></h1></div>
-          <p>HTML/CSS/JS yaz, anında önizle. Sağlam bir fikir mi var? Hemen dene.</p>
+          <div><h1>Canlı kod,<br/><span className="gradient-text">canlı fikir.</span></h1></div>
+          <p>HTML, CSS ve JavaScript yaz; sonucu anında gör. Hızlı denemeler için ideal.</p>
         </div>
         <div className="playground">
           <div className="editor">
@@ -66,12 +66,12 @@ export default function PlaygroundPage() {
         </div>
       </section>
 
-      <section className="panel">
+      <section className="section" style={{ paddingTop: 0 }}>
         <div className="section-head">
           <div><div className="eyebrow">AI Asistan</div><h2>Recep AI</h2></div>
-          <p>Portfolyo verilerine dayalı yerel asistan. Deneyim, projeler, yetenekler hakkında sor.</p>
+          <p>Portfolyo verilerine dayalı yerel asistan. Deneyim, projeler ve yetenekler hakkında sor.</p>
         </div>
-        <div className="ai-box">
+        <div className="panel panel-pad ai-box">
           <div className="ai-log">
             {messages.map((m, i) => <div key={i} className={`msg ${m.role}`}>{m.role === 'bot' ? <><Bot size={14} style={{ display:'inline', marginRight:6, verticalAlign:'-2px' }}/>{m.text}</> : m.text}</div>)}
           </div>

@@ -21,22 +21,22 @@ export default function ContactPage() {
 
   return (
     <div className="page">
-      <section className="panel">
+      <section className="section">
         <div className="eyebrow">İletişim</div>
         <div className="section-head">
-          <div><h1>Bir fikir mi var? <span className="gradient-text">Konuşalım.</span></h1></div>
+          <div><h1>Bir fikir mi var?<br/><span className="gradient-text">Konuşalım.</span></h1></div>
           <p>Proje, iş birliği veya sadece merhaba demek için ulaşabilirsin.</p>
         </div>
         <div className="contact-grid">
           <div className="contact-list">
             <div className="contact-item"><Mail size={20} color="var(--accent)" /><div><strong>E-posta</strong><a href={`mailto:${profile.email}`}>{profile.email}</a></div></div>
-            <div className="contact-item"><Phone size={20} color="var(--accent2)" /><div><strong>Telefon</strong><a href="tel:+905345206939">{profile.phone}</a></div></div>
-            <div className="contact-item"><MapPin size={20} color="var(--warm)" /><div><strong>Konum</strong><span>{profile.location}</span></div></div>
-            <div className="contact-item"><Github size={20} /><div><strong>GitHub</strong><a href={profile.github} target="_blank" rel="noreferrer">ozturkrecep8118</a></div></div>
-            <div className="contact-item"><Linkedin size={20} color="#8BE9FF" /><div><strong>LinkedIn</strong><a href={profile.linkedin} target="_blank" rel="noreferrer">Profili Görüntüle</a></div></div>
+            <div className="contact-item"><Phone size={20} color="var(--accent)" /><div><strong>Telefon</strong><a href="tel:+905345206939">{profile.phone}</a></div></div>
+            <div className="contact-item"><MapPin size={20} color="var(--accent)" /><div><strong>Konum</strong><span>{profile.location}</span></div></div>
+            <div className="contact-item"><Github size={20} color="var(--accent)" /><div><strong>GitHub</strong><a href={profile.github} target="_blank" rel="noreferrer">ozturkrecep8118</a></div></div>
+            <div className="contact-item"><Linkedin size={20} color="var(--accent)" /><div><strong>LinkedIn</strong><a href={profile.linkedin} target="_blank" rel="noreferrer">Profili Görüntüle</a></div></div>
           </div>
-          <div className="card" style={{ padding: 28 }}>
-            <h3 style={{ marginBottom: 16 }}>Mesaj Gönder</h3>
+          <div className="panel panel-pad">
+            <h3 style={{ marginBottom: 20 }}>Mesaj Gönder</h3>
             <form className="form" onSubmit={submit}>
               <input className="input" name="fullName" placeholder="Ad Soyad" value={form.fullName} onChange={onChange} required />
               <input className="input" name="email" type="email" placeholder="E-posta" value={form.email} onChange={onChange} />
