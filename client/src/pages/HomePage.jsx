@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { ArrowRight, Terminal, ExternalLink } from 'lucide-react';
+import { ArrowRight, Terminal } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { profile, featuredProjects } from '../data/profile';
+import { projectSlug, domainOf } from '../lib/projects';
+import ProjectVisual, { ProjectLogo } from '../components/ProjectVisual';
 
 const fade = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [0.16,1,0.3,1] } } };
 const stagger = { show: { transition: { staggerChildren: .1 } } };
-function domainOf(url=''){ try { return new URL(url).hostname.replace('www.',''); } catch { return ''; } }
-
 function Counter({ value }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });
@@ -21,24 +21,6 @@ function Counter({ value }) {
     requestAnimationFrame(tick);
   }, [inView, num]);
   return <strong ref={ref}>{n}{suffix}</strong>;
-}
-function ProjectLogo({ p }) {
-  const [err, setErr] = useState(false);
-  const d = domainOf(p.url);
-  const src = d ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=64` : '';
-  const initials = (p.title||'?').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-  return <div className="project-logo">{!err && src ? <img src={src} alt="" loading="lazy" onError={()=>setErr(true)} /> : <div className="logo-fallback">{initials}</div>}</div>;
-}
-function ProjectThumb({ p }) {
-  const [err, setErr] = useState(false);
-  const img = p.url && p.url !== '#' ? `https://s.wordpress.com/mshots/v1/${encodeURIComponent(p.url)}?w=900` : '';
-  return (
-    <div className="thumb">
-      {!err && img ? <img src={img} alt={p.title} loading="lazy" onError={() => setErr(true)} /> : <div className="thumb-fallback">{'</>'}</div>}
-      <div className="thumb-overlay"></div>
-      <div className="thumb-badge">{domainOf(p.url) || p.type}</div>
-    </div>
-  );
 }
 
 export default function HomePage() {
@@ -133,11 +115,15 @@ export default function HomePage() {
           <Link className="btn" to="/projeler">Tüm Projeler</Link>
         </motion.div>
         <div className="projects-grid">
-          {featuredProjects.slice(0, 6).map((p) => (
+          {featuredProjects.slice(0, 6).map((p) => {
+            const slug = projectSlug(p);
+            return (
             <motion.article key={p.title} className="project-card" variants={fade}>
-              <ProjectThumb p={p} />
+              <Link to={`/projeler/${slug}`} className="thumb" aria-label={`${p.title} detayları`}>
+                <ProjectVisual project={p} />
+              </Link>
               <div className="head-row">
-                <ProjectLogo p={p} />
+                <ProjectLogo project={p} />
                 <div className="top" style={{flex:1}}>
                   <div><h3>{p.title}</h3><div className="muted">{domainOf(p.url)}</div></div>
                   <span className="year">{p.year}</span>
@@ -146,9 +132,9 @@ export default function HomePage() {
               <p>{p.desc}</p>
               <div className="tag-row">{p.stack.map((s) => <span key={s} className="tag">{s}</span>)}</div>
               <div className="meta-line"><span>{p.type}</span><span>{p.year}</span>{p.url && p.url!=='#' && <span>Canlı</span>}</div>
-              <a className="project-link" href={p.url} target="_blank" rel="noopener noreferrer">Siteyi Görüntüle <ExternalLink size={14} /></a>
+              <Link className="project-link" to={`/projeler/${slug}`}>Detayları Gör <ArrowRight size={14} /></Link>
             </motion.article>
-          ))}
+          );})}
         </div>
       </motion.section>
     </div>

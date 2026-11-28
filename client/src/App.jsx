@@ -5,6 +5,7 @@ import { Code2, FolderKanban, Gamepad2, Home, Mail, Menu, PanelsTopLeft, User, X
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ProjectsPage from './pages/ProjectsPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
 import PlaygroundPage from './pages/PlaygroundPage';
 import GamesPage from './pages/GamesPage';
 import ContactPage from './pages/ContactPage';
@@ -52,6 +53,7 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/hakkimda" element={<AboutPage />} />
               <Route path="/projeler" element={<ProjectsPage />} />
+              <Route path="/projeler/:slug" element={<ProjectDetailPage />} />
               <Route path="/playground" element={<PlaygroundPage />} />
               <Route path="/oyunlar" element={<GamesPage />} />
               <Route path="/iletisim" element={<ContactPage />} />
