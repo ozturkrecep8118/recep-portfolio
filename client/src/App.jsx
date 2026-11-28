@@ -9,15 +9,15 @@ import PlaygroundPage from './pages/PlaygroundPage';
 import GamesPage from './pages/GamesPage';
 import ContactPage from './pages/ContactPage';
 import AdminPage from './pages/AdminPage';
-import logo from '/logo.svg';
+const logo = import.meta.env.BASE_URL + 'logo.svg';
 
 const links = [
   {to:'/', label:'Ana Sayfa', icon:Home},
-  {to:'/hakkimda', label:'Hakkımda', icon:User},
+  {to:'/hakkimda', label:'HakkÄ±mda', icon:User},
   {to:'/projeler', label:'Projeler', icon:FolderKanban},
-  {to:'/playground', label:'Kod Laboratuvarı', icon:Code2},
+  {to:'/playground', label:'Kod LaboratuvarÄ±', icon:Code2},
   {to:'/oyunlar', label:'Oyunlar', icon:Gamepad2},
-  {to:'/iletisim', label:'İletişim', icon:Mail},
+  {to:'/iletisim', label:'Ä°letiÅŸim', icon:Mail},
   {to:'/panel', label:'Panel', icon:PanelsTopLeft},
 ];
 
@@ -29,7 +29,7 @@ export default function App(){
       <header className="topbar glass">
         <NavLink to="/" className="brand">
           <img src={logo} alt="RO logo" />
-          <div><strong>Recep Öztürk</strong><span>Developer Universe</span></div>
+          <div><strong>Recep Ã–ztÃ¼rk</strong><span>Developer Universe</span></div>
         </NavLink>
         <nav>
           {links.map(({to,label,icon:Icon})=> (
@@ -56,10 +56,10 @@ avlink }>
         </AnimatePresence>
       </main>
       <footer className="footer glass">
-        <div><Sparkles size={16}/> <span>Recep Öztürk — kod, tasarım ve etkileşim bir arada.</span></div>
+        <div><Sparkles size={16}/> <span>Recep Ã–ztÃ¼rk â€” kod, tasarÄ±m ve etkileÅŸim bir arada.</span></div>
         <div className="footer-links">
           <a href="https://github.com/ozturkrecep8118" target="_blank">GitHub</a>
-          <a href="https://linkedin.com/in/recep-öztürk-340aa4285" target="_blank">LinkedIn</a>
+          <a href="https://linkedin.com/in/recep-Ã¶ztÃ¼rk-340aa4285" target="_blank">LinkedIn</a>
         </div>
       </footer>
     </div>
