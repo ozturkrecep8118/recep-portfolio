@@ -55,19 +55,19 @@ export default function HomePage() {
       <section className="panel glass">
         <div className="section-title">
           <div><div className="eyebrow">Neden Bu Site Farklı?</div><h2>Statik CV değil, yaşayan bir deneyim.</h2></div>
-          <p>Bu portfolyo; projeleri, canlı kod alanını, mini oyunları ve AI asistanı tek yerde birleştirir.</p>
+          <p>Projeler, canlı kod alanı, mini oyunlar ve AI asistanı tek yerde birleştirir.</p>
         </div>
         <div className="grid-3" style={{ marginTop: 18 }}>
-          <div className="card"><Wand2 size={20} color="var(--accent)" /><h3>Canlı Kod Laboratuvarı</h3><p>Ziyaretçi HTML/CSS/JS yazar, anında önizler. Portfolyo pasif değil, etkileşimli.</p><Link className="project-link" to="/playground">Dene <ArrowRight size={14}/></Link></div>
-          <div className="card"><Bot size={20} color="var(--accent2)" /><h3>Recep AI Asistan</h3><p>Recep’in deneyimi, projeleri ve yetenekleri hakkında sorulara bağlama dayalı yanıt verir.</p><Link className="project-link" to="/playground">Sohbet Et <ArrowRight size={14}/></Link></div>
-          <div className="card"><Cpu size={20} color="var(--warn)" /><h3>Oyun Alanı</h3><p>Snake oyunu ile siteye eğlenceli bir katman. Ziyaretçinin tekrar gelme sebebi olur.</p><Link className="project-link" to="/oyunlar">Oyna <ArrowRight size={14}/></Link></div>
+          <div className="card"><Wand2 size={20} color="var(--accent)" /><h3>Canlı Kod Laboratuvarı</h3><p>HTML/CSS/JS yaz, anında önizle.</p><Link className="project-link" to="/playground">Dene <ArrowRight size={14}/></Link></div>
+          <div className="card"><Bot size={20} color="var(--accent2)" /><h3>Recep AI Asistan</h3><p>Deneyim, projeler ve yetenekler hakkında sorular sor.</p><Link className="project-link" to="/playground">Sohbet Et <ArrowRight size={14}/></Link></div>
+          <div className="card"><Cpu size={20} color="var(--warn)" /><h3>Oyun Alanı</h3><p>Snake ile kısa bir mola ver.</p><Link className="project-link" to="/oyunlar">Oyna <ArrowRight size={14}/></Link></div>
         </div>
       </section>
 
       <section className="panel glass">
         <div className="section-title">
           <div><div className="eyebrow">Öne Çıkanlar</div><h2>Seçili projeler</h2></div>
-          <p>CV ve proje kaynaklarından derlenen, Recep Öztürk imzası taşıyan çalışmalardan seçkiler.</p>
+          <p>CV ve proje kaynaklarından derlenen çalışmalardan seçkiler.</p>
         </div>
         <div className="projects-grid" style={{ marginTop: 20 }}>
           {featuredProjects.slice(0,6).map((p) => (
@@ -85,9 +85,9 @@ export default function HomePage() {
       <section className="panel glass">
         <div className="section-title"><div><div className="eyebrow">Teknik Yaklaşım</div><h2>Nasıl çalışırım?</h2></div></div>
         <div className="grid-3" style={{ marginTop: 18 }}>
-          <div className="card"><ShieldCheck size={20} color="var(--accent)"/><h3>Uçtan Uca</h3><p>Ön yüz, arka uç, veritabanı ve canlıya alma süreçlerini birlikte ele alırım.</p></div>
-          <div className="card"><Database size={20} color="var(--accent2)"/><h3>Veri Odaklı</h3><p>Dinamik içerik, yönetilebilir yapı ve temiz veri modeli kurarım.</p></div>
-          <div className="card"><Rocket size={20} color="var(--warn)"/><h3>Yayın Hazır</h3><p>Sadece tasarım değil, çalışan ve yayınlanabilir ürün hedeflerim.</p></div>
+          <div className="card"><ShieldCheck size={20} color="var(--accent)"/><h3>Uçtan Uca</h3><p>Ön yüz, arka uç, veritabanı ve canlıya alma.</p></div>
+          <div className="card"><Database size={20} color="var(--accent2)"/><h3>Veri Odaklı</h3><p>Dinamik içerik ve temiz veri modeli.</p></div>
+          <div className="card"><Rocket size={20} color="var(--warn)"/><h3>Yayın Hazır</h3><p>Çalışan ve yayınlanabilir ürün hedefi.</p></div>
         </div>
       </section>
     </div>
