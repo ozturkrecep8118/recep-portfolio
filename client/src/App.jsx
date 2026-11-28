@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Routes, Route, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Code2, FolderKanban, Gamepad2, Home, Mail, Menu, PanelsTopLeft, Sparkles, User, X } from 'lucide-react';
+import { Code2, FolderKanban, Gamepad2, Home, Mail, Menu, PanelsTopLeft, User, X } from 'lucide-react';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ProjectsPage from './pages/ProjectsPage';
@@ -26,8 +26,7 @@ export default function App() {
   const [open, setOpen] = useState(false);
   return (
     <div className="app-shell">
-      <div className="bg-orb orb-a" /><div className="bg-orb orb-b" /><div className="grid-noise" />
-      <header className="topbar glass">
+      <header className="topbar">
         <NavLink to="/" className="brand" onClick={() => setOpen(false)}>
           <img src={logo} alt="RO logo" />
           <div><strong>Recep Öztürk</strong><span>Bilgisayar Mühendisi</span></div>
@@ -43,7 +42,7 @@ export default function App() {
       </header>
       <main className="main-content">
         <AnimatePresence mode="wait">
-          <motion.div key={loc.pathname} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.28 }}>
+          <motion.div key={loc.pathname} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
             <Routes location={loc}>
               <Route path="/" element={<HomePage />} />
               <Route path="/hakkimda" element={<AboutPage />} />
@@ -56,8 +55,8 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
       </main>
-      <footer className="footer glass">
-        <div className="footer-left"><Sparkles size={16} /> <span>Recep Öztürk — kod, tasarım ve etkileşim.</span></div>
+      <footer className="footer">
+        <div className="footer-left"><span>© 2026 Recep Öztürk</span></div>
         <div className="footer-links">
           <a href="https://github.com/ozturkrecep8118" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://linkedin.com/in/recep-%C3%B6zt%C3%BCrk-340aa4285" target="_blank" rel="noreferrer">LinkedIn</a>
