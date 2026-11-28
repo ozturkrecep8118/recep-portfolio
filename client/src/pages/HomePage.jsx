@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Bot, Code2, Gamepad2, TerminalSquare } from 'lucide-react';
+import { ArrowRight, Bot, Code2, Gamepad2, Terminal, Cpu, GitBranch, Database, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { profile, featuredProjects } from '../data/profile';
 
@@ -9,12 +9,12 @@ export default function HomePage() {
     <div className="page">
       <section className="hero">
         <motion.div className="hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <div className="eyebrow">Bilgisayar Mühendisi</div>
-          <h1>Dijital ürünleri <span className="gradient-text">fikirden</span> yayına taşırım.</h1>
+          <div className="eyebrow">Bilgisayar Mühendisi & Web Developer</div>
+          <h1>Kodla <span className="gradient-text">üretir</span>,<br/>tasarımla sunarım.</h1>
           <p className="lead">{profile.summary}</p>
           <div className="hero-actions">
-            <Link className="btn primary" to="/projeler">Projeleri Keşfet <ArrowRight size={16} /></Link>
-            <Link className="btn" to="/playground"><TerminalSquare size={16} /> Canlı Kodla</Link>
+            <Link className="btn primary" to="/projeler">Projeleri İncele <ArrowRight size={16} /></Link>
+            <Link className="btn" to="/playground"><Terminal size={16} /> Dev Lab</Link>
           </div>
           <div className="hero-stats">
             {profile.stats.map((s) => (
@@ -23,18 +23,39 @@ export default function HomePage() {
           </div>
         </motion.div>
 
-        <motion.div className="hero-visual" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
-          <div className="hero-photo-wrap">
+        <motion.div className="hero-dev" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
+          <div className="terminal">
+            <div className="terminal-bar">
+              <div className="dots"><span></span><span></span><span></span></div>
+              <div className="title">recep@portfolio:~</div>
+            </div>
+            <div className="terminal-body">
+              <span className="line"><span className="prompt">$</span> <span className="cmd">whoami</span></span>
+              <span className="line out">Recep Öztürk — Bilgisayar Mühendisi</span>
+              <span className="line"><span className="prompt">$</span> <span className="cmd">cat stack.json</span></span>
+              <span className="line out">{'{'} <span className="key">"frontend"</span>: <span className="ok">"React, JS"</span>, <span className="key">"backend"</span>: <span className="ok">"PHP, Node"</span> {'}'}</span>
+              <span className="line"><span className="prompt">$</span> <span className="cmd">git status</span></span>
+              <span className="line out"><span className="ok">●</span> new projects shipping...</span>
+              <span className="line"><span className="prompt">$</span> <span className="cmd">npm run build --production</span></span>
+              <span className="line out"><span className="ok">✓</span> ready for collaboration <span className="cursor"></span></span>
+            </div>
+          </div>
+          <div className="dev-mini">
             <img src={import.meta.env.BASE_URL + 'recep.jpg'} alt="Recep Öztürk" />
-            <div className="status-chip">Açık İşlere Hazır</div>
-            <div className="hero-badge"><strong>{profile.title}</strong><span>{profile.location}</span></div>
+            <div className="meta">
+              <strong>{profile.title}</strong>
+              <span>{profile.location} • Açık işlere hazır</span>
+              <div className="dev-tags">
+                <span className="dev-tag">React</span><span className="dev-tag">Node.js</span><span className="dev-tag">MySQL</span><span className="dev-tag">PHP</span>
+              </div>
+            </div>
           </div>
         </motion.div>
       </section>
 
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
-          {['React','Node.js','PHP','MySQL','JavaScript','REST API','Full Stack','UI Geliştirme','React','Node.js','PHP','MySQL','JavaScript','REST API','Full Stack','UI Geliştirme'].map((t,i)=>(
+          {['React','TypeScript-ready','Node.js','PHP','MySQL','REST API','Git','Responsive UI','React','Node.js','PHP','MySQL','REST API','Git','Responsive UI','Clean Code'].map((t,i)=>(
             <React.Fragment key={i}><span>{t}</span><span className="dot">/</span></React.Fragment>
           ))}
         </div>
@@ -42,40 +63,33 @@ export default function HomePage() {
 
       <section className="section">
         <div className="section-head">
-          <div>
-            <div className="eyebrow">Neler Var</div>
-            <h2>Statik CV değil,<br/>yaşayan bir portfolyo.</h2>
-          </div>
-          <p>Projeler, canlı kod laboratuvarı, AI asistanı ve mini oyunları tek deneyimde birleştirdim. Sadece okumayın, deneyimleyin.</p>
+          <div><div className="eyebrow">Tech Stack</div><h2>Geliştirici araç kutum.</h2></div>
+          <p>Fikirden ürüne giderken kullandığım teknolojiler. Frontend, backend ve veritabanı katmanlarında uçtan uca üretirim.</p>
         </div>
-        <div className="feature-row">
-          <div className="feature-card big">
-            <div className="icon"><Code2 size={22} /></div>
-            <h3>Canlı Kod Laboratuvarı</h3>
-            <p>HTML, CSS ve JavaScript yaz; sonucu anında önizle. Fikirleri hızlıca test etmek için gerçek bir playground.</p>
-            <Link className="link" to="/playground">Laboratuvarı Aç <ArrowRight size={14}/></Link>
-          </div>
-          <div className="feature-card">
-            <div className="icon"><Bot size={22} /></div>
-            <h3>Recep AI</h3>
-            <p>Deneyim, projeler ve yetenekler hakkında hızlı sorular sor.</p>
-            <Link className="link" to="/playground">Soru Sor <ArrowRight size={14}/></Link>
-          </div>
-          <div className="feature-card">
-            <div className="icon"><Gamepad2 size={22} /></div>
-            <h3>Oyun Alanı</h3>
-            <p>Kısa bir mola ver, Snake oyna. Klavye ve dokunmatik uyumlu.</p>
-            <Link className="link" to="/oyunlar">Oyna <ArrowRight size={14}/></Link>
-          </div>
+        <div className="stack-grid">
+          {[
+            {i:'</>',n:'React'},{i:'JS',n:'JavaScript'},{i:'N',n:'Node.js'},{i:'P',n:'PHP'},{i:'DB',n:'MySQL'},{i:'G',n:'Git'}
+          ].map(s=>(
+            <div className="stack-item" key={s.n}><div className="ico">{s.i}</div><span>{s.n}</span></div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" style={{paddingTop:0}}>
+        <div className="section-head">
+          <div><div className="eyebrow">Nasıl Çalışırım</div><h2>Fikirden canlı ürüne.</h2></div>
+          <p>Sadece kod yazmak değil; problemi anlamak, doğru çözümü seçmek ve yayına almak.</p>
+        </div>
+        <div className="process-grid">
+          <div className="process-card"><div className="num">01 / ANALİZ</div><h3>Problemi Anla</h3><p>İhtiyacı netleştirir, kullanıcı akışını ve teknik gereksinimleri çıkarırım.</p></div>
+          <div className="process-card"><div className="num">02 / GELİŞTİR</div><h3>Temiz Kod Yaz</h3><p>Component yapısı, API, veritabanı ve responsive arayüzü birlikte kurgularım.</p></div>
+          <div className="process-card"><div className="num">03 / YAYINLA</div><h3>Canlıya Al</h3><p>Test, optimizasyon ve deploy süreciyle ürünü kullanılabilir hale getiririm.</p></div>
         </div>
       </section>
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="section-head">
-          <div>
-            <div className="eyebrow">Seçili Çalışmalar</div>
-            <h2>Öne çıkan projeler</h2>
-          </div>
+          <div><div className="eyebrow">Seçili Çalışmalar</div><h2>Son projeler</h2></div>
           <Link className="btn" to="/projeler">Tüm Projeler</Link>
         </div>
         <div className="projects-grid">
