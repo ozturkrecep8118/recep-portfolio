@@ -33,8 +33,7 @@ export default function App(){
         </NavLink>
         <nav>
           {links.map(({to,label,icon:Icon})=> (
-            <NavLink key={to} to={to} className={({isActive})=>
-avlink }>
+            <NavLink key={to} to={to} className={({isActive})=>`navlink ${isActive?'active':''}`}>
               <Icon size={16}/><span>{label}</span>
             </NavLink>
           ))}
