@@ -5,8 +5,8 @@ import { GraduationCap, Award, Briefcase } from 'lucide-react';
 export default function AboutPage(){
   return <div className="page">
     <section className="panel glass">
-      <div className="eyebrow">HakkÄ±mda</div>
-      <h1>Teknik yetkinlik, <span className="gradient-text">Ã¼retim odaklÄ± yaklaÅŸÄ±m.</span></h1>
+      <div className="eyebrow">Hakkımda</div>
+      <h1>Teknik yetkinlik, <span className="gradient-text">üretim odaklı yaklaşım.</span></h1>
       <p className="lead">{profile.summary}</p>
     </section>
 
@@ -34,7 +34,7 @@ export default function AboutPage(){
           ))}
         </div>
         <div className="grid-2" style={{marginTop:20}}>
-          <div className="card"><h3><GraduationCap size={18}/> EÄŸitim</h3>{profile.education.map(ed=><div key={ed.school}><strong>{ed.school}</strong><p>{ed.degree}<br/>{ed.period}<br/>{ed.detail}</p></div>)}</div>
+          <div className="card"><h3><GraduationCap size={18}/> Eğitim</h3>{profile.education.map(ed=><div key={ed.school}><strong>{ed.school}</strong><p>{ed.degree}<br/>{ed.period}<br/>{ed.detail}</p></div>)}</div>
           <div className="card"><h3><Award size={18}/> Sertifikalar</h3><ul style={{margin:0,paddingLeft:18,color:'var(--muted)',lineHeight:1.8}}>{profile.certificates.map(c=><li key={c}>{c}</li>)}</ul></div>
         </div>
       </div>

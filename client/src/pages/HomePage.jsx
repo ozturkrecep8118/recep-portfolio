@@ -26,12 +26,12 @@ export default function HomePage() {
     <div className="page">
       <section className="hero">
         <motion.div className="panel glass" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
-          <div className="eyebrow"><Sparkles size={14} /> KiÅŸisel geliÅŸtirici evreni</div>
-          <h1>Merhaba, ben <br /><Typewriter words={['Recep Ã–ztÃ¼rk', 'Web Developer', 'Problem Solver', 'Creative Builder']} /></h1>
+          <div className="eyebrow"><Sparkles size={14} /> Kişisel geliştirici evreni</div>
+          <h1>Merhaba, ben <br /><Typewriter words={['Recep Öztürk', 'Web Developer', 'Problem Solver', 'Creative Builder']} /></h1>
           <p className="lead">{profile.summary}</p>
           <div className="cta-row">
-            <Link className="btn primary" to="/projeler">Projeleri KeÅŸfet <ArrowRight size={16} /></Link>
-            <Link className="btn" to="/playground"><TerminalSquare size={16} /> CanlÄ± Kodla</Link>
+            <Link className="btn primary" to="/projeler">Projeleri Keşfet <ArrowRight size={16} /></Link>
+            <Link className="btn" to="/playground"><TerminalSquare size={16} /> Canlı Kodla</Link>
             <Link className="btn" to="/oyunlar"><Cpu size={16} /> Mini Oyunlar</Link>
           </div>
           <div className="stats">
@@ -41,20 +41,20 @@ export default function HomePage() {
         <motion.div className="panel glass profile-card" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
           <div className="profile-visual">
             <div className="floating-chip">AI + Interactive</div>
-            <img src={import.meta.env.BASE_URL + "recep.jpg"} alt="Recep Ã–ztÃ¼rk" />
+            <img src={import.meta.env.BASE_URL + "recep.jpg"} alt="Recep Öztürk" />
             <div className="profile-badge"><strong>{profile.title}</strong><div style={{ color: 'var(--muted)', fontSize: '.85rem' }}>{profile.location}</div></div>
           </div>
           <div className="grid-3" style={{ marginTop: 16 }}>
-            <div className="card"><Rocket size={18} color="var(--accent)" /><h3 style={{ fontSize: '1rem', marginTop: 10 }}>Ãœretim</h3><p>Fikirden canlÄ± yayÄ±na.</p></div>
-            <div className="card"><Database size={18} color="var(--accent2)" /><h3 style={{ fontSize: '1rem', marginTop: 10 }}>Veri</h3><p>MySQL &amp; dinamik yapÄ±.</p></div>
-            <div className="card"><Bot size={18} color="var(--warn)" /><h3 style={{ fontSize: '1rem', marginTop: 10 }}>AI</h3><p>AkÄ±llÄ± asistan deneyimi.</p></div>
+            <div className="card"><Rocket size={18} color="var(--accent)" /><h3 style={{ fontSize: '1rem', marginTop: 10 }}>Üretim</h3><p>Fikirden canlı yayına.</p></div>
+            <div className="card"><Database size={18} color="var(--accent2)" /><h3 style={{ fontSize: '1rem', marginTop: 10 }}>Veri</h3><p>MySQL &amp; dinamik yapı.</p></div>
+            <div className="card"><Bot size={18} color="var(--warn)" /><h3 style={{ fontSize: '1rem', marginTop: 10 }}>AI</h3><p>Akıllı asistan deneyimi.</p></div>
           </div>
         </motion.div>
       </section>
       <section className="panel glass">
         <div className="section-title">
-          <div><div className="eyebrow">Ã–ne Ã‡Ä±kanlar</div><h2>SeÃ§ili projeler</h2></div>
-          <p>CV ve proje kaynaklarÄ±ndan derlenen, Recep Ã–ztÃ¼rk imzasÄ± taÅŸÄ±yan Ã§alÄ±ÅŸmalardan seÃ§kiler.</p>
+          <div><div className="eyebrow">Öne Çıkanlar</div><h2>Seçili projeler</h2></div>
+          <p>CV ve proje kaynaklarından derlenen, Recep Öztürk imzası taşıyan çalışmalardan seçkiler.</p>
         </div>
         <div className="projects-grid" style={{ marginTop: 20 }}>
           {featuredProjects.map((p) => (
@@ -62,7 +62,7 @@ export default function HomePage() {
               <div className="top"><div><h3>{p.title}</h3><div className="muted">{p.type}</div></div><span className="year">{p.year}</span></div>
               <p>{p.desc}</p>
               <div className="tag-row">{p.stack.map((s) => <span key={s} className="tag">{s}</span>)}</div>
-              <a className="project-link" href={p.url} target="_blank" rel="noreferrer">Siteyi GÃ¶rÃ¼ntÃ¼le <ArrowRight size={15} /></a>
+              <a className="project-link" href={p.url} target="_blank" rel="noreferrer">Siteyi Görüntüle <ArrowRight size={15} /></a>
             </article>
           ))}
         </div>
