@@ -1,29 +1,60 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Bot, Code2, Gamepad2, Terminal, Cpu, GitBranch, Database, Globe } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
+import { ArrowRight, Terminal } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { profile, featuredProjects } from '../data/profile';
+
+const fade = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [0.16,1,0.3,1] } } };
+const stagger = { show: { transition: { staggerChildren: .1 } } };
+
+function Counter({ value }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-40px' });
+  const num = parseInt(value);
+  const suffix = value.replace(String(num), '');
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    let v = 0; const end = num; const dur = 1200; const t0 = performance.now();
+    const tick = (now) => { const p = Math.min((now-t0)/dur,1); v = Math.floor((1-Math.pow(1-p,3))*end); setN(v); if(p<1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }, [inView, num]);
+  return <strong ref={ref}>{n}{suffix}</strong>;
+}
+
+function ProjectThumb({ p }) {
+  const [err, setErr] = useState(false);
+  const img = `https://s.wordpress.com/mshots/v1/${encodeURIComponent(p.url)}?w=800`;
+  return (
+    <div className="thumb">
+      {!err && p.url && p.url !== '#' ? <img src={img} alt={p.title} loading="lazy" onError={() => setErr(true)} /> : <div className="thumb-fallback">{'</>'}</div>}
+      <div className="thumb-overlay"></div>
+      <div className="thumb-badge">{p.type}</div>
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
     <div className="page">
       <section className="hero">
-        <motion.div className="hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <div className="eyebrow">Bilgisayar Mühendisi & Web Developer</div>
-          <h1>Kodla <span className="gradient-text">üretir</span>,<br/>tasarımla sunarım.</h1>
-          <p className="lead">{profile.summary}</p>
-          <div className="hero-actions">
+        <div className="orb orb-a"></div><div className="orb orb-b"></div>
+        <motion.div className="hero-copy" initial="hidden" animate="show" variants={stagger}>
+          <motion.div className="eyebrow" variants={fade}>Bilgisayar Mühendisi & Web Developer</motion.div>
+          <motion.h1 variants={fade}>Kodla <span className="gradient-text">üretir</span>,<br/>tasarımla sunarım.</motion.h1>
+          <motion.p className="lead" variants={fade}>{profile.summary}</motion.p>
+          <motion.div className="hero-actions" variants={fade}>
             <Link className="btn primary" to="/projeler">Projeleri İncele <ArrowRight size={16} /></Link>
             <Link className="btn" to="/playground"><Terminal size={16} /> Dev Lab</Link>
-          </div>
-          <div className="hero-stats">
+          </motion.div>
+          <motion.div className="hero-stats" variants={fade}>
             {profile.stats.map((s) => (
-              <div key={s.label} className="hero-stat"><strong>{s.value}</strong><span>{s.label}</span></div>
+              <div key={s.label} className="hero-stat"><Counter value={s.value} /><span>{s.label}</span></div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
 
-        <motion.div className="hero-dev" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
+        <motion.div className="hero-dev" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .7, delay: .15, ease: [0.16,1,0.3,1] }}>
           <div className="terminal">
             <div className="terminal-bar">
               <div className="dots"><span></span><span></span><span></span></div>
@@ -34,10 +65,10 @@ export default function HomePage() {
               <span className="line out">Recep Öztürk — Bilgisayar Mühendisi</span>
               <span className="line"><span className="prompt">$</span> <span className="cmd">cat stack.json</span></span>
               <span className="line out">{'{'} <span className="key">"frontend"</span>: <span className="ok">"React, JS"</span>, <span className="key">"backend"</span>: <span className="ok">"PHP, Node"</span> {'}'}</span>
-              <span className="line"><span className="prompt">$</span> <span className="cmd">git status</span></span>
-              <span className="line out"><span className="ok">●</span> new projects shipping...</span>
+              <span className="line"><span className="prompt">$</span> <span className="cmd">git log --oneline -1</span></span>
+              <span className="line out"><span className="ok">a1b2c3d</span> shipping new features</span>
               <span className="line"><span className="prompt">$</span> <span className="cmd">npm run build --production</span></span>
-              <span className="line out"><span className="ok">✓</span> ready for collaboration <span className="cursor"></span></span>
+              <span className="line out"><span className="ok">✓</span> build complete — ready to deploy <span className="cursor"></span></span>
             </div>
           </div>
           <div className="dev-mini">
@@ -55,46 +86,49 @@ export default function HomePage() {
 
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
-          {['React','TypeScript-ready','Node.js','PHP','MySQL','REST API','Git','Responsive UI','React','Node.js','PHP','MySQL','REST API','Git','Responsive UI','Clean Code'].map((t,i)=>(
+          {['React','JavaScript','Node.js','PHP','MySQL','REST API','Git','Responsive UI','Clean Code','React','JavaScript','Node.js','PHP','MySQL','REST API','Git','Responsive UI','Clean Code'].map((t,i)=>(
             <React.Fragment key={i}><span>{t}</span><span className="dot">/</span></React.Fragment>
           ))}
         </div>
       </div>
 
-      <section className="section">
-        <div className="section-head">
+      <motion.section className="section" initial="hidden" whileInView="show" viewport={{once:true,margin:'-80px'}} variants={stagger}>
+        <motion.div className="section-head" variants={fade}>
           <div><div className="eyebrow">Tech Stack</div><h2>Geliştirici araç kutum.</h2></div>
           <p>Fikirden ürüne giderken kullandığım teknolojiler. Frontend, backend ve veritabanı katmanlarında uçtan uca üretirim.</p>
-        </div>
+        </motion.div>
         <div className="stack-grid">
-          {[
-            {i:'</>',n:'React'},{i:'JS',n:'JavaScript'},{i:'N',n:'Node.js'},{i:'P',n:'PHP'},{i:'DB',n:'MySQL'},{i:'G',n:'Git'}
-          ].map(s=>(
-            <div className="stack-item" key={s.n}><div className="ico">{s.i}</div><span>{s.n}</span></div>
+          {[{i:'</>',n:'React'},{i:'JS',n:'JavaScript'},{i:'N',n:'Node.js'},{i:'P',n:'PHP'},{i:'DB',n:'MySQL'},{i:'G',n:'Git'}].map((s,idx)=>(
+            <motion.div className="stack-item" key={s.n} variants={fade}><div className="ico">{s.i}</div><span>{s.n}</span></motion.div>
           ))}
         </div>
-      </section>
+      </motion.section>
 
-      <section className="section" style={{paddingTop:0}}>
-        <div className="section-head">
+      <motion.section className="section" style={{paddingTop:0}} initial="hidden" whileInView="show" viewport={{once:true,margin:'-80px'}} variants={stagger}>
+        <motion.div className="section-head" variants={fade}>
           <div><div className="eyebrow">Nasıl Çalışırım</div><h2>Fikirden canlı ürüne.</h2></div>
           <p>Sadece kod yazmak değil; problemi anlamak, doğru çözümü seçmek ve yayına almak.</p>
-        </div>
+        </motion.div>
         <div className="process-grid">
-          <div className="process-card"><div className="num">01 / ANALİZ</div><h3>Problemi Anla</h3><p>İhtiyacı netleştirir, kullanıcı akışını ve teknik gereksinimleri çıkarırım.</p></div>
-          <div className="process-card"><div className="num">02 / GELİŞTİR</div><h3>Temiz Kod Yaz</h3><p>Component yapısı, API, veritabanı ve responsive arayüzü birlikte kurgularım.</p></div>
-          <div className="process-card"><div className="num">03 / YAYINLA</div><h3>Canlıya Al</h3><p>Test, optimizasyon ve deploy süreciyle ürünü kullanılabilir hale getiririm.</p></div>
+          {[
+            {n:'01 / ANALİZ',t:'Problemi Anla',d:'İhtiyacı netleştirir, kullanıcı akışını ve teknik gereksinimleri çıkarırım.'},
+            {n:'02 / GELİŞTİR',t:'Temiz Kod Yaz',d:'Component yapısı, API, veritabanı ve responsive arayüzü birlikte kurgularım.'},
+            {n:'03 / YAYINLA',t:'Canlıya Al',d:'Test, optimizasyon ve deploy süreciyle ürünü kullanılabilir hale getiririm.'}
+          ].map(p=>(
+            <motion.div className="process-card" key={p.n} variants={fade}><div className="num">{p.n}</div><h3>{p.t}</h3><p>{p.d}</p></motion.div>
+          ))}
         </div>
-      </section>
+      </motion.section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="section-head">
+      <motion.section className="section" style={{ paddingTop: 0 }} initial="hidden" whileInView="show" viewport={{once:true,margin:'-80px'}} variants={stagger}>
+        <motion.div className="section-head" variants={fade}>
           <div><div className="eyebrow">Seçili Çalışmalar</div><h2>Son projeler</h2></div>
           <Link className="btn" to="/projeler">Tüm Projeler</Link>
-        </div>
+        </motion.div>
         <div className="projects-grid">
           {featuredProjects.slice(0, 6).map((p) => (
-            <article key={p.title} className="project-card">
+            <motion.article key={p.title} className="project-card" variants={fade}>
+              <ProjectThumb p={p} />
               <div className="top">
                 <div><h3>{p.title}</h3><div className="muted">{p.type}</div></div>
                 <span className="year">{p.year}</span>
@@ -102,10 +136,10 @@ export default function HomePage() {
               <p>{p.desc}</p>
               <div className="tag-row">{p.stack.map((s) => <span key={s} className="tag">{s}</span>)}</div>
               <a className="project-link" href={p.url} target="_blank" rel="noopener noreferrer">Siteyi Görüntüle <ArrowRight size={14} /></a>
-            </article>
+            </motion.article>
           ))}
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }
