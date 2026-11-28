@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Bot, Cpu, Database, Rocket, Sparkles, TerminalSquare } from 'lucide-react';
+import { ArrowRight, Bot, Cpu, Database, Rocket, Sparkles, TerminalSquare, Wand2, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { profile, featuredProjects } from '../data/profile';
 
@@ -41,7 +41,7 @@ export default function HomePage() {
         <motion.div className="panel glass profile-card" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
           <div className="profile-visual">
             <div className="floating-chip">AI + Interactive</div>
-            <img src={import.meta.env.BASE_URL + "recep.jpg"} alt="Recep Öztürk" />
+            <img src={import.meta.env.BASE_URL + 'recep.jpg'} alt="Recep Öztürk" />
             <div className="profile-badge"><strong>{profile.title}</strong><div style={{ color: 'var(--muted)', fontSize: '.85rem' }}>{profile.location}</div></div>
           </div>
           <div className="grid-3" style={{ marginTop: 16 }}>
@@ -51,20 +51,43 @@ export default function HomePage() {
           </div>
         </motion.div>
       </section>
+
+      <section className="panel glass">
+        <div className="section-title">
+          <div><div className="eyebrow">Neden Bu Site Farklı?</div><h2>Statik CV değil, yaşayan bir deneyim.</h2></div>
+          <p>Bu portfolyo; projeleri, canlı kod alanını, mini oyunları ve AI asistanı tek yerde birleştirir.</p>
+        </div>
+        <div className="grid-3" style={{ marginTop: 18 }}>
+          <div className="card"><Wand2 size={20} color="var(--accent)" /><h3>Canlı Kod Laboratuvarı</h3><p>Ziyaretçi HTML/CSS/JS yazar, anında önizler. Portfolyo pasif değil, etkileşimli.</p><Link className="project-link" to="/playground">Dene <ArrowRight size={14}/></Link></div>
+          <div className="card"><Bot size={20} color="var(--accent2)" /><h3>Recep AI Asistan</h3><p>Recep’in deneyimi, projeleri ve yetenekleri hakkında sorulara bağlama dayalı yanıt verir.</p><Link className="project-link" to="/playground">Sohbet Et <ArrowRight size={14}/></Link></div>
+          <div className="card"><Cpu size={20} color="var(--warn)" /><h3>Oyun Alanı</h3><p>Snake oyunu ile siteye eğlenceli bir katman. Ziyaretçinin tekrar gelme sebebi olur.</p><Link className="project-link" to="/oyunlar">Oyna <ArrowRight size={14}/></Link></div>
+        </div>
+      </section>
+
       <section className="panel glass">
         <div className="section-title">
           <div><div className="eyebrow">Öne Çıkanlar</div><h2>Seçili projeler</h2></div>
           <p>CV ve proje kaynaklarından derlenen, Recep Öztürk imzası taşıyan çalışmalardan seçkiler.</p>
         </div>
         <div className="projects-grid" style={{ marginTop: 20 }}>
-          {featuredProjects.map((p) => (
+          {featuredProjects.slice(0,6).map((p) => (
             <article key={p.title} className="card project-card">
               <div className="top"><div><h3>{p.title}</h3><div className="muted">{p.type}</div></div><span className="year">{p.year}</span></div>
               <p>{p.desc}</p>
               <div className="tag-row">{p.stack.map((s) => <span key={s} className="tag">{s}</span>)}</div>
-              <a className="project-link" href={p.url} target="_blank" rel="noreferrer">Siteyi Görüntüle <ArrowRight size={15} /></a>
+              <a className="project-link" href={p.url} target="_blank" rel="noopener noreferrer">Siteyi Görüntüle <ArrowRight size={15} /></a>
             </article>
           ))}
+        </div>
+        <div style={{ marginTop: 18 }}><Link className="btn" to="/projeler">Tüm Projeleri Gör</Link></div>
+      </section>
+
+      <section className="panel glass">
+        <div className="section-title"><div><div className="eyebrow">Teknik Yaklaşım</div><h2>Nasıl çalışırım?</h2></div></div>
+        <div className="grid-3" style={{ marginTop: 18 }}>
+          <div className="card"><ShieldCheck size={20} color="var(--accent)"/><h3>Uçtan Uca</h3><p>Ön yüz, arka uç, veritabanı ve canlıya alma süreçlerini birlikte ele alırım.</p></div>
+          <div className="card"><Database size={20} color="var(--accent2)"/><h3>Veri Odaklı</h3><p>Dinamik içerik, yönetilebilir yapı ve temiz veri modeli kurarım.</p></div>
+          <div className="card"><Rocket size={20} color="var(--warn)"/><h3>Yayın Hazır</h3><p>Sadece tasarım değil, çalışan ve yayınlanabilir ürün hedeflerim.</p></div>
         </div>
       </section>
     </div>
