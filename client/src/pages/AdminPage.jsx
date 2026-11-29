@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Lock, LogOut, Plus, Save, Trash2 } from 'lucide-react';
+import { useSeo } from '../components/Seo';
 import { adminDeleteProject, adminGetProjects, adminLogin, adminMessages, adminSaveProject } from '../lib/api';
 
 const empty = { title: '', type: 'Web Sitesi', year: new Date().getFullYear(), description: '', stack: 'React, Node.js', project_url: '', featured: 0 };
 
 export default function AdminPage() {
+  useSeo({ title: "Panel | rö/stüdyo", description: "Yönetim paneli." });
   const [token, setToken] = useState(localStorage.getItem('token') || '');
   const [creds, setCreds] = useState({ username: 'recep', password: '' });
   const [projects, setProjects] = useState([]);
@@ -40,16 +42,16 @@ export default function AdminPage() {
 
   if (!token) {
     return (
-      <div className="page">
-        <section className="section">
+      <div className="admin-page page-hero">
+        <section className="wrap">
           <div className="panel panel-pad" style={{ maxWidth: 560, margin: '0 auto' }}>
-            <div className="eyebrow">Yönetim</div>
-            <h1 style={{ fontSize: 'clamp(2rem,5vw,3.5rem)' }}>Panel Girişi</h1>
+            <span className="kicker">Yönetim</span>
+            <h1 className="display-m" style={{ margin: '18px 0' }}>Panel girişi</h1>
             <p className="lead">Proje ve mesaj yönetimi. Bu alan yerel Express/MySQL sunucusu ile çalışır.</p>
             <form className="form" onSubmit={login} style={{ marginTop: 24 }}>
               <input className="input" value={creds.username} onChange={e=>setCreds({...creds, username:e.target.value})} placeholder="Kullanıcı adı" />
               <input className="input" type="password" value={creds.password} onChange={e=>setCreds({...creds, password:e.target.value})} placeholder="Şifre" />
-              <button className="btn primary" type="submit"><Lock size={16}/> Giriş Yap</button>
+              <button className="btn btn-ink" type="submit"><Lock size={16}/> Giriş Yap</button>
               {status && <small className="helper">{status}</small>}
             </form>
           </div>
@@ -59,11 +61,11 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="page">
-      <section className="section">
+    <div className="admin-page page-hero">
+      <section className="wrap">
         <div className="section-head">
-          <div><div className="eyebrow">Yönetim</div><h2>Panel</h2></div>
-          <button className="btn" onClick={logout}><LogOut size={16}/> Çıkış</button>
+          <div><span className="kicker">Yönetim</span><h2>Panel</h2></div>
+          <button className="btn btn-ghost btn-sm" onClick={logout}><LogOut size={16}/> Çıkış</button>
         </div>
         {status && <small className="helper" style={{ display: 'block', marginBottom: 16 }}>{status}</small>}
         <div className="admin-grid">
@@ -76,7 +78,7 @@ export default function AdminPage() {
               <input className="input" placeholder="Stack (virgülle)" value={form.stack} onChange={e=>setForm({...form,stack:e.target.value})} />
               <input className="input" placeholder="URL" value={form.project_url} onChange={e=>setForm({...form,project_url:e.target.value})} />
               <textarea className="input" rows="4" placeholder="Açıklama" value={form.description} onChange={e=>setForm({...form,description:e.target.value})} />
-              <button className="btn primary" type="submit"><Save size={16}/> Kaydet</button>
+              <button className="btn btn-ink" type="submit"><Save size={16}/> Kaydet</button>
             </form>
           </div>
           <div className="panel panel-pad">
@@ -86,8 +88,8 @@ export default function AdminPage() {
                 <div key={p.id} className="list-item" style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'center' }}>
                   <div><strong>{p.title}</strong><div className="muted" style={{fontSize:'.8rem'}}>{p.type} • {p.year}</div></div>
                   <div style={{display:'flex',gap:8}}>
-                    <button className="btn" style={{padding:'8px 10px'}} onClick={()=>setForm({id:p.id,title:p.title,type:p.type,year:p.year,description:p.description||'',stack:(p.stack||[]).join(', '),project_url:p.project_url||'',featured:p.featured?1:0})}>Düzenle</button>
-                    <button className="btn" style={{padding:'8px 10px'}} onClick={()=>remove(p.id)}><Trash2 size={14}/></button>
+                    <button className="btn btn-ghost btn-sm" style={{padding:'8px 10px'}} onClick={()=>setForm({id:p.id,title:p.title,type:p.type,year:p.year,description:p.description||'',stack:(p.stack||[]).join(', '),project_url:p.project_url||'',featured:p.featured?1:0})}>Düzenle</button>
+                    <button className="btn btn-ghost btn-sm" style={{padding:'8px 10px'}} onClick={()=>remove(p.id)}><Trash2 size={14}/></button>
                   </div>
                 </div>
               ))}

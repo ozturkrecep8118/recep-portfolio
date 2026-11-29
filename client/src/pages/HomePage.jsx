@@ -1,341 +1,337 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Terminal, Plus, Minus, Shield, Gauge, Layers, Wrench, ArrowUpRight, Globe, Database, BarChart3, Rocket, MonitorSmartphone, SearchCheck, ServerCog } from 'lucide-react';
+﻿import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { useSeo } from '../components/Seo';
+import { Reveal, SplitLines, Magnetic, Marquee, ease } from '../components/motion';
+import HeroComposition from '../components/HeroComposition';
+import ProjectVisual from '../components/ProjectVisual';
+import { FAQ, BriefForm, Vignette, CompareSlider, ScrollText, Testimonials } from '../components/sections';
+const SiteBuilder = lazy(() => import('../components/demos/SiteBuilder'));
+const ProductCustomizer = lazy(() => import('../components/demos/ProductCustomizer'));
+const AppPrototype = lazy(() => import('../components/demos/AppPrototype'));
+const AdminDemo = lazy(() => import('../components/demos/AdminDemo'));
+import { services, process, tools, pageSeo } from '../data/site';
 import { profile, featuredProjects } from '../data/profile';
-import { projectSlug, domainOf } from '../lib/projects';
-import ProjectVisual, { ProjectLogo } from '../components/ProjectVisual';
+import { projectSlug, sectorOf } from '../lib/projects';
+import { storyOf } from '../lib/stories';
 
-const fade = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: [0.16,1,0.3,1] } } };
-const stagger = { show: { transition: { staggerChildren: .1 } } };
-
-function Counter({ value }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
-  const num = parseInt(value);
-  const suffix = value.replace(String(num), '');
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!inView) return;
-    const end = num; const dur = 1200; const t0 = performance.now();
-    const tick = (now) => { const p = Math.min((now - t0) / dur, 1); setN(Math.floor((1 - Math.pow(1 - p, 3)) * end)); if (p < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  }, [inView, num]);
-  return <strong ref={ref}>{n}{suffix}</strong>;
-}
-
-const services = [
-  { no: '01', title: 'Özel Web Geliştirme', desc: 'Hazır şablonla değil, markanın ihtiyacına göre sıfırdan kurgulanan hızlı ve temiz arayüzler.', icon: Layers },
-  { no: '02', title: 'Yönetilebilir Altyapı', desc: 'İçerik, proje ve sayfa yönetimini teknik bağımlılık oluşturmadan kontrol edebileceğin yapı.', icon: Wrench },
-  { no: '03', title: 'Performans ve SEO', desc: 'Hızlı açılan sayfalar, temiz semantik yapı ve arama görünürlüğünü destekleyen teknik temel.', icon: Gauge },
-  { no: '04', title: 'Güvenlik ve Süreklilik', desc: 'SSL, yedekleme mantığı, güncel bağımlılıklar ve yayından sonra da sürdürülebilir geliştirme.', icon: Shield },
+const words = [
+  { w: 'web siteleri', c: 'var(--tomato)' }, { w: 'mağazalar', c: 'var(--sun)' }, { w: 'paneller', c: 'var(--cobalt)' },
+  { w: 'uygulamalar', c: 'var(--mint)' }, { w: 'kampanyalar', c: 'var(--blush)' },
 ];
+const FEATURED = ['Çabuk Tedarik', 'Kefeli Sanat', 'Esmak Makine', 'Sofort Kueche', 'DMall Alışveriş ve Yaşam Merkezi', 'Aluform Pekintaş'];
 
-const systemTabs = [
-  {
-    id: 'ui',
-    icon: MonitorSmartphone,
-    label: 'Arayüz Katmanı',
-    title: 'İlk izlenim değil, çalışan deneyim.',
-    desc: 'Kullanıcının gördüğü katman; hızlı, net ve mobilde de aynı ciddiyetle çalışan bir arayüze dönüşür.',
-    metrics: [{ k: 'Mobil uyum', v: '100%' }, { k: 'İlk yükleme', v: '<2sn' }, { k: 'Bileşen', v: 'Yeniden kullanılabilir' }],
-    code: ['<Hero />', '  <ValueProp />', '  <ProjectProof />', '  <CTA />', '</Hero>']
-  },
-  {
-    id: 'data',
-    icon: Database,
-    label: 'Veri ve Yönetim',
-    title: 'İçerik panelden yönetilir, koddan değil.',
-    desc: 'Projeler, mesajlar ve içerikler yönetilebilir bir akışa bağlanır. Güncelleme yapmak teknik işkenceye dönüşmez.',
-    metrics: [{ k: 'Panel', v: 'Yönetilebilir' }, { k: 'Form', v: 'Kayıtlı' }, { k: 'Akış', v: 'Basit' }],
-    code: ['POST /api/contact', 'GET  /api/projects', 'PUT  /api/admin/projects/:id', 'auth: bearer token']
-  },
-  {
-    id: 'seo',
-    icon: SearchCheck,
-    label: 'Görünürlük',
-    title: 'Arama motoru ve yapay zeka için okunabilir.',
-    desc: 'Temiz semantik yapı, meta düzeni, hız ve içerik hiyerarşisi; görünürlüğün teknik tarafını oluşturur.',
-    metrics: [{ k: 'Semantik', v: 'Temiz HTML' }, { k: 'Meta', v: 'Yönetilebilir' }, { k: 'CWV', v: 'Odaklı' }],
-    code: ['<title>...</title>', '<meta name="description" />', '<h1>Tek ana başlık</h1>', 'schema + sitemap']
-  },
-  {
-    id: 'ops',
-    icon: ServerCog,
-    label: 'Yayın ve Bakım',
-    title: 'Yayına almak başlangıç, sürdürmek asıl iş.',
-    desc: 'Build, deploy, güncelleme ve küçük iyileştirmeler aynı disiplinle devam eder. Site canlı kaldığı sürece yaşar.',
-    metrics: [{ k: 'Deploy', v: 'Otomatik' }, { k: 'Bakım', v: 'Sürekli' }, { k: 'Güncelleme', v: 'Kontrollü' }],
-    code: ['git push origin main', 'build: vite', 'deploy: GitHub Pages', 'status: live']
-  }
-];
-
-const faqs = [
-  { q: 'Sadece tasarım mı, yoksa geliştirme de yapıyor musun?', a: 'İkisini birlikte ele alıyorum. Tasarım kararı, frontend geliştirme, backend bağlantısı ve yayına hazırlık süreci aynı akışta ilerliyor.' },
-  { q: 'Mevcut bir siteyi baştan mı yazmak gerekiyor?', a: 'Her zaman değil. Önce mevcut yapıyı inceliyorum; gerekirse parça parça iyileştirme, gerekirse temiz bir yeniden kurulum öneriyorum.' },
-  { q: 'Siteyi sonradan kendim güncelleyebilir miyim?', a: 'Evet. Proje ihtiyacına göre yönetim paneli, içerik alanları veya basit bir veri akışı kurgulanabilir; böylece küçük güncellemeler için bana bağımlı kalmazsın.' },
-  { q: 'Yayından sonra destek veriyor musun?', a: 'Veriyorum. Hata düzeltme, içerik güncellemesi, yeni bölüm ekleme veya performans iyileştirmesi gibi işler için yayından sonra da destek sağlayabilirim.' },
-];
-
-function FAQItem({ item, index, open, onToggle }) {
+function RotatingWord() {
+  const [i, setI] = useState(0);
+  useEffect(() => { const t = setInterval(() => setI(v => (v + 1) % words.length), 2400); return () => clearInterval(t); }, []);
   return (
-    <div className={`faq-item ${open ? 'open' : ''}`}>
-      <button className="faq-q" onClick={onToggle} aria-expanded={open}>
-        <span className="faq-no">0{index + 1}</span>
-        <span className="faq-title">{item.q}</span>
-        <span className="faq-icon">{open ? <Minus size={18} /> : <Plus size={18} />}</span>
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div className="faq-a" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}>
-            <p>{item.a}</p>
-          </motion.div>
-        )}
+    <span className="rot" aria-live="off">
+      <span className="sr-only">web siteleri, mağazalar, paneller, uygulamalar</span>
+      <AnimatePresence mode="wait">
+        <motion.span key={i} className="rot-word serif" style={{ '--mc': words[i].c }} aria-hidden="true"
+          initial={{ y: '100%', rotate: 4, opacity: 0 }} animate={{ y: '0%', rotate: 0, opacity: 1 }} exit={{ y: '-90%', rotate: -3, opacity: 0 }} transition={{ duration: .6, ease }}>
+          <span className="mark">{words[i].w}</span>
+        </motion.span>
       </AnimatePresence>
-    </div>
+    </span>
   );
 }
 
-export default function HomePage() {
-  const [openFaq, setOpenFaq] = useState(0);
-  const [activeTab, setActiveTab] = useState(systemTabs[0].id);
-  const active = systemTabs.find(t => t.id === activeTab) || systemTabs[0];
-  const logos = featuredProjects.filter(p => p.url && p.url !== '#').slice(0, 12);
-  const proof = featuredProjects.filter(p => p.url && p.url !== '#').slice(0, 8);
-
+function Hero() {
+  const hero = featuredProjects.find(p => p.title === 'Kefeli Sanat') || featuredProjects[0];
   return (
-    <div className="page">
-      <section className="hero">
-        <div className="orb orb-a"></div><div className="orb orb-b"></div>
-        <motion.div className="hero-copy" initial="hidden" animate="show" variants={stagger}>
-          <motion.div className="eyebrow" variants={fade}>Bilgisayar Mühendisi & Web Developer</motion.div>
-          <motion.h1 variants={fade}>Kodla <span className="gradient-text">üretir</span>,<br />tasarımla sunarım.</motion.h1>
-          <motion.p className="lead" variants={fade}>{profile.summary}</motion.p>
-          <motion.div className="hero-actions" variants={fade}>
-            <Link className="btn primary" to="/projeler">Projeleri İncele <ArrowRight size={16} /></Link>
-            <Link className="btn" to="/playground"><Terminal size={16} /> Dev Lab</Link>
+    <section className="hero">
+      <div className="wrap hero-grid">
+        <div className="hero-top">
+          <motion.span className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .5 }}>Tasarım & yazılım stüdyosu — Düzce, TR</motion.span>
+          <motion.span className="hero-avail mono" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .7 }}><span className="pulse" /> Yeni projelere açığız</motion.span>
+        </div>
+        <h1 className="hero-title display-xl">
+          <SplitLines as="span" immediate delay={.35} lines={['Ekranda', 'iz bırakan']} />
+          <span className="split-line"><RotatingWord /></span>
+        </h1>
+        <div className="hero-bottom">
+          <Reveal className="hero-copy" delay={.8}>
+            <p className="lead">Tasarımı, kodu ve yayını aynı masada çözüyoruz. Sanayiden yeme-içmeye <b>{featuredProjects.length}+ canlı proje</b>, sıfır hazır tema.</p>
+            <div className="hero-ctas">
+              <Magnetic><Link to="/projeler" className="btn btn-ink">İşlerimizi görün <ArrowUpRight size={16} /></Link></Magnetic>
+              <a href="#hizmetler" className="btn btn-ghost">Neler yapıyoruz <ArrowDownRight size={16} /></a>
+            </div>
+          </Reveal>
+          <motion.div className="hero-art" initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, ease, delay: .5 }}>
+            <HeroComposition project={hero} />
           </motion.div>
-          <motion.div className="hero-stats" variants={fade}>
-            {profile.stats.map((s) => (
-              <div key={s.label} className="hero-stat"><Counter value={s.value} /><span>{s.label}</span></div>
-            ))}
-          </motion.div>
-        </motion.div>
+        </div>
+      </div>
+      <div className="hero-ticker">
+        <Marquee speed={60}>
+          {featuredProjects.slice(0, 40).map(p => <span key={p.title} className="ht-item">{p.title}<i>✺</i></span>)}
+        </Marquee>
+      </div>
+    </section>
+  );
+}
 
-        <motion.div className="hero-dev" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .7, delay: .15, ease: [0.16, 1, 0.3, 1] }}>
-          <div className="terminal">
-            <div className="terminal-bar">
-              <div className="dots"><span></span><span></span><span></span></div>
-              <div className="title">recep@portfolio:~</div>
-            </div>
-            <div className="terminal-body">
-              <span className="line"><span className="prompt">$</span> <span className="cmd">whoami</span></span>
-              <span className="line out">Recep Öztürk - Bilgisayar Mühendisi</span>
-              <span className="line"><span className="prompt">$</span> <span className="cmd">cat stack.json</span></span>
-              <span className="line out">{'{'} <span className="key">"frontend"</span>: <span className="ok">"React, JS"</span>, <span className="key">"backend"</span>: <span className="ok">"PHP, Node"</span> {'}'}</span>
-              <span className="line"><span className="prompt">$</span> <span className="cmd">npm run build --production</span></span>
-              <span className="line out"><span className="ok">✓</span> build complete - ready to deploy <span className="cursor"></span></span>
-            </div>
-          </div>
-          <div className="dev-mini">
-            <img src={import.meta.env.BASE_URL + 'recep.jpg'} alt="Recep Öztürk" />
-            <div className="meta">
-              <strong>{profile.title}</strong>
-              <span>{profile.location} • Açık işlere hazır</span>
-              <div className="dev-tags">
-                <span className="dev-tag">React</span><span className="dev-tag">Node.js</span><span className="dev-tag">MySQL</span><span className="dev-tag">PHP</span>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </section>
-
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {['React', 'JavaScript', 'Node.js', 'PHP', 'MySQL', 'REST API', 'Git', 'Responsive UI', 'Clean Code', 'React', 'JavaScript', 'Node.js', 'PHP', 'MySQL', 'REST API', 'Git', 'Responsive UI', 'Clean Code'].map((t, i) => (
-            <React.Fragment key={i}><span>{t}</span><span className="dot">/</span></React.Fragment>
+function Manifesto() {
+  return (
+    <section className="section manifesto">
+      <div className="wrap mf-grid">
+        <div className="sec-index"><b>01</b><span>Yaklaşımımız</span></div>
+        <ScrollText className="mf-text" text="Bir web sitesi broşür değildir. Gece yarısı da çalışan en iyi satış temsilcinizdir. Biz onu öyle tasarlıyor, öyle kodluyor ve öyle yayına alıyoruz — hazır tema yok, kopyala-yapıştır yok, ölçmeden karar yok." />
+        <div className="mf-principles">
+          {[['Önce dinleriz', 'Renk seçmeden önce işinizi, müşterinizi ve rakibinizi anlarız.'], ['Sonra çizeriz', 'Her proje markaya özel tipografi, renk ve hareket diliyle sıfırdan tasarlanır.'], ['En son kodlarız', 'Hızlı, erişilebilir ve sizin yönetebileceğiniz temiz bir altyapıyla.']].map(([t, d], i) => (
+            <Reveal key={t} delay={i * .1} className="mf-p"><span className="mf-n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></Reveal>
           ))}
         </div>
       </div>
+    </section>
+  );
+}
 
-      <motion.section className="section system-section" initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} variants={stagger}>
-        <div className="section-head">
-          <div><h2>Siteniz merkezde,<br /><span className="gradient-text">sistem onun etrafında.</span></h2></div>
-          <p>Serbay’daki “merkezde site” fikrini daha ürün odaklı yorumladım: arayüz, veri, görünürlük ve yayın tek akışta çalışır.</p>
+function ServiceIndex() {
+  const [hover, setHover] = useState(null);
+  const [open, setOpen] = useState(null);
+  const preview = useRef(null);
+  const listRef = useRef(null);
+  const move = (e) => {
+    const p = preview.current, l = listRef.current; if (!p || !l) return;
+    const r = l.getBoundingClientRect();
+    p.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px) translate(-50%, -50%)`;
+  };
+  const cur = services.find(s => s.slug === hover);
+  return (
+    <section className="section services" id="hizmetler">
+      <div className="wrap">
+        <div className="sec-head">
+          <div><div className="sec-index"><b>02</b><span>Hizmet endeksi</span></div><SplitLines className="display-l" lines={['Beş disiplin,', 'tek masa.']} /></div>
+          <p className="lead">Her biri ayrı bir zanaat; ama hepsi aynı ekipten, aynı dilde ve birbirine bağlı çıkar. Üzerine gelin, ne yaptığımızı izleyin.</p>
         </div>
-        <div className="system-grid">
-          <div className="system-tabs" role="tablist" aria-label="Sistem katmanları">
-            {systemTabs.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = tab.id === activeTab;
-              return (
-                <button key={tab.id} role="tab" aria-selected={isActive} className={`system-tab ${isActive ? 'active' : ''}`} onClick={() => setActiveTab(tab.id)}>
-                  <span className="system-tab-icon"><Icon size={18} /></span>
-                  <span className="system-tab-text"><strong>{tab.label}</strong><small>{tab.desc}</small></span>
-                </button>
-              );
-            })}
-          </div>
-          <div className="system-panel" role="tabpanel">
-            <AnimatePresence mode="wait">
-              <motion.div key={active.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .28 }}>
-                <div className="system-panel-head">
-                  <div className="eyebrow" style={{ marginBottom: 16 }}>{active.label}</div>
-                  <h3>{active.title}</h3>
-                  <p>{active.desc}</p>
-                </div>
-                <div className="system-metrics">
-                  {active.metrics.map(m => (
-                    <div key={m.k} className="system-metric"><span>{m.k}</span><strong>{m.v}</strong></div>
-                  ))}
-                </div>
-                <div className="system-code">
-                  <div className="system-code-bar"><span></span><span></span><span></span><div>sistem-akisi.config</div></div>
-                  <pre>{active.code.join('\n')}</pre>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-      </motion.section>
-
-      <motion.section className="section proof-strip-section" initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} variants={stagger}>
-        <div className="section-head">
-          <div><h2>Canlı işlerden <span className="gradient-text">seçili kareler.</span></h2></div>
-          <p>Statik logo listesi yerine, gerçek projelerden kayan bir vitrin. Her kart doğrudan projeye gider.</p>
-        </div>
-        <div className="proof-marquee">
-          <div className="proof-track">
-            {[...proof, ...proof].map((p, i) => (
-              <Link key={`${p.title}-${i}`} to={`/projeler/${projectSlug(p)}`} className="proof-card" aria-label={p.title}>
-                <div className="proof-shot"><ProjectVisual project={p} /></div>
-                <div className="proof-meta">
-                  <ProjectLogo project={p} size={34} />
-                  <div><strong>{p.title}</strong><span>{domainOf(p.url)}</span></div>
-                </div>
+        <div className="svc-list" ref={listRef} onPointerMove={move} onPointerLeave={() => setHover(null)}>
+          {services.map((s, i) => (
+            <Reveal key={s.slug} delay={i * .05} className={`svc-row ${open === s.slug ? 'is-open' : ''}`} style={{ '--c': s.color, '--ink-on': s.ink }}>
+              <Link to={s.path} className="svc-link" onPointerEnter={() => setHover(s.slug)} onFocus={() => setHover(s.slug)} data-cursor="Keşfet">
+                <span className="svc-no mono">{s.no}</span>
+                <span className="svc-name">{s.name}</span>
+                <span className="svc-line">{s.line}</span>
+                <span className="svc-arrow" aria-hidden="true"><ArrowUpRight size={26} /></span>
               </Link>
-            ))}
+              <button type="button" className="svc-toggle" aria-expanded={open === s.slug} aria-label={`${s.name} önizlemesini ${open === s.slug ? 'kapat' : 'aç'}`} onClick={() => setOpen(open === s.slug ? null : s.slug)}>{open === s.slug ? '–' : '+'}</button>
+              <div className="svc-mobile-vg"><Vignette slug={s.slug} /><div className="svc-tags">{s.tags.map(t => <span key={t}>{t}</span>)}</div></div>
+            </Reveal>
+          ))}
+          <div className={`svc-preview ${cur ? 'is-on' : ''}`} ref={preview} style={{ '--c': cur?.color }} aria-hidden="true">
+            {services.map(s => <div key={s.slug} className={`svc-pv ${hover === s.slug ? 'is-on' : ''}`}><Vignette slug={s.slug} /></div>)}
           </div>
         </div>
-      </motion.section>
+      </div>
+    </section>
+  );
+}
 
-      <motion.section className="section service-section" initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} variants={stagger}>
-        <div className="service-layout">
-          <motion.div className="service-intro" variants={fade}>
-            <h2>Şablon değil,<br />ihtiyaca göre sistem.</h2>
-            <p className="muted">Kurumsal disiplinle ürün odaklı geliştirmeyi birleştiriyorum. Hedef; gösterişli ama boş değil, sade ama etkisiz olmayan işler üretmek.</p>
-            <Link className="btn" to="/iletisim" style={{ marginTop: 28 }}>Bir proje konuşalım <ArrowUpRight size={16} /></Link>
-          </motion.div>
-          <div className="service-list">
-            {services.map((s) => {
-              const Icon = s.icon;
-              return (
-                <motion.article className="service-row" key={s.no} variants={fade}>
-                  <div className="service-no">{s.no}</div>
-                  <div className="service-icon"><Icon size={20} /></div>
-                  <div className="service-body">
-                    <h3>{s.title}</h3>
-                    <p>{s.desc}</p>
-                  </div>
-                </motion.article>
-              );
-            })}
+function FeaturedWork() {
+  const list = FEATURED.map(t => featuredProjects.find(p => p.title === t)).filter(Boolean);
+  return (
+    <section className="section work">
+      <div className="wrap">
+        <div className="sec-head">
+          <div><div className="sec-index"><b>03</b><span>Seçili işler</span></div><SplitLines className="display-l" lines={['Canlıda,', 'çalışıyor.']} /></div>
+          <div className="work-head-side">
+            <p className="lead">Ekran görüntüsü değil, şu an yayında olan siteler. Her birinin arkasında panelden yönetilen bir altyapı var.</p>
+            <Link to="/projeler" className="text-link">Tüm {featuredProjects.length} projeyi görün <ArrowUpRight size={15} /></Link>
           </div>
         </div>
-      </motion.section>
-
-      <motion.section className="section" initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} variants={stagger}>
-        <div className="section-head">
-          <div><h2>Fikirden <span className="gradient-text">canlı ürüne.</span></h2></div>
-          <p>Sadece kod yazmak değil; problemi anlamak, doğru çözümü seçmek ve yayına almak.</p>
-        </div>
-        <div className="process-grid">
-          {[
-            { n: '01 / ANALİZ', t: 'Problemi Anla', d: 'İhtiyacı netleştirir, kullanıcı akışını ve teknik gereksinimleri çıkarırım.' },
-            { n: '02 / GELİŞTİR', t: 'Temiz Kod Yaz', d: 'Component yapısı, API, veritabanı ve responsive arayüzü birlikte kurgularım.' },
-            { n: '03 / YAYINLA', t: 'Canlıya Al', d: 'Test, optimizasyon ve deploy süreciyle ürünü kullanılabilir hale getiririm.' }
-          ].map(p => (
-            <motion.div className="process-card" key={p.n} variants={fade}><div className="num">{p.n}</div><h3>{p.t}</h3><p>{p.d}</p></motion.div>
-          ))}
-        </div>
-      </motion.section>
-
-      <motion.section className="section logo-wall-section" initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} variants={stagger}>
-        <div className="section-head">
-          <div><h2>Üzerinde çalışılan <span className="gradient-text">markalar.</span></h2></div>
-          <p>Canlı projelerden seçili markalar. Detaylar proje sayfalarında.</p>
-        </div>
-        <div className="logo-wall">
-          {logos.map((p) => (
-            <motion.a key={p.title} href={p.url} target="_blank" rel="noopener noreferrer" className="logo-tile" variants={fade} aria-label={p.title}>
-              <ProjectLogo project={p} size={40} />
-              <div className="logo-tile-meta">
-                <strong>{p.title}</strong>
-                <span>{domainOf(p.url)}</span>
-              </div>
-            </motion.a>
-          ))}
-        </div>
-      </motion.section>
-
-      <motion.section className="section" style={{ paddingTop: 0 }} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} variants={stagger}>
-        <div className="section-head">
-          <div><h2>Son projeler</h2></div>
-          <Link className="btn" to="/projeler">Tüm Projeler</Link>
-        </div>
-        <div className="projects-grid">
-          {featuredProjects.slice(0, 6).map((p) => {
-            const slug = projectSlug(p);
+        <div className="work-grid">
+          {list.map((p, i) => {
+            const st = storyOf(p);
             return (
-              <motion.article key={p.title} className="project-card" variants={fade}>
-                <Link to={`/projeler/${slug}`} className="thumb" aria-label={`${p.title} detayları`}>
-                  <ProjectVisual project={p} />
-                </Link>
-                <div className="head-row">
-                  <ProjectLogo project={p} />
-                  <div className="top" style={{ flex: 1 }}>
-                    <div><h3>{p.title}</h3><div className="muted">{domainOf(p.url)}</div></div>
-                    <span className="year">{p.year}</span>
+              <motion.article key={p.title} className={`work-card w${i + 1}`} initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: .9, ease, delay: (i % 2) * .08 }}>
+                <Link to={`/projeler/${projectSlug(p)}`} data-cursor="Hikâye">
+                  <motion.div className="work-media" initial={{ clipPath: 'inset(18% 10% 18% 10%)' }} whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 1.2, ease }}>
+                    <ProjectVisual project={p} crop={i === 0 || i === 3 ? 760 : 900} width={1200} />
+                  </motion.div>
+                  <div className="work-meta">
+                    <span className="mono">{String(i + 1).padStart(2, '0')} · {st.sector}</span>
+                    <h3>{p.title}</h3>
+                    <p>{st.summary}</p>
+                    <div className="work-tags">{p.stack.slice(0, 4).map(s => <span key={s}>{s}</span>)}</div>
                   </div>
-                </div>
-                <p>{p.desc}</p>
-                <div className="tag-row">{p.stack.map((s) => <span key={s} className="tag">{s}</span>)}</div>
-                <div className="meta-line"><span>{p.type}</span><span>{p.year}</span>{p.url && p.url !== '#' && <span>Canlı</span>}</div>
-                <Link className="project-link" to={`/projeler/${slug}`}>Detayları Gör <ArrowRight size={14} /></Link>
+                </Link>
               </motion.article>
             );
           })}
         </div>
-      </motion.section>
+      </div>
+    </section>
+  );
+}
 
-      <motion.section className="section faq-section" initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} variants={stagger}>
-        <div className="faq-layout">
-          <motion.div variants={fade}>
-            <h2>Net cevaplar,<br />gereksiz vaat yok.</h2>
-            <p className="muted" style={{ marginTop: 20, maxWidth: 480 }}>Proje süreci, kapsam ve yayından sonrası hakkında en çok sorulan konuları kısa ve açık biçimde topladım.</p>
-          </motion.div>
-          <motion.div className="faq-list" variants={fade}>
-            {faqs.map((item, i) => (
-              <FAQItem key={item.q} item={item} index={i} open={openFaq === i} onToggle={() => setOpenFaq(openFaq === i ? -1 : i)} />
+const labTabs = [
+  { id: 'site', name: 'Site kurucu', hint: 'Renk, stil ve tipografiyi değiştirin', path: '/web-tasarim', svc: 'Web Tasarım' },
+  { id: 'shop', name: 'Ürün stüdyosu', hint: 'Çantayı kişiselleştirin, sepete ekleyin', path: '/e-ticaret', svc: 'E-Ticaret' },
+  { id: 'app', name: 'Mobil prototip', hint: 'Dokunun, kaydedin, temayı değiştirin', path: '/mobil-uygulama', svc: 'Mobil Uygulama' },
+  { id: 'panel', name: 'Yönetim paneli', hint: 'Sipariş ekleyin, durum değiştirin', path: '/ozel-yazilim', svc: 'Özel Yazılım' },
+];
+function Lab() {
+  const [tab, setTab] = useState('site');
+  const t = labTabs.find(x => x.id === tab);
+  return (
+    <section className="section lab" id="laboratuvar">
+      <div className="wrap">
+        <div className="lab-head">
+          <div><div className="sec-index"><b>04</b><span>Deneyim alanı</span></div><SplitLines className="display-l" lines={['Anlatmayalım,', 'deneyin.']} /></div>
+          <p className="lead">Yaptığımız işin küçük ama gerçekten çalışan örnekleri. Kurcalayın — bozamazsınız.</p>
+        </div>
+        <div className="lab-tabs" role="tablist" aria-label="Demolar">
+          {labTabs.map((x, i) => (
+            <button key={x.id} type="button" role="tab" aria-selected={tab === x.id} aria-controls="lab-panel" className={`lab-tab ${tab === x.id ? 'is-on' : ''}`} onClick={() => setTab(x.id)}>
+              <span className="mono">{String(i + 1).padStart(2, '0')}</span><strong>{x.name}</strong><small>{x.hint}</small>
+            </button>
+          ))}
+        </div>
+        <div className="lab-panel" id="lab-panel" role="tabpanel">
+          <AnimatePresence mode="wait">
+            <motion.div key={tab} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: .4, ease }}>
+              <Suspense fallback={<div className="page-loading lab-loading"><span>Demo yükleniyor</span></div>}>
+              {tab === 'site' && <SiteBuilder compact />}
+              {tab === 'shop' && <ProductCustomizer />}
+              {tab === 'app' && <div className="lab-app"><AppPrototype /><div className="lab-app-note"><h3 className="display-s">Başparmakla<br />test edildi.</h3><p className="muted">Su takibi uygulaması prototipi: dört ekran, gerçek durum yönetimi, koyu tema ve dokunsal geri bildirim. Mobilde açarsanız titreşimi de hissedersiniz.</p></div></div>}
+              {tab === 'panel' && <AdminDemo />}
+              </Suspense>
+            </motion.div>
+          </AnimatePresence>
+          <Link to={t.path} className="lab-more text-link">{t.svc} hizmetini inceleyin <ArrowUpRight size={15} /></Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Process() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.7', 'end 0.6'] });
+  const h = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+  return (
+    <section className="section process" ref={ref}>
+      <div className="wrap pr-grid">
+        <div className="pr-side">
+          <div className="sec-index"><b>05</b><span>Süreç</span></div>
+          <SplitLines className="display-l" lines={['Fikirden', 'yayına', 'beş durak.']} />
+          <p className="muted pr-note">Tipik bir kurumsal site 3–6 hafta, e-ticaret ve özel yazılım 6–10 hafta sürer. Her durağın sonunda elinizde somut bir çıktı olur.</p>
+        </div>
+        <div className="pr-steps">
+          <div className="pr-line" aria-hidden="true"><motion.i style={{ height: h }} /></div>
+          {process.map((s, i) => (
+            <Reveal key={s.no} className="pr-step">
+              <span className="pr-no" aria-hidden="true">{s.no}</span>
+              <div className="pr-body">
+                <div className="pr-top"><h3>{s.name}</h3><span className="mono">{s.time}</span></div>
+                <p>{s.text}</p>
+                <span className="pr-out">Çıktı → {s.out}</span>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhyUs() {
+  const sectors = new Set(featuredProjects.map(sectorOf)).size;
+  const facts = [
+    { n: `${featuredProjects.length}+`, t: 'canlı proje', d: 'Ajans temposunda, farklı sektörlerde yayına alınmış ve hâlâ çalışan siteler.' },
+    { n: `${sectors}`, t: 'farklı sektör', d: 'Sanayiden belediyelere, otellerden diyetisyenlere — her birinin dili ayrı.' },
+    { n: '0', t: 'hazır tema', d: 'Her proje sıfırdan tasarlanır. Rakibinizin sitesine benzemez.' },
+    { n: '1', t: 'muhatap', d: 'Tasarımcı, yazılımcı ve yayıncı aynı kişi. Bilgi el değiştirirken kaybolmaz.' },
+  ];
+  return (
+    <section className="section why">
+      <div className="wrap">
+        <div className="sec-head">
+          <div><div className="sec-index"><b>06</b><span>Neden biz</span></div><SplitLines className="display-l" lines={['Farkı', 'kaydırarak görün.']} /></div>
+          <p className="lead">Soldaki tanıdık geldiyse yalnız değilsiniz. Aynı içerik, iki farklı yaklaşım — tutamacı sürükleyin.</p>
+        </div>
+        <Reveal><CompareSlider /></Reveal>
+        <div className="why-facts">
+          {facts.map((f, i) => (
+            <Reveal key={f.t} delay={i * .08} className="why-fact"><strong>{f.n}</strong><h3>{f.t}</h3><p>{f.d}</p></Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const groups = ['Tümü', 'Arayüz', 'Sunucu', 'Veri', 'Mobil', 'Tasarım', 'Büyüme'];
+const gColor = { 'Arayüz': 'var(--tomato)', 'Sunucu': 'var(--cobalt)', 'Veri': 'var(--sun)', 'Mobil': 'var(--mint)', 'Tasarım': 'var(--blush)', 'Büyüme': 'var(--paper-3)' };
+function Toolbox() {
+  const box = useRef(null);
+  const [g, setG] = useState('Tümü');
+  return (
+    <section className="section toolbox">
+      <div className="wrap tb-grid">
+        <div className="tb-side">
+          <div className="sec-index"><b>07</b><span>Alet çantası</span></div>
+          <SplitLines className="display-m" lines={['Doğru iş için', 'doğru alet.']} />
+          <p className="muted">Teknolojiyi moda diye değil, işinize yaradığı için seçeriz. Etiketleri sürükleyip karıştırabilirsiniz.</p>
+          <div className="tb-filters" role="group" aria-label="Kategori">
+            {groups.map(x => <button key={x} type="button" className="chip" aria-pressed={g === x} onClick={() => setG(x)}>{x}</button>)}
+          </div>
+          <div className="tb-skills">
+            {profile.skills.slice(0, 6).map(s => (
+              <div key={s.name} className="tb-skill"><span>{s.name}</span><motion.i initial={{ scaleX: 0 }} whileInView={{ scaleX: s.level / 100 }} viewport={{ once: true }} transition={{ duration: 1.2, ease }} /></div>
             ))}
-          </motion.div>
+          </div>
         </div>
-      </motion.section>
+        <div className="tb-pile" ref={box}>
+          {tools.map((t, i) => (
+            <motion.button type="button" key={t.name} className={`tb-chip ${g !== 'Tümü' && g !== t.group ? 'is-dim' : ''}`} style={{ '--c': gColor[t.group], '--r': `${(i * 37 % 24) - 12}deg` }}
+              drag dragConstraints={box} dragElastic={.2} whileDrag={{ scale: 1.12, zIndex: 5, rotate: 0 }} whileHover={{ scale: 1.05 }}
+              onClick={() => setG(t.group)} aria-label={`${t.name} — ${t.group}`}>
+              {t.name}
+            </motion.button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-      <motion.section className="section" style={{ paddingTop: 0 }} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }} variants={fade}>
-        <div className="cta-band">
-          <div>
-            <h2>Aklındaki fikri<br />çalışan bir ürüne dönüştürelim.</h2>
-          </div>
-          <div className="cta-band-actions">
-            <p className="muted">İhtiyacını anlat, birlikte doğru kapsamı çıkaralım. Gereksiz karmaşıklık değil, işleyen bir çözüm.</p>
-            <div className="cta-row">
-              <Link className="btn primary" to="/iletisim">İletişime Geç <ArrowRight size={16} /></Link>
-              <Link className="btn" to="/projeler">Çalışmaları Gör</Link>
-            </div>
+function Contact() {
+  return (
+    <section className="section home-contact" id="iletisim">
+      <div className="wrap hcon-grid">
+        <div>
+          <div className="sec-index"><b>11</b><span>İletişim</span></div>
+          <SplitLines className="display-xl" lines={['Merhaba', 'demek', 'bedava.']} />
+          <div className="hcon-direct">
+            <a href={`mailto:${profile.email}`} className="hcon-mail">{profile.email}</a>
+            <a href="tel:+905345206939">{profile.phone}</a>
+            <span className="muted">{profile.location}</span>
           </div>
         </div>
-      </motion.section>
-    </div>
+        <Reveal className="hcon-form"><BriefForm compact /></Reveal>
+      </div>
+    </section>
+  );
+}
+
+export default function HomePage() {
+  useSeo({ ...pageSeo['/'], path: '/' });
+  return (
+    <>
+      <Hero />
+      <Manifesto />
+      <ServiceIndex />
+      <FeaturedWork />
+      <Lab />
+      <Process />
+      <WhyUs />
+      <Toolbox />
+      <Testimonials />
+      <FAQ />
+      <Contact />
+    </>
   );
 }
