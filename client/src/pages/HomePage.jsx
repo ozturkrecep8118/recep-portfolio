@@ -1,262 +1,166 @@
-﻿import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { useSeo } from '../components/Seo';
-import { Reveal, SplitLines, Magnetic, Marquee, ease } from '../components/motion';
-import HeroComposition from '../components/HeroComposition';
+import { Reveal, SplitLines, Magnetic, ease } from '../components/motion';
+import { KineticName, SignaturePortrait } from '../components/Identity';
+import { RemixControls } from '../components/Remix';
+import { useClock } from '../components/Layout';
 import ProjectVisual from '../components/ProjectVisual';
-import { FAQ, BriefForm, Vignette, CompareSlider, ScrollText, Testimonials } from '../components/sections';
-const SiteBuilder = lazy(() => import('../components/demos/SiteBuilder'));
-const ProductCustomizer = lazy(() => import('../components/demos/ProductCustomizer'));
-const AppPrototype = lazy(() => import('../components/demos/AppPrototype'));
-const AdminDemo = lazy(() => import('../components/demos/AdminDemo'));
-import { services, process, tools, pageSeo } from '../data/site';
+import { ScrollText, BriefForm } from '../components/sections';
+import { areas, now, pageSeo } from '../data/site';
+import { cases } from '../data/cases';
+import { notes, formatDate, readingMinutes } from '../data/notes';
 import { profile, featuredProjects } from '../data/profile';
-import { projectSlug, sectorOf } from '../lib/projects';
-import { storyOf } from '../lib/stories';
+import { projectSlug } from '../lib/projects';
 
-const words = [
-  { w: 'web siteleri', c: 'var(--tomato)' }, { w: 'mağazalar', c: 'var(--sun)' }, { w: 'paneller', c: 'var(--cobalt)' },
-  { w: 'uygulamalar', c: 'var(--mint)' }, { w: 'kampanyalar', c: 'var(--blush)' },
-];
-const FEATURED = ['Çabuk Tedarik', 'Kefeli Sanat', 'Esmak Makine', 'Sofort Kueche', 'DMall Alışveriş ve Yaşam Merkezi', 'Aluform Pekintaş'];
+const things = ['web siteleri', 'yönetim panelleri', 'ürün katalogları', 'küçük deneyler'];
 
-function RotatingWord() {
+function Rotator() {
   const [i, setI] = useState(0);
-  useEffect(() => { const t = setInterval(() => setI(v => (v + 1) % words.length), 2400); return () => clearInterval(t); }, []);
+  useEffect(() => { const t = setInterval(() => setI(v => (v + 1) % things.length), 2200); return () => clearInterval(t); }, []);
   return (
-    <span className="rot" aria-live="off">
-      <span className="sr-only">web siteleri, mağazalar, paneller, uygulamalar</span>
+    <span className="rot2">
+      <span className="sr-only">{things.join(', ')}</span>
       <AnimatePresence mode="wait">
-        <motion.span key={i} className="rot-word serif" style={{ '--mc': words[i].c }} aria-hidden="true"
-          initial={{ y: '100%', rotate: 4, opacity: 0 }} animate={{ y: '0%', rotate: 0, opacity: 1 }} exit={{ y: '-90%', rotate: -3, opacity: 0 }} transition={{ duration: .6, ease }}>
-          <span className="mark">{words[i].w}</span>
-        </motion.span>
+        <motion.span key={i} aria-hidden="true" className="rot2-w" initial={{ y: '90%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-80%', opacity: 0 }} transition={{ duration: .45, ease }}>{things[i]}</motion.span>
       </AnimatePresence>
     </span>
   );
 }
 
 function Hero() {
-  const hero = featuredProjects.find(p => p.title === 'Kefeli Sanat') || featuredProjects[0];
   return (
-    <section className="hero">
-      <div className="wrap hero-grid">
-        <div className="hero-top">
-          <motion.span className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .5 }}>Merhaba, ben Recep — bilgisayar mühendisi, Düzce</motion.span>
-          <motion.span className="hero-avail mono" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .7 }}><span className="pulse" /> Yeni projelere açığım</motion.span>
-        </div>
-        <h1 className="hero-title display-xl">
-          <SplitLines as="span" immediate delay={.35} lines={['Ekranda', 'iz bırakan']} />
-          <span className="split-line"><RotatingWord /></span>
-        </h1>
-        <div className="hero-bottom">
-          <Reveal className="hero-copy" delay={.8}>
-            <p className="lead">Tasarımı, kodu ve yayını tek elden düşünen bir web geliştiricisiyim. Ajansta sanayiden yeme-içmeye <b>{featuredProjects.length}+ canlı projede</b> görev aldım; hazır tema kullanmadan.</p>
-            <div className="hero-me"><img src={import.meta.env.BASE_URL + 'recep.jpg'} alt="" width="48" height="48" /><div><b>{profile.name}</b><span>{profile.title} · {profile.location}</span></div></div>
-            <div className="hero-ctas">
-              <Magnetic><Link to="/projeler" className="btn btn-ink">İşlerime göz atın <ArrowUpRight size={16} /></Link></Magnetic>
-              <a href="#hizmetler" className="btn btn-ghost">Neler yapıyorum <ArrowDownRight size={16} /></a>
+    <section className="me-hero">
+      <div className="wrap me-grid">
+        <div className="me-left">
+          <motion.p className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .2 }}>Merhaba, ben</motion.p>
+          <KineticName lines={['Recep', 'Öztürk']} className="me-name" />
+          <motion.p className="me-claim serif" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .9, duration: .8, ease }}>
+            Kodla düşünür, <span className="mark" style={{ '--mc': 'var(--sun)' }}>tasarımla</span> anlatırım.
+          </motion.p>
+          <motion.div className="me-intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: .8, ease }}>
+            <p>Düzce’de yaşayan bir bilgisayar mühendisiyim. Güzel görünen ve düzgün çalışan <Rotator /> yapıyorum.</p>
+            <div className="me-ctas">
+              <Magnetic><Link to="/projeler" className="btn btn-ink">Projelerim <ArrowUpRight size={16} /></Link></Magnetic>
+              <Link to="/hakkimda" className="btn btn-ghost">Ben kimim? <ArrowRight size={16} /></Link>
             </div>
-          </Reveal>
-          <motion.div className="hero-art" initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, ease, delay: .5 }}>
-            <HeroComposition project={hero} />
           </motion.div>
         </div>
-      </div>
-      <div className="hero-ticker">
-        <Marquee speed={60}>
-          {featuredProjects.slice(0, 40).map(p => <span key={p.title} className="ht-item">{p.title}<i>✺</i></span>)}
-        </Marquee>
-      </div>
-    </section>
-  );
-}
-
-function Manifesto() {
-  return (
-    <section className="section manifesto">
-      <div className="wrap mf-grid">
-        <div className="sec-index"><b>01</b><span>Yaklaşımım</span></div>
-        <ScrollText className="mf-text" text="Bir web sitesi broşür değildir. Gece yarısı da çalışan en iyi satış temsilcinizdir. Ben onu öyle tasarlıyor, öyle kodluyor ve öyle yayına alıyorum — hazır tema yok, kopyala-yapıştır yok, ölçmeden karar yok." />
-        <div className="mf-principles">
-          {[['Önce dinlerim', 'Renk seçmeden önce işinizi, müşterinizi ve rakibinizi anlarım.'], ['Sonra çizerim', 'Her proje markaya özel tipografi, renk ve hareket diliyle sıfırdan tasarlanır.'], ['En son kodlarım', 'Hızlı, erişilebilir ve sizin yönetebileceğiniz temiz bir altyapıyla.']].map(([t, d], i) => (
-            <Reveal key={t} delay={i * .1} className="mf-p"><span className="mf-n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></Reveal>
-          ))}
-        </div>
+        <motion.div className="me-right" initial={{ opacity: 0, rotate: 3, y: 30 }} animate={{ opacity: 1, rotate: 0, y: 0 }} transition={{ duration: 1.1, ease, delay: .3 }}>
+          <SignaturePortrait name={profile.name} photo={import.meta.env.BASE_URL + 'recep.jpg'} />
+          <p className="me-sig-note"><span className="mono">Dijital imzam</span> Bu desen adımdan üretildi — karelere dokun, dönsünler. <Link to="/laboratuvar#imza" className="text-link">Seninkini üret <ArrowUpRight size={13} /></Link></p>
+        </motion.div>
       </div>
     </section>
   );
 }
 
-function ServiceIndex() {
-  const [hover, setHover] = useState(null);
-  const [open, setOpen] = useState(null);
-  const preview = useRef(null);
-  const listRef = useRef(null);
-  const move = (e) => {
-    const p = preview.current, l = listRef.current; if (!p || !l) return;
-    const r = l.getBoundingClientRect();
-    p.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px) translate(-50%, -50%)`;
-  };
-  const cur = services.find(s => s.slug === hover);
-  return (
-    <section className="section services" id="hizmetler">
-      <div className="wrap">
-        <div className="sec-head">
-          <div><div className="sec-index"><b>02</b><span>Hizmet endeksi</span></div><SplitLines className="display-l" lines={['Beş disiplin,', 'tek kişi.']} /></div>
-          <p className="lead">Her biri ayrı bir zanaat; hepsini aynı dilde ve birbirine bağlı düşünüyorum. Üzerine gelin, ne yaptığımı izleyin.</p>
-        </div>
-        <div className="svc-list" ref={listRef} onPointerMove={move} onPointerLeave={() => setHover(null)}>
-          {services.map((s, i) => (
-            <Reveal key={s.slug} delay={i * .05} className={`svc-row ${open === s.slug ? 'is-open' : ''}`} style={{ '--c': s.color, '--ink-on': s.ink }}>
-              <Link to={s.path} className="svc-link" onPointerEnter={() => setHover(s.slug)} onFocus={() => setHover(s.slug)} data-cursor="Keşfet">
-                <span className="svc-no mono">{s.no}</span>
-                <span className="svc-name">{s.name}</span>
-                <span className="svc-line">{s.line}</span>
-                <span className="svc-arrow" aria-hidden="true"><ArrowUpRight size={26} /></span>
-              </Link>
-              <button type="button" className="svc-toggle" aria-expanded={open === s.slug} aria-label={`${s.name} önizlemesini ${open === s.slug ? 'kapat' : 'aç'}`} onClick={() => setOpen(open === s.slug ? null : s.slug)}>{open === s.slug ? '–' : '+'}</button>
-              <div className="svc-mobile-vg"><Vignette slug={s.slug} /><div className="svc-tags">{s.tags.map(t => <span key={t}>{t}</span>)}</div></div>
-            </Reveal>
-          ))}
-          <div className={`svc-preview ${cur ? 'is-on' : ''}`} ref={preview} style={{ '--c': cur?.color }} aria-hidden="true">
-            {services.map(s => <div key={s.slug} className={`svc-pv ${hover === s.slug ? 'is-on' : ''}`}><Vignette slug={s.slug} /></div>)}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FeaturedWork() {
-  const list = FEATURED.map(t => featuredProjects.find(p => p.title === t)).filter(Boolean);
-  return (
-    <section className="section work">
-      <div className="wrap">
-        <div className="sec-head">
-          <div><div className="sec-index"><b>03</b><span>Seçili işler</span></div><SplitLines className="display-l" lines={['Canlıda,', 'çalışıyor.']} /></div>
-          <div className="work-head-side">
-            <p className="lead">Ajansta geliştirme ve yayın süreçlerinde görev aldığım kurumsal sitelerden seçmeler. Her birinin arkasında panelden yönetilen bir altyapı var.</p>
-            <Link to="/projeler" className="text-link">Tüm {featuredProjects.length} projeyi görün <ArrowUpRight size={15} /></Link>
-          </div>
-        </div>
-        <div className="work-grid">
-          {list.map((p, i) => {
-            const st = storyOf(p);
-            return (
-              <motion.article key={p.title} className={`work-card w${i + 1}`} initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: .9, ease, delay: (i % 2) * .08 }}>
-                <Link to={`/projeler/${projectSlug(p)}`} data-cursor="Hikâye">
-                  <motion.div className="work-media" initial={{ clipPath: 'inset(18% 10% 18% 10%)' }} whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 1.2, ease }}>
-                    <ProjectVisual project={p} crop={i === 0 || i === 3 ? 760 : 900} width={1200} />
-                  </motion.div>
-                  <div className="work-meta">
-                    <span className="mono">{String(i + 1).padStart(2, '0')} · {st.sector}</span>
-                    <h3>{p.title}</h3>
-                    <p>{st.summary}</p>
-                    <div className="work-tags">{p.stack.slice(0, 4).map(s => <span key={s}>{s}</span>)}</div>
-                  </div>
-                </Link>
-              </motion.article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const labTabs = [
-  { id: 'site', name: 'Site kurucu', hint: 'Renk, stil ve tipografiyi değiştirin', path: '/web-tasarim', svc: 'Web Tasarım' },
-  { id: 'shop', name: 'Ürün atölyesi', hint: 'Çantayı kişiselleştirin, sepete ekleyin', path: '/e-ticaret', svc: 'E-Ticaret' },
-  { id: 'app', name: 'Mobil prototip', hint: 'Dokunun, kaydedin, temayı değiştirin', path: '/mobil-uygulama', svc: 'Mobil Uygulama' },
-  { id: 'panel', name: 'Yönetim paneli', hint: 'Sipariş ekleyin, durum değiştirin', path: '/ozel-yazilim', svc: 'Özel Yazılım' },
-];
-function Lab() {
-  const [tab, setTab] = useState('site');
-  const t = labTabs.find(x => x.id === tab);
-  return (
-    <section className="section lab" id="laboratuvar">
-      <div className="wrap">
-        <div className="lab-head">
-          <div><div className="sec-index"><b>04</b><span>Deneyim alanı</span></div><SplitLines className="display-l" lines={['Anlatmayalım,', 'deneyin.']} /></div>
-          <p className="lead">Yaptığım işin küçük ama gerçekten çalışan örnekleri. Kurcalayın — bozamazsınız.</p>
-        </div>
-        <div className="lab-tabs" role="tablist" aria-label="Demolar">
-          {labTabs.map((x, i) => (
-            <button key={x.id} type="button" role="tab" aria-selected={tab === x.id} aria-controls="lab-panel" className={`lab-tab ${tab === x.id ? 'is-on' : ''}`} onClick={() => setTab(x.id)}>
-              <span className="mono">{String(i + 1).padStart(2, '0')}</span><strong>{x.name}</strong><small>{x.hint}</small>
-            </button>
-          ))}
-        </div>
-        <div className="lab-panel" id="lab-panel" role="tabpanel">
-          <AnimatePresence mode="wait">
-            <motion.div key={tab} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: .4, ease }}>
-              <Suspense fallback={<div className="page-loading lab-loading"><span>Demo yükleniyor</span></div>}>
-              {tab === 'site' && <SiteBuilder compact />}
-              {tab === 'shop' && <ProductCustomizer />}
-              {tab === 'app' && <div className="lab-app"><AppPrototype /><div className="lab-app-note"><h3 className="display-s">Başparmakla<br />test edildi.</h3><p className="muted">Su takibi uygulaması prototipi: dört ekran, gerçek durum yönetimi, koyu tema ve dokunsal geri bildirim. Mobilde açarsanız titreşimi de hissedersiniz.</p></div></div>}
-              {tab === 'panel' && <AdminDemo />}
-              </Suspense>
-            </motion.div>
-          </AnimatePresence>
-          <Link to={t.path} className="lab-more text-link">{t.svc} hizmetini inceleyin <ArrowUpRight size={15} /></Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Process() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.7', 'end 0.6'] });
-  const h = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
-  return (
-    <section className="section process" ref={ref}>
-      <div className="wrap pr-grid">
-        <div className="pr-side">
-          <div className="sec-index"><b>05</b><span>Süreç</span></div>
-          <SplitLines className="display-l" lines={['Fikirden', 'yayına', 'beş durak.']} />
-          <p className="muted pr-note">Tipik bir kurumsal site 3–6 hafta, e-ticaret ve özel yazılım 6–10 hafta sürer. Her durağın sonunda elinizde somut bir çıktı olur.</p>
-        </div>
-        <div className="pr-steps">
-          <div className="pr-line" aria-hidden="true"><motion.i style={{ height: h }} /></div>
-          {process.map((s, i) => (
-            <Reveal key={s.no} className="pr-step">
-              <span className="pr-no" aria-hidden="true">{s.no}</span>
-              <div className="pr-body">
-                <div className="pr-top"><h3>{s.name}</h3><span className="mono">{s.time}</span></div>
-                <p>{s.text}</p>
-                <span className="pr-out">Çıktı → {s.out}</span>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function WhyUs() {
-  const sectors = new Set(featuredProjects.map(sectorOf)).size;
-  const facts = [
-    { n: `${featuredProjects.length}+`, t: 'canlı proje', d: 'Ajans temposunda, farklı sektörlerde geliştirme ve yayın süreçlerinde görev aldığım siteler.' },
-    { n: `${sectors}`, t: 'farklı sektör', d: 'Sanayiden belediyelere, otellerden diyetisyenlere — her birinin dili ayrı.' },
-    { n: '0', t: 'hazır tema', d: 'Her proje sıfırdan tasarlanır. Rakibinizin sitesine benzemez.' },
-    { n: '1', t: 'muhatap', d: 'Tasarım, kod ve yayın aynı kişide: bende. Bilgi el değiştirirken kaybolmaz.' },
+function NowBoard() {
+  const time = useClock();
+  const items = [
+    { k: 'Durum', v: now.status, c: 'var(--mint)' },
+    { k: 'Üzerinde çalışıyorum', v: now.building, c: 'var(--sun)' },
+    { k: 'Öğreniyorum', v: now.learning, c: 'var(--blush)' },
+    { k: 'Düzce’de saat', v: time, c: 'var(--paper-3)', big: true },
   ];
   return (
-    <section className="section why">
+    <section className="nowb" aria-label="Şu an">
+      <div className="wrap nowb-grid">
+        <span className="nowb-tag mono">Şu an</span>
+        {items.map(it => <div key={it.k} className="nowb-item" style={{ '--c': it.c }}><span>{it.k}</span><b className={it.big ? 'is-big' : ''}>{it.v}</b></div>)}
+      </div>
+    </section>
+  );
+}
+
+function Intro() {
+  return (
+    <section className="section me-introsec">
       <div className="wrap">
-        <div className="sec-head">
-          <div><div className="sec-index"><b>06</b><span>Neden ben</span></div><SplitLines className="display-l" lines={['Farkı', 'kaydırarak görün.']} /></div>
-          <p className="lead">Soldaki tanıdık geldiyse yalnız değilsiniz. Aynı içerik, iki farklı yaklaşım — tutamacı sürükleyin.</p>
-        </div>
-        <Reveal><CompareSlider /></Reveal>
-        <div className="why-facts">
-          {facts.map((f, i) => (
-            <Reveal key={f.t} delay={i * .08} className="why-fact"><strong>{f.n}</strong><h3>{f.t}</h3><p>{f.d}</p></Reveal>
+        <ScrollText className="mf-text" text="Üniversitede bilgisayar mühendisliği okudum, ardından bir dijital ajansta iki yıla yakın çalıştım. Sanayiden tiyatroya, belediyelerden otellere 240’tan fazla sitenin mutfağında bulundum. Oradan şunu öğrendim: iyi bir site önce düzgün çalışır, sonra güzel görünür — ikisi birden olmalı." />
+      </div>
+    </section>
+  );
+}
+
+/* Seçili işler: masaüstünde dikey kaydırma yatay bir şeride dönüşür. */
+function Showcase() {
+  const outer = useRef(null);
+  const track = useRef(null);
+  const [dist, setDist] = useState(0);
+  const [pin, setPin] = useState(true);
+  useLayoutEffect(() => {
+    const measure = () => {
+      setPin(window.matchMedia('(min-width: 900px)').matches);
+      if (track.current) setDist(Math.max(0, track.current.scrollWidth - window.innerWidth));
+    };
+    measure();
+    const ro = new ResizeObserver(measure); if (track.current) ro.observe(track.current);
+    window.addEventListener('resize', measure);
+    return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
+  }, []);
+  const { scrollYProgress } = useScroll({ target: outer, offset: ['start start', 'end end'] });
+  const x = useTransform(scrollYProgress, [0, 1], [0, -dist]);
+  const list = cases.map(c => ({ ...c, p: featuredProjects.find(p => p.title === c.title) })).filter(c => c.p);
+
+  return (
+    <section className="show" ref={outer} style={{ height: pin ? `calc(100vh + ${dist}px)` : 'auto' }}>
+      <div className={pin ? 'show-sticky' : ''}>
+        <motion.div className="show-track" ref={track} style={pin ? { x } : undefined}>
+          <div className="show-intro">
+            <div className="sec-index"><b>01</b><span>Seçili işler</span></div>
+            <SplitLines className="display-l" lines={['Elimden', 'geçenler.']} />
+            <p className="muted">Ajansta geliştirme ve yayın süreçlerinde görev aldığım projelerden altısı.{pin && <b> Kaydırmaya devam et →</b>}</p>
+          </div>
+          {list.map((c, i) => (
+            <article key={c.title} className="show-card" style={{ '--c': c.color }}>
+              <Link to={`/projeler/${projectSlug(c.p)}`} className="show-media" data-cursor="Hikâye">
+                <ProjectVisual project={c.p} crop={760} width={1200} />
+                <span className="show-no">{String(i + 1).padStart(2, '0')}</span>
+              </Link>
+              <div className="show-info">
+                <span className="mono">{c.kind}</span>
+                <h3>{c.short || c.title}</h3>
+                <p>{c.tagline}</p>
+                <div className="show-tags">{c.stack.slice(0, 4).map(s => <span key={s}>{s}</span>)}</div>
+                <div className="show-links">
+                  <Link to={`/projeler/${projectSlug(c.p)}`} className="text-link">Hikâyesi <ArrowRight size={14} /></Link>
+                  <a href={c.p.url} target="_blank" rel="noopener noreferrer" className="text-link">Canlı site <ArrowUpRight size={14} /></a>
+                </div>
+              </div>
+            </article>
+          ))}
+          <Link to="/projeler" className="show-end" data-cursor="Tümü">
+            <span className="mono">ve {featuredProjects.length - list.length} proje daha</span>
+            <strong>Tüm<br />projelerim</strong>
+            <ArrowUpRight size={40} />
+          </Link>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function Doings() {
+  const [on, setOn] = useState(null);
+  return (
+    <section className="section doings">
+      <div className="wrap">
+        <div className="sec-index"><b>02</b><span>Neler yapıyorum?</span></div>
+        <p className="doings-ben serif">Ben…</p>
+        <div className="doings-list" onMouseLeave={() => setOn(null)}>
+          {areas.map(a => (
+            <Link key={a.id} to={`/uzmanlik#${a.id}`} className={`doing ${on === a.id ? 'is-on' : ''} ${on && on !== a.id ? 'is-off' : ''}`} style={{ '--c': a.color }}
+              onMouseEnter={() => setOn(a.id)} onFocus={() => setOn(a.id)} data-cursor="Demo">
+              <span className="doing-verb">{a.verb}<i>.</i></span>
+              <span className="doing-more">
+                <small className="mono">{a.no} · {a.name}</small>
+                <span>{a.did[0]}</span>
+                <span className="doing-cta">Çalışan demosunu gör <ArrowUpRight size={14} /></span>
+              </span>
+            </Link>
           ))}
         </div>
       </div>
@@ -264,34 +168,74 @@ function WhyUs() {
   );
 }
 
-const groups = ['Tümü', 'Arayüz', 'Sunucu', 'Veri', 'Mobil', 'Tasarım', 'Büyüme'];
-const gColor = { 'Arayüz': 'var(--tomato)', 'Sunucu': 'var(--cobalt)', 'Veri': 'var(--sun)', 'Mobil': 'var(--mint)', 'Tasarım': 'var(--blush)', 'Büyüme': 'var(--paper-3)' };
-function Toolbox() {
-  const box = useRef(null);
-  const [g, setG] = useState('Tümü');
+function RemixSection() {
   return (
-    <section className="section toolbox">
-      <div className="wrap tb-grid">
-        <div className="tb-side">
-          <div className="sec-index"><b>07</b><span>Alet çantası</span></div>
-          <SplitLines className="display-m" lines={['Doğru iş için', 'doğru alet.']} />
-          <p className="muted">Teknolojiyi moda diye değil, işinize yaradığı için seçerim. Etiketleri sürükleyip karıştırabilirsiniz.</p>
-          <div className="tb-filters" role="group" aria-label="Kategori">
-            {groups.map(x => <button key={x} type="button" className="chip" aria-pressed={g === x} onClick={() => setG(x)}>{x}</button>)}
-          </div>
-          <div className="tb-skills">
-            {profile.skills.slice(0, 6).map(s => (
-              <div key={s.name} className="tb-skill"><span>{s.name}</span><motion.i initial={{ scaleX: 0 }} whileInView={{ scaleX: s.level / 100 }} viewport={{ once: true }} transition={{ duration: 1.2, ease }} /></div>
+    <section className="section remix-sec">
+      <div className="wrap remix-grid">
+        <div>
+          <div className="sec-index"><b>03</b><span>Bu site senin de</span></div>
+          <SplitLines className="display-m" lines={['Beğenmedin mi?', 'Değiştir.']} />
+          <p className="lead remix-lead">Bu sitenin bütün renkleri, zemini ve başlık yazısı birkaç tasarım değişkenine bağlı. Buradan oynadığında <b>sitenin tamamı</b> anında değişir; sayfalar arasında gezerken seçimin seninle gelir.</p>
+          <p className="muted">Sağ alttaki <b>Remix</b> düğmesiyle her sayfadan ulaşabilirsin.</p>
+        </div>
+        <Reveal className="remix-box"><RemixControls /></Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Path() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.6'] });
+  const len = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const stops = [
+    { y: '2020', t: 'Bilgisayar mühendisliğine başladım', s: 'Düzce Üniversitesi' },
+    { y: '2023', t: 'Swift stajı', s: 'Düzce Üniversitesi' },
+    { y: '2024', t: 'Mezuniyet · GNO 3.52', s: 'Bilgisayar Mühendisliği' },
+    { y: '2024', t: 'Web geliştirme stajı', s: 'Serbay Interactive' },
+    { y: '2024–26', t: 'Bilgisayar mühendisi', s: '240+ proje · Serbay Interactive' },
+    { y: 'Bugün', t: 'Kendi yolumda', s: now.status },
+  ];
+  return (
+    <section className="section path" ref={ref}>
+      <div className="wrap">
+        <div className="path-head">
+          <div><div className="sec-index"><b>04</b><span>Yol</span></div><SplitLines className="display-m" lines={['Buraya', 'nasıl geldim?']} /></div>
+          <Link to="/hakkimda" className="text-link">Hikâyenin tamamı <ArrowUpRight size={14} /></Link>
+        </div>
+        <div className="path-line">
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><motion.path d="M0 60 C 100 10, 200 110, 300 60 S 500 10, 600 60 S 800 110, 900 60 S 1100 10, 1200 60" style={{ pathLength: len }} /></svg>
+          <ol>
+            {stops.map((s, i) => (
+              <Reveal as="li" key={i} delay={i * .06} className="path-stop">
+                <span className="path-y">{s.y}</span><b>{s.t}</b><small>{s.s}</small>
+              </Reveal>
             ))}
-          </div>
+          </ol>
         </div>
-        <div className="tb-pile" ref={box}>
-          {tools.map((t, i) => (
-            <motion.button type="button" key={t.name} className={`tb-chip ${g !== 'Tümü' && g !== t.group ? 'is-dim' : ''}`} style={{ '--c': gColor[t.group], '--r': `${(i * 37 % 24) - 12}deg` }}
-              drag dragConstraints={box} dragElastic={.2} whileDrag={{ scale: 1.12, zIndex: 5, rotate: 0 }} whileHover={{ scale: 1.05 }}
-              onClick={() => setG(t.group)} aria-label={`${t.name} — ${t.group}`}>
-              {t.name}
-            </motion.button>
+      </div>
+    </section>
+  );
+}
+
+function LatestNotes() {
+  return (
+    <section className="section latest">
+      <div className="wrap">
+        <div className="path-head">
+          <div><div className="sec-index"><b>05</b><span>Notlar</span></div><SplitLines className="display-m" lines={['Defterimden.']} /></div>
+          <Link to="/notlar" className="text-link">Tüm notlar <ArrowUpRight size={14} /></Link>
+        </div>
+        <div className="latest-list">
+          {notes.slice(0, 3).map((n, i) => (
+            <Reveal key={n.slug} delay={i * .06}>
+              <Link to={`/notlar/${n.slug}`} className="latest-row" style={{ '--c': n.color }}>
+                <span className="mono">{formatDate(n.date)} · {readingMinutes(n)} dk</span>
+                <strong>{n.title}</strong>
+                <span className="latest-ex">{n.excerpt}</span>
+                <ArrowUpRight size={22} />
+              </Link>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -299,17 +243,16 @@ function Toolbox() {
   );
 }
 
-function Contact() {
+function Hello() {
   return (
-    <section className="section home-contact" id="iletisim">
+    <section className="section hello" id="merhaba">
       <div className="wrap hcon-grid">
         <div>
-          <div className="sec-index"><b>11</b><span>İletişim</span></div>
-          <SplitLines className="display-xl" lines={['Merhaba', 'demek', 'bedava.']} />
+          <div className="sec-index"><b>06</b><span>İletişim</span></div>
+          <SplitLines className="display-xl" lines={['Merhaba', 'de.']} />
           <div className="hcon-direct">
             <a href={`mailto:${profile.email}`} className="hcon-mail">{profile.email}</a>
-            <a href="tel:+905345206939">{profile.phone}</a>
-            <span className="muted">{profile.location}</span>
+            <span className="muted">Bir proje, bir iş fırsatı ya da sadece bir soru — hepsine dönüş yaparım.</span>
           </div>
         </div>
         <Reveal className="hcon-form"><BriefForm compact /></Reveal>
@@ -323,16 +266,14 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Manifesto />
-      <ServiceIndex />
-      <FeaturedWork />
-      <Lab />
-      <Process />
-      <WhyUs />
-      <Toolbox />
-      <Testimonials />
-      <FAQ />
-      <Contact />
+      <NowBoard />
+      <Intro />
+      <Showcase />
+      <Doings />
+      <RemixSection />
+      <Path />
+      <LatestNotes />
+      <Hello />
     </>
   );
 }

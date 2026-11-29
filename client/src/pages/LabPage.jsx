@@ -3,7 +3,9 @@ import { Play, RefreshCw, Send, Pause, RotateCcw, ArrowUp, ArrowDown, ArrowLeft,
 import { useSeo } from '../components/Seo';
 import { SplitLines, Reveal } from '../components/motion';
 import { profile, featuredProjects } from '../data/profile';
-import { pageSeo, services } from '../data/site';
+import { pageSeo, areas, now } from '../data/site';
+import { SignatureMaker } from '../components/Identity';
+import { notes } from '../data/notes';
 
 const defaultCode = `<style>
   body { font-family: system-ui; background: #F4F0E8; color: #17140F;
@@ -23,14 +25,16 @@ const defaultCode = `<style>
 function answer(question) {
   const q = question.toLocaleLowerCase('tr');
   if (q.includes('kim') || q.includes('recep')) return `${profile.name}, ${profile.location} merkezli bir ${profile.title}. ${profile.summary}`;
-  if (q.includes('hizmet') || q.includes('ne yap')) return `Hizmetler: ${services.map(s => s.name).join(', ')}. Her birinin sayfasında çalışan bir demo var.`;
+  if (q.includes('uzman') || q.includes('ne yap') || q.includes('hizmet')) return `Uzmanlık alanlarım: ${areas.map(a => a.name).join(', ')}. Uzmanlık sayfasında her birinin çalışan bir demosu var.`;
+  if (q.includes('not') || q.includes('blog') || q.includes('yazı')) return `Son notlarım: ${notes.slice(0, 3).map(n => n.title).join(' · ')}.`;
+  if (q.includes('müsait') || q.includes('açık') || q.includes('şu an')) return `${now.status}. Şu an ${now.building.toLocaleLowerCase('tr')} üzerinde çalışıyorum.`;
   if (q.includes('yetenek') || q.includes('stack') || q.includes('teknoloji')) return `Öne çıkan yetkinlikler: ${profile.skills.map(s => s.name).join(', ')}.`;
   if (q.includes('proje')) return `${featuredProjects.length}+ canlı proje var. Örnekler: ${featuredProjects.slice(0, 6).map(p => p.title).join(', ')}. Projeler sayfasında sektöre göre filtreleyebilirsin.`;
   if (q.includes('iletişim') || q.includes('mail') || q.includes('telefon') || q.includes('ulaş')) return `E-posta: ${profile.email} · Telefon: ${profile.phone}`;
   if (q.includes('deneyim') || q.includes('iş')) return profile.experience.map(e => `${e.role} @ ${e.company} (${e.period})`).join(' · ');
   if (q.includes('eğitim') || q.includes('üniversite') || q.includes('okul')) return profile.education.map(e => `${e.school} — ${e.degree} (${e.period}, ${e.detail})`).join(' · ');
-  if (q.includes('fiyat') || q.includes('ücret') || q.includes('kaç para')) return 'Fiyat kapsama göre proje bazlı belirlenir. Keşif görüşmesi ücretsiz — İletişim sayfasından brif gönderebilirsin.';
-  return 'Deneyim, projeler, hizmetler, yetenekler, eğitim, fiyat veya iletişim hakkında sorabilirsin.';
+  if (q.includes('fiyat') || q.includes('ücret') || q.includes('kaç para')) return 'Fiyat işin kapsamına göre değişir. İletişim sayfasından kısaca anlatırsan birlikte netleştiririz.';
+  return 'Deneyimim, projelerim, uzmanlık alanlarım, notlarım, eğitimim ya da iletişim hakkında sorabilirsin.';
 }
 
 const N = 18;
@@ -104,7 +108,7 @@ export default function LabPage() {
   useSeo({ ...pageSeo['/laboratuvar'], path: '/laboratuvar' });
   const [code, setCode] = useState(defaultCode);
   const [src, setSrc] = useState(defaultCode);
-  const [msgs, setMsgs] = useState([{ role: 'bot', text: 'Merhaba! Recep, projeleri veya hizmetleri hakkında bir şey sor.' }]);
+  const [msgs, setMsgs] = useState([{ role: 'bot', text: 'Merhaba! Ben bu sitenin küçük asistanıyım. Recep’in projeleri, uzmanlık alanları ya da notları hakkında bir şey sor.' }]);
   const [input, setInput] = useState('');
   const logRef = useRef(null);
   useEffect(() => { logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' }); }, [msgs]);
@@ -116,13 +120,20 @@ export default function LabPage() {
         <div className="wrap">
           <span className="kicker">Laboratuvar</span>
           <SplitLines as="h1" immediate delay={.3} className="display-xl" lines={['Kurcalamak', 'serbest.']} />
-          <p className="lead" style={{ marginTop: 28 }}>Küçük deneyler, oyuncaklar ve yan projeler. Hizmet demoları için hizmet sayfalarına bakın.</p>
+          <p className="lead" style={{ marginTop: 28 }}>Aklıma gelen küçük fikirleri denediğim yer. Uzmanlık alanlarıma ait demolar için Uzmanlık sayfasına bak.</p>
+        </div>
+      </section>
+
+      <section className="section-tight lp-sec" id="imza">
+        <div className="wrap">
+          <div className="sec-head"><div><div className="sec-index"><b>01</b><span>Dijital imza</span></div><SplitLines className="display-m" lines={['Adından', 'bir imza üret.']} /></div><p className="lead">Sitemin kimliği adımdan üretilen bir desen. Aynı algoritma senin adın için de çalışıyor — üret, döndür, indir.</p></div>
+          <SignatureMaker />
         </div>
       </section>
 
       <section className="section-tight lp-sec">
         <div className="wrap">
-          <div className="sec-index"><b>01</b><span>Canlı kod</span></div>
+          <div className="sec-index"><b>02</b><span>Canlı kod</span></div>
           <div className="code-lab">
             <div className="cl-editor">
               <div className="cl-bar"><span className="mono">index.html</span><div>
@@ -141,14 +152,14 @@ export default function LabPage() {
       <section className="section-tight lp-sec">
         <div className="wrap lp-two">
           <Reveal className="ai-box">
-            <div className="sec-index"><b>02</b><span>Portfolyo asistanı</span></div>
+            <div className="sec-index"><b>03</b><span>Portfolyo asistanı</span></div>
             <h2 className="display-s">Bana sor.</h2>
             <div className="ai-log" ref={logRef} aria-live="polite">{msgs.map((m, i) => <div key={i} className={`ai-msg ${m.role}`}>{m.text}</div>)}</div>
-            <div className="ai-sugs">{['Hangi hizmetler var?', 'Kaç proje var?', 'Eğitim?', 'Fiyat?'].map(s => <button type="button" key={s} className="chip" onClick={() => setMsgs(m => [...m, { role: 'user', text: s }, { role: 'bot', text: answer(s) }])}>{s}</button>)}</div>
+            <div className="ai-sugs">{['Ne yapıyorsun?', 'Kaç proje var?', 'Son notlar?', 'Şu an müsait misin?'].map(s => <button type="button" key={s} className="chip" onClick={() => setMsgs(m => [...m, { role: 'user', text: s }, { role: 'bot', text: answer(s) }])}>{s}</button>)}</div>
             <form className="ai-form" onSubmit={send}><input className="input" value={input} onChange={e => setInput(e.target.value)} placeholder="Sorunu yaz…" aria-label="Asistana soru" /><button type="submit" className="btn btn-ink btn-sm" aria-label="Gönder"><Send size={15} /></button></form>
           </Reveal>
           <div id="oyun">
-            <div className="sec-index"><b>03</b><span>Kısa mola</span></div>
+            <div className="sec-index"><b>04</b><span>Kısa mola</span></div>
             <h2 className="display-s">Yılan.</h2>
             <Snake />
           </div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSeo } from '../components/Seo';
-import { services } from '../data/site';
+import { nav } from '../data/site';
 
 export default function NotFoundPage() {
   useSeo({ title: 'Sayfa bulunamadı | Recep Öztürk', description: 'Aradığınız sayfa bulunamadı.' });
@@ -13,8 +13,8 @@ export default function NotFoundPage() {
         <p className="lead">Bu sayfa ya taşındı ya da hiç var olmadı. Belki bunlardan biri işinize yarar:</p>
         <div className="nf-links">
           <Link to="/" className="btn btn-ink">Ana sayfa</Link>
-          <Link to="/projeler" className="btn btn-ghost">Projeler</Link>
-          {services.map(s => <Link key={s.slug} to={s.path} className="chip" style={{ '--c': s.color }}><i className="chip-dot" />{s.name}</Link>)}
+          
+          {nav.map(l => <Link key={l.to} to={l.to} className="chip">{l.label}</Link>)}
         </div>
       </div>
     </section>

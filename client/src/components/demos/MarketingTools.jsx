@@ -18,9 +18,9 @@ function truncate(text, max, font) {
 }
 
 export function SerpPreview() {
-  const [title, setTitle] = useState('Düzce Web Tasarım | Kurumsal Site ve E-Ticaret — Recep Öztürk');
+  const [title, setTitle] = useState('Kurumsal Web Siteleri ve Paneller — Recep Öztürk');
   const [path, setPath] = useState('web-tasarim');
-  const [desc, setDesc] = useState('Şablonsuz, hızlı ve yönetilebilir kurumsal web siteleri. 240+ canlı proje deneyimiyle sitenizi tasarlıyor, kodluyor ve yayına alıyorum. Ücretsiz keşif görüşmesi için yazın.');
+  const [desc, setDesc] = useState('Şablonsuz, hızlı ve panelden yönetilebilir kurumsal web siteleri. 240+ projelik deneyimle tasarlıyor, kodluyor ve yayına alıyorum.');
   const [device, setDevice] = useState('desk');
   const tFont = device === 'desk' ? '20px Arial' : '18px Arial';
   const dFont = '14px Arial';

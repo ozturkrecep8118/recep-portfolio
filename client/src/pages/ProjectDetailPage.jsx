@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ArrowRight, Check } from 'lucide-react';
 import { useSeo } from '../components/Seo';
 import { SplitLines, Reveal, ease } from '../components/motion';
 import ProjectVisual, { ProjectLogo } from '../components/ProjectVisual';
 import { featuredProjects } from '../data/profile';
+import { caseByTitle } from '../data/cases';
 import { getProjects } from '../lib/api';
 import { projectSlug, domainOf, sectorColor, screenshotUrl } from '../lib/projects';
 import { storyOf } from '../lib/stories';
@@ -23,7 +24,8 @@ function LongShot({ project }) {
         <div className="pd-long-copy">
           <div className="sec-index"><b>03</b><span>Sayfa boyunca</span></div>
           <h2 className="display-s">Ana sayfanın tamamı, kaydırdıkça.</h2>
-          <p className="muted">Canlı siteden otomatik alınan uzun ekran görüntüsü. Gerçek deneyim için siteyi ziyaret edin.</p>
+          <p className="muted">Canlı siteden otomatik alınan uzun ekran görüntüsü. Gerçek deneyim için siteyi ziyaret et.</p>
+          <a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer">{domainOf(project.url)} <ArrowUpRight size={14} /></a>
         </div>
         <div className="pd-long-frame">
           <motion.img style={{ y }} src={src} alt={`${project.title} ana sayfasının uzun ekran görüntüsü`} loading="lazy" decoding="async" onError={() => setOk(false)} width="1200" height="2600" />
@@ -40,8 +42,9 @@ export default function ProjectDetailPage() {
   const idx = useMemo(() => items.findIndex(p => projectSlug(p) === slug), [items, slug]);
   const project = items[idx];
   const story = project ? storyOf(project) : null;
+  const cs = project ? caseByTitle[project.title] : null;
   useSeo(project
-    ? { title: `${project.title} — Proje Hikâyesi | Recep Öztürk`, description: `${story.summary} ${story.need}`.slice(0, 158), path: `/projeler/${slug}` }
+    ? { title: `${project.title} — Proje Hikâyesi | Recep Öztürk`, description: (cs ? `${cs.tagline} ${cs.purpose}` : `${story.summary} ${story.need}`).slice(0, 158), path: `/projeler/${slug}` }
     : { title: 'Proje bulunamadı | Recep Öztürk', description: 'Aradığınız proje bulunamadı.' });
 
   if (!project) {
@@ -49,30 +52,33 @@ export default function ProjectDetailPage() {
       <section className="page-hero"><div className="wrap">
         <span className="kicker">404 · Proje</span>
         <h1 className="display-l">Bu proje arşivde yok.</h1>
-        <p className="lead" style={{ margin: '24px 0' }}>Adres değişmiş olabilir. Tüm projelere göz atın.</p>
-        <Link className="btn btn-ink" to="/projeler"><ArrowLeft size={16} /> Projelere dön</Link>
+        <p className="lead" style={{ margin: '24px 0' }}>Adres değişmiş olabilir. Tüm projelere göz at.</p>
+        <Link className="btn btn-ink" to="/projeler"><ArrowLeft size={16} /> Projelerime dön</Link>
       </div></section>
     );
   }
   const next = items[(idx + 1) % items.length];
   const d = domainOf(project.url);
   const live = project.url && project.url !== '#';
+  const color = cs?.color || sectorColor(story.sector);
+  const features = cs?.features || story.build;
 
   return (
-    <article className="pdetail" style={{ '--sc': sectorColor(story.sector) }}>
+    <article className="pdetail" style={{ '--sc': color }}>
       <header className="page-hero pd-hero">
         <div className="wrap">
           <div className="pd-top">
-            <Link to="/projeler" className="pd-back"><ArrowLeft size={16} /> Tüm projeler</Link>
+            <Link to="/projeler" className="pd-back"><ArrowLeft size={16} /> Projelerim</Link>
             <span className="mono">{String(idx + 1).padStart(3, '0')} / {items.length}</span>
           </div>
-          <div className="pd-brand"><ProjectLogo project={project} size={56} /><span className="pd-sector"><i />{story.sector}</span></div>
+          <div className="pd-brand"><ProjectLogo project={project} size={56} /><span className="pd-sector"><i />{cs?.kind || story.sector}</span></div>
           <SplitLines as="h1" immediate delay={.2} className="display-l pd-title" lines={[project.title]} />
+          {cs && <motion.p className="pd-tagline serif" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .6, duration: .8, ease }}>{cs.tagline}</motion.p>}
           <div className="pd-meta">
-            <div><span>Kapsam</span><b>{project.type}</b></div>
+            <div><span>Rolüm</span><b>{cs ? 'Geliştirme & yayın' : 'Ekip içinde geliştirme'}</b></div>
             <div><span>Adres</span><b>{d || '—'}</b></div>
             <div><span>Teknoloji</span><b>{(project.stack || []).slice(0, 3).join(' · ')}</b></div>
-            <div><span>Rol</span><b>Geliştirme & yayın</b></div>
+            <div><span>Dönem</span><b>2024 – 2026</b></div>
           </div>
         </div>
       </header>
@@ -83,19 +89,26 @@ export default function ProjectDetailPage() {
 
       <section className="section pd-story">
         <div className="wrap pd-chapters">
-          {[['01', 'Bağlam', story.need], ['02', 'Fikir', story.idea]].map(([n, t, txt]) => (
-            <Reveal key={n} className="pd-ch">
-              <span className="pd-n">{n}</span>
-              <h2>{t}</h2>
-              <p className="pd-big">{txt}</p>
-            </Reveal>
-          ))}
-          <Reveal className="pd-ch pd-build">
-            <span className="pd-n">03</span>
-            <h2>Uygulama</h2>
-            <ul>{story.build.map(b => <li key={b}>{b}</li>)}</ul>
-            <div className="pd-stack">{(project.stack || []).map(s => <span key={s}>{s}</span>)}</div>
+          <Reveal className="pd-ch">
+            <span className="pd-n">01</span><h2>Amaç</h2>
+            <p className="pd-big">{cs ? cs.purpose : story.need}</p>
           </Reveal>
+          <Reveal className="pd-ch">
+            <span className="pd-n">02</span><h2>Benim rolüm</h2>
+            <p className="pd-big">{cs ? cs.role + '.' : 'Serbay Interactive ekibinde, sitenin geliştirme ve yayın süreçlerinde görev aldım.'} {story.idea}</p>
+          </Reveal>
+          <div className="pd-ch pd-build">
+            <span className="pd-n">03</span>
+            <h2>Geliştirilen özellikler</h2>
+            <ul className="pd-feats">
+              {features.map((f, i) => (
+                <motion.li key={f} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: .5, ease, delay: i * .08 }}>
+                  <motion.span className="pd-check" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 400, damping: 14, delay: .2 + i * .08 }}><Check size={14} /></motion.span>{f}
+                </motion.li>
+              ))}
+            </ul>
+            <div className="pd-stack">{(project.stack || []).map(s => <span key={s}>{s}</span>)}</div>
+          </div>
           <Reveal className="pd-ch pd-live">
             <span className="pd-n">04</span>
             <h2>Canlıda</h2>
@@ -106,13 +119,6 @@ export default function ProjectDetailPage() {
       </section>
 
       {live && <LongShot project={project} />}
-
-      <section className="section-tight pd-ask">
-        <div className="wrap pd-ask-inner">
-          <p className="display-s">Sektörünüzde benzer bir şey mi düşünüyorsunuz?</p>
-          <Link to="/iletisim" className="btn btn-tomato">Konuşalım <ArrowUpRight size={16} /></Link>
-        </div>
-      </section>
 
       <Link to={`/projeler/${projectSlug(next)}`} className="pd-next" data-cursor="Sonraki">
         <div className="wrap pd-next-inner">

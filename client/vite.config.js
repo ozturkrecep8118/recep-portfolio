@@ -18,14 +18,16 @@ function staticRoutes() {
       const htmlPath = path.join(out, 'index.html');
       if (!fs.existsSync(htmlPath)) return;
       const html = fs.readFileSync(htmlPath, 'utf8');
-      const { services, pageSeo } = await import('./src/data/site.js');
+      const { pageSeo } = await import('./src/data/site.js');
+      const { notes } = await import('./src/data/notes.js');
+      const { caseByTitle } = await import('./src/data/cases.js');
       const { featuredProjects } = await import('./src/data/profile.js');
       const { projectSlug } = await import('./src/lib/projects.js');
       const { storyOf } = await import('./src/lib/stories.js');
       const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
       const routes = { ...pageSeo };
-      services.forEach(s => { routes[s.path] = s.seo; });
-      featuredProjects.forEach(p => { const st = storyOf(p); routes[`/projeler/${projectSlug(p)}`] = { title: `${p.title} — Proje Hikâyesi | Recep Öztürk`, description: `${st.summary} ${st.need}`.slice(0, 158) }; });
+      notes.forEach(n => { routes[`/notlar/${n.slug}`] = { title: `${n.title} | Notlar — Recep Öztürk`, description: n.excerpt }; });
+      featuredProjects.forEach(p => { const st = storyOf(p); const c = caseByTitle[p.title]; routes[`/projeler/${projectSlug(p)}`] = { title: `${p.title} — Proje Hikâyesi | Recep Öztürk`, description: (c ? `${c.tagline} ${c.purpose}` : `${st.summary} ${st.need}`).slice(0, 158) }; });
       const render = (route, { title, description }) => html
         .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
         .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(description)}"`)
