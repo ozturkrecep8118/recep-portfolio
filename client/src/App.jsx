@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { Routes, Route, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Code2, FolderKanban, Gamepad2, Home, Mail, Menu, PanelsTopLeft, User, X } from 'lucide-react';
