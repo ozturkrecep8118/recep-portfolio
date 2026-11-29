@@ -8,16 +8,16 @@ import { Magnetic, Marquee, ease } from './motion';
 
 const mainLinks = [
   { to: '/projeler', label: 'Projeler' },
-  { to: '/hakkimizda', label: 'Hakkımızda' },
+  { to: '/hakkimda', label: 'Hakkımda' },
   { to: '/laboratuvar', label: 'Laboratuvar' },
   { to: '/iletisim', label: 'İletişim' },
 ];
 
 export function Logo() {
   return (
-    <Link to="/" className="logo" aria-label="rö/stüdyo ana sayfa">
+    <Link to="/" className="logo" aria-label="Recep Öztürk — ana sayfa">
       <span className="logo-mark" aria-hidden="true"><i /><i /><i /></span>
-      <span className="logo-word">rö<em>/</em>stüdyo</span>
+      <span className="logo-word">recep öztürk<em>.</em></span>
     </Link>
   );
 }
@@ -85,7 +85,7 @@ export function Header() {
             </AnimatePresence>
           </nav>
           <div className="header-cta">
-            <Magnetic><Link to="/iletisim" className="btn btn-ink btn-sm">Proje başlat <ArrowUpRight size={15} /></Link></Magnetic>
+            <Magnetic><Link to="/iletisim" className="btn btn-ink btn-sm">Birlikte çalışalım <ArrowUpRight size={15} /></Link></Magnetic>
           </div>
           <button className={`burger ${open ? 'is-open' : ''}`} aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'} aria-expanded={open} onClick={() => setOpen(v => !v)}>
             <span /><span />
@@ -135,7 +135,7 @@ export function Footer() {
       <div className="footer-grid wrap">
         <div className="footer-intro">
           <Logo />
-          <p>Tasarımı, kodu ve yayını aynı masada çözen bağımsız dijital stüdyo. Şablon yok, kopya yok.</p>
+          <p>Düzce’de yaşayan bilgisayar mühendisi. Tasarımı, kodu ve yayını tek elden düşünüyorum — şablon yok, kopya yok.</p>
           <div className="footer-clock"><span className="pulse" /> Düzce, TR — {time}</div>
         </div>
         <div className="footer-col">
@@ -143,8 +143,8 @@ export function Footer() {
           {services.map(s => <Link key={s.slug} to={s.path}>{s.name}</Link>)}
         </div>
         <div className="footer-col">
-          <h3>Stüdyo</h3>
-          <Link to="/projeler">Projeler</Link><Link to="/hakkimizda">Hakkımızda</Link><Link to="/laboratuvar">Laboratuvar</Link><Link to="/iletisim">İletişim</Link><Link to="/panel">Panel</Link>
+          <h3>Site</h3>
+          <Link to="/projeler">Projeler</Link><Link to="/hakkimda">Hakkımda</Link><Link to="/laboratuvar">Laboratuvar</Link><Link to="/iletisim">İletişim</Link><Link to="/panel">Panel</Link>
         </div>
         <div className="footer-col">
           <h3>Ulaşın</h3>
@@ -155,11 +155,11 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-giant wrap" aria-hidden="true">
-        {'rö/stüdyo'.split('').map((c, i) => <span key={i} style={{ '--i': i }}>{c}</span>)}
+        {'recep öztürk.'.split('').map((c, i) => <span key={i} style={{ '--i': i }}>{c === ' ' ? ' ' : c}</span>)}
       </div>
       <div className="footer-base wrap">
         <span>© {new Date().getFullYear()} {brand.name}. Tüm hakları saklıdır.</span>
-        <span>Elle çizildi, elle kodlandı.</span>
+        <span>Bu siteyi de kendim tasarlayıp kodladım.</span>
         <button className="to-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Yukarı <ArrowUp size={14} /></button>
       </div>
     </footer>

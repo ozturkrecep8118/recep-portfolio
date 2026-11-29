@@ -6,7 +6,7 @@ import { adminDeleteProject, adminGetProjects, adminLogin, adminMessages, adminS
 const empty = { title: '', type: 'Web Sitesi', year: new Date().getFullYear(), description: '', stack: 'React, Node.js', project_url: '', featured: 0 };
 
 export default function AdminPage() {
-  useSeo({ title: "Panel | rö/stüdyo", description: "Yönetim paneli." });
+  useSeo({ title: "Panel | Recep Öztürk", description: "Yönetim paneli." });
   const [token, setToken] = useState(localStorage.getItem('token') || '');
   const [creds, setCreds] = useState({ username: 'recep', password: '' });
   const [projects, setProjects] = useState([]);

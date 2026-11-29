@@ -16,7 +16,7 @@ const defaultCode = `<style>
 </style>
 <div class="card">
   <h1>Merhaba!</h1>
-  <p>rö/stüdyo laboratuvarında canlı kod yazıyorsun.</p>
+  <p>Recep’in laboratuvarında canlı kod yazıyorsun.</p>
   <button onclick="this.textContent='Harika! ✺'">Tıkla</button>
 </div>`;
 
@@ -104,7 +104,7 @@ export default function LabPage() {
   useSeo({ ...pageSeo['/laboratuvar'], path: '/laboratuvar' });
   const [code, setCode] = useState(defaultCode);
   const [src, setSrc] = useState(defaultCode);
-  const [msgs, setMsgs] = useState([{ role: 'bot', text: 'Merhaba! Stüdyo, projeler veya hizmetler hakkında bir şey sor.' }]);
+  const [msgs, setMsgs] = useState([{ role: 'bot', text: 'Merhaba! Recep, projeleri veya hizmetleri hakkında bir şey sor.' }]);
   const [input, setInput] = useState('');
   const logRef = useRef(null);
   useEffect(() => { logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' }); }, [msgs]);

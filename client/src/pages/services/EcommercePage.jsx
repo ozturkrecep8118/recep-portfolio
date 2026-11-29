@@ -41,7 +41,7 @@ function Funnel() {
       <div className="wrap">
         <div className="sec-head">
           <div><div className="sec-index"><b>02</b><span>Sepet terki</span></div><SplitLines className="display-m" lines={['Sepette bekleyen', 'para.']} /></div>
-          <p className="lead">Alışveriş sepetlerinin büyük kısmı ödeme yapılmadan terk edilir. Ziyaretçilerin en sık söylediği sebepler — ve her birine tasarım cevabımız.</p>
+          <p className="lead">Alışveriş sepetlerinin büyük kısmı ödeme yapılmadan terk edilir. Ziyaretçilerin en sık söylediği sebepler — ve her birine tasarım cevabım.</p>
         </div>
         <div className="fn-grid">
           <div className="fn-bars" role="tablist" aria-label="Terk sebepleri">
@@ -57,7 +57,7 @@ function Funnel() {
           <div className="fn-fix" role="tabpanel" aria-live="polite">
             <AnimatePresence mode="wait">
               <motion.div key={cur.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: .35, ease }}>
-                <span className="mono">Bizim çözümümüz</span>
+                <span className="mono">Benim çözümüm</span>
                 <h3>{cur.t}</h3>
                 <p>{cur.fix}</p>
               </motion.div>
@@ -83,7 +83,7 @@ export default function EcommercePage() {
   return (
     <div className="svc-page svc-shop">
       <ServiceIntro svc={svc} title={['Vitrin değil,', 'kasa.']}
-        lead="Güzel ürün fotoğrafları yetmez. Ürünü keşfettiren, ikna eden ve iki dakikada ödemeye götüren mağazalar tasarlıyoruz — arka odası da en az vitrin kadar düzenli.">
+        lead="Güzel ürün fotoğrafları yetmez. Ürünü keşfettiren, ikna eden ve iki dakikada ödemeye götüren mağazalar tasarlıyorum — arka odası da en az vitrin kadar düzenli.">
         <Receipt />
       </ServiceIntro>
 
@@ -105,7 +105,7 @@ export default function EcommercePage() {
         <div className="wrap">
           <div className="sec-head">
             <div><div className="sec-index"><b>03</b><span>Arka oda</span></div><SplitLines className="display-m" lines={['Görünmeyen yerde', 'de düzen.']} /></div>
-            <p className="lead">İhtiyaca göre entegre ettiğimiz modüller. Siparişi elle taşımak yok.</p>
+            <p className="lead">İhtiyaca göre entegre ettiğim modüller. Siparişi elle taşımak yok.</p>
           </div>
           <div className="br-grid">
             {backroom.map(([t, d], i) => (
@@ -118,8 +118,8 @@ export default function EcommercePage() {
       <RelatedWork index="04" heading={['Ürün satan', 'markalardan.']} titles={['Mera Chocolate', 'Hanzade Baklava', 'Beyaz Elmas Pişmaniye']} />
       <FAQ items={[
         { q: 'Bir e-ticaret sitesi ne kadar sürede açılır?', a: 'Ürün sayısı ve entegrasyonlara göre genellikle 6–10 hafta. Ürün girişlerini sizin ekibinizle paralel yürütürsek süre kısalır.' },
-        { q: 'Pazaryerleriyle (Trendyol, Hepsiburada vb.) bağlantı kurulabilir mi?', a: 'Kapsama göre ürün ve stok senkronizasyonu için pazaryeri entegrasyonları planlanabilir; keşif aşamasında ihtiyaca göre değerlendiriyoruz.' },
-        { q: 'Ödeme altyapısını kim sağlıyor?', a: 'Bankanızın sanal POS’u veya bir ödeme kuruluşuyla anlaşmayı siz yaparsınız; entegrasyonu biz kurarız.' },
+        { q: 'Pazaryerleriyle (Trendyol, Hepsiburada vb.) bağlantı kurulabilir mi?', a: 'Kapsama göre ürün ve stok senkronizasyonu için pazaryeri entegrasyonları planlanabilir; keşif aşamasında ihtiyaca göre değerlendiriyorum.' },
+        { q: 'Ödeme altyapısını kim sağlıyor?', a: 'Bankanızın sanal POS’u veya bir ödeme kuruluşuyla anlaşmayı siz yaparsınız; entegrasyonu ben kurarım.' },
         { q: 'Ürünleri kendim ekleyebilir miyim?', a: 'Evet. Panelden ürün, varyant, stok, kampanya ve sipariş yönetimi yapabilirsiniz.' },
       ]} title={['E-ticaret', 'üzerine.']} />
       <CtaBand color="var(--sun)" title={['Sepeti', 'dolduralım.']} />

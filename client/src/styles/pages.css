@@ -1,8 +1,8 @@
 /* ==========================================================
-   İç sayfalar: Hakkımızda, Projeler, Proje detay, İletişim, Lab, Panel, 404
+   İç sayfalar: Hakkımda, Projeler, Proje detay, İletişim, Lab, Panel, 404
    ========================================================== */
 
-/* ---------- Hakkımızda ---------- */
+/* ---------- Hakkımda ---------- */
 .about-hero { overflow: hidden; }
 .ab-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(30px, 5vw, 80px); align-items: end; }
 .ab-copy .kicker { margin-bottom: 28px; }

@@ -1,5 +1,5 @@
 /* ==========================================================
-   rö/stüdyo — tasarım sistemi
+   Recep Öztürk — kişisel site tasarım sistemi
    Kâğıt zemin + mürekkep tipografi + cesur sıcak vurgular
    ========================================================== */
 :root {
@@ -54,8 +54,8 @@ button { cursor: pointer; }
 
 .wrap { width: min(var(--maxw), 100% - var(--gutter) * 2); margin-inline: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip-link { position: fixed; left: 12px; top: -60px; z-index: 2000; background: var(--ink); color: var(--paper); padding: 10px 16px; transition: top .2s; }
-.skip-link:focus { top: 12px; }
+.skip-link { position: fixed; left: 12px; top: 12px; z-index: 2000; background: var(--ink); color: var(--paper); padding: 10px 16px; transform: translateY(-200%); transition: transform .2s; }
+.skip-link:focus { transform: none; }
 
 /* ---------- Tipografi ---------- */
 h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 700; letter-spacing: -.035em; line-height: .95; font-variation-settings: 'opsz' 96; }

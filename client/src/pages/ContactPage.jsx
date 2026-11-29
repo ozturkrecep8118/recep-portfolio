@@ -41,7 +41,7 @@ export default function ContactPage() {
         <div className="wrap ct-grid">
           <Reveal className="ct-form">
             <h2 className="display-s">Proje brifi</h2>
-            <p className="muted">Ne kadar çok anlatırsanız ilk görüşme o kadar verimli olur. Bir iş günü içinde dönüş yapıyoruz.</p>
+            <p className="muted">Ne kadar çok anlatırsanız ilk görüşme o kadar verimli olur. Bir iş günü içinde dönüş yapıyorum.</p>
             <BriefForm preset={pre} />
           </Reveal>
           <aside className="ct-side">
@@ -54,7 +54,7 @@ export default function ContactPage() {
               <h3 className="mono">Gönderdikten sonra</h3>
               <ol>
                 <li><b>1 iş günü</b> içinde dönüş ve kısa bir ön görüşme.</li>
-                <li><b>Keşif görüşmesi</b> — ihtiyaçları ve hedefleri netleştiririz.</li>
+                <li><b>Keşif görüşmesi</b> — ihtiyaçları ve hedefleri birlikte netleştiririz.</li>
                 <li><b>Yazılı teklif</b> — kapsam, takvim ve bütçe tek sayfada.</li>
               </ol>
             </div>

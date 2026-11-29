@@ -55,7 +55,7 @@ function Anatomy() {
       <div className="wrap">
         <div className="sec-head">
           <div><div className="sec-index"><b>03</b><span>Bir sitenin anatomisi</span></div><SplitLines className="display-m" lines={['Güzel görünmek', 'işin yarısı.']} /></div>
-          <p className="lead">Canlı bir projemiz üzerinde, iyi bir kurumsal sitenin beş kritik noktası. Numaralara dokunun.</p>
+          <p className="lead">Görev aldığım canlı bir proje üzerinde, iyi bir kurumsal sitenin beş kritik noktası. Numaralara dokunun.</p>
         </div>
         <div className="ana-grid">
           <div className="ana-shot">
@@ -101,7 +101,7 @@ export default function WebDesignPage() {
         <div className="wrap">
           <div className="sec-head">
             <div><div className="sec-index"><b>02</b><span>Canlı deneyin</span></div><SplitLines className="display-m" lines={['Sitenizin karakterini', 'şimdi seçin.']} /></div>
-            <p className="lead">Palet, stil, tipografi ve buton şeklini değiştirin; genişliği daraltıp sitenin mobilde nasıl davrandığını görün. Beğendiğiniz kombinasyonun CSS tokenlarını kopyalayıp bize gönderin.</p>
+            <p className="lead">Palet, stil, tipografi ve buton şeklini değiştirin; genişliği daraltıp sitenin mobilde nasıl davrandığını görün. Beğendiğiniz kombinasyonun CSS tokenlarını kopyalayıp bana gönderin.</p>
           </div>
           <Reveal><SiteBuilder withWidth /></Reveal>
         </div>
@@ -111,7 +111,7 @@ export default function WebDesignPage() {
 
       <section className="section-tight web-numbers">
         <div className="wrap wn-grid">
-          {[['3–6', 'hafta', 'tipik kurumsal site süresi'], ['5+', 'cihaz', 'genişliğinde test'], [`${featuredProjects.length}+`, 'site', 'bu yaklaşımla yayında']].map(([n, u, d]) => (
+          {[['3–6', 'hafta', 'tipik kurumsal site süresi'], ['5+', 'cihaz', 'genişliğinde test'], [`${featuredProjects.length}+`, 'site', 'geliştirme ve yayınında görev aldım']].map(([n, u, d]) => (
             <Reveal key={d} className="wn"><strong>{n}<small>{u}</small></strong><span>{d}</span></Reveal>
           ))}
         </div>

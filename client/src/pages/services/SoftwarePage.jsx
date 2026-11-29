@@ -49,7 +49,7 @@ function UseCases() {
       <div className="wrap">
         <div className="sec-head">
           <div><div className="sec-index"><b>01</b><span>Senaryolar</span></div><SplitLines className="display-m" lines={['Hangi dert', 'tanıdık geliyor?']} /></div>
-          <p className="lead">Özel yazılım bir ürün değil, bir derde verilen cevaptır. En sık karşılaştığımız dördü:</p>
+          <p className="lead">Özel yazılım bir ürün değil, bir derde verilen cevaptır. En sık karşılaştığım dördü:</p>
         </div>
         <div className="cases-grid">
           <div className="cases-tabs" role="tablist" aria-label="Senaryolar">
@@ -85,7 +85,7 @@ export default function SoftwarePage() {
   return (
     <div className="svc-page svc-soft">
       <ServiceIntro svc={svc} title={["Excel'i", 'emekliye ayıralım.']}
-        lead="Dağınık tabloları, e-posta zincirlerini ve “kimde kalmıştı?” sorularını tek bir panele topluyoruz. İşinize göre ölçülmüş, sizinle büyüyen yazılımlar.">
+        lead="Dağınık tabloları, e-posta zincirlerini ve “kimde kalmıştı?” sorularını tek bir panele topluyorum. İşinize göre ölçülmüş, sizinle büyüyen yazılımlar.">
         <Reveal delay={.5}><SystemMap /></Reveal>
       </ServiceIntro>
 
@@ -122,11 +122,11 @@ export default function SoftwarePage() {
       <RelatedWork index="04" heading={['Panelli', 'projelerden.']} titles={['Pronom Makine', 'GDC Lojistik', 'Cumayeri Belediyesi']} />
       <FAQ items={[
         { q: 'Hazır bir yazılım almak yerine neden özel yazılım?', a: 'Hazır yazılımlar işinizi kendi kalıbına sokar; özel yazılım ise sizin iş akışınıza göre şekillenir. Lisans maliyeti yoktur, ihtiyaç değiştikçe birlikte büyür.' },
-        { q: 'Mevcut verilerimizi aktarabilir misiniz?', a: 'Evet. Excel, CSV veya mevcut veritabanınızdaki kayıtları temizleyip yeni sisteme aktarıyoruz.' },
+        { q: 'Mevcut verilerimizi aktarabilir misin?', a: 'Evet. Excel, CSV veya mevcut veritabanınızdaki kayıtları temizleyip yeni sisteme aktarıyorum.' },
         { q: 'Kaç kişi aynı anda kullanabilir?', a: 'Kullanıcı sayısına göre lisans yok. Rol ve yetki tanımlarıyla her çalışan yalnızca görmesi gerekeni görür.' },
         { q: 'Proje ne kadar sürer?', a: 'Kapsama göre 6–10 hafta tipiktir. İlk çalışan sürümü genelde 2–3 haftada görürsünüz; sonra birlikte iyileştiririz.' },
       ]} title={['Özel yazılım', 'üzerine.']} />
-      <CtaBand color="var(--mint)" title={['Hangi tablo', 'sizi yoruyor?']} text="Bize mevcut Excel dosyanızı ya da iş akışınızı anlatın; ilk görüşmede neyin otomatikleşebileceğini birlikte çıkaralım." />
+      <CtaBand color="var(--mint)" title={['Hangi tablo', 'sizi yoruyor?']} text="Bana mevcut Excel dosyanızı ya da iş akışınızı anlatın; ilk görüşmede neyin otomatikleşebileceğini birlikte çıkaralım." />
       <NextService current={svc.slug} />
     </div>
   );

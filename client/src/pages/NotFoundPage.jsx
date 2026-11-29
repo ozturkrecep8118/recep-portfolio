@@ -4,7 +4,7 @@ import { useSeo } from '../components/Seo';
 import { services } from '../data/site';
 
 export default function NotFoundPage() {
-  useSeo({ title: 'Sayfa bulunamadı | rö/stüdyo', description: 'Aradığınız sayfa bulunamadı.' });
+  useSeo({ title: 'Sayfa bulunamadı | Recep Öztürk', description: 'Aradığınız sayfa bulunamadı.' });
   return (
     <section className="page-hero nf">
       <div className="wrap">

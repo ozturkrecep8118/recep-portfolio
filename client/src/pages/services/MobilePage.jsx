@@ -46,7 +46,7 @@ function PathQuiz() {
           </motion.div>
         ) : (
           <motion.div key="r" className="quiz-result" initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .45, ease }}>
-            <span className="mono">Önerimiz</span>
+            <span className="mono">Önerim</span>
             <h3 className="quiz-q">{results[best][0]}</h3>
             <p>{results[best][1]}</p>
             <div className="quiz-scores">{Object.entries(score).map(([k, v]) => <span key={k} className={k === best ? 'is-best' : ''}>{results[k][0]} <b>{v}</b></span>)}</div>
@@ -69,7 +69,7 @@ export default function MobilePage() {
           <div className="mob-copy">
             <span className="kicker">Hizmet {svc.no} — {svc.name}</span>
             <SplitLines as="h1" immediate delay={.3} className="display-l" lines={['Cepte', 'yaşayan', 'ürünler.']} />
-            <Reveal delay={.6}><p className="lead">Fikri önce tıklanabilir bir prototipe, sonra mağazaya hazır bir uygulamaya dönüştürüyoruz. Bu telefon gerçekten çalışıyor — dokunun, kaydedin, sekmeler arasında gezinin.</p></Reveal>
+            <Reveal delay={.6}><p className="lead">Fikri önce tıklanabilir bir prototipe, sonra mağazaya hazır bir uygulamaya dönüştürüyorum. Bu telefon gerçekten çalışıyor — dokunun, kaydedin, sekmeler arasında gezinin.</p></Reveal>
             <div className="mob-note" aria-live="polite">
               <AnimatePresence mode="wait">
                 <motion.div key={screen} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .3 }}>
@@ -94,9 +94,9 @@ export default function MobilePage() {
           </div>
           <div>
             <div className="sec-index"><b>01</b><span>Başparmak kuralı</span></div>
-            <SplitLines className="display-m" lines={['Ekranı değil,', 'eli tasarlarız.']} />
+            <SplitLines className="display-m" lines={['Ekranı değil,', 'eli tasarlarım.']} />
             <ul className="thumb-list">
-              {[['Birincil aksiyonlar alt bölgede', 'Kaydet, ekle, öde — tek elle, rahat bölgede.'], ['Yıkıcı aksiyonlar uzakta', 'Sil, çıkış, iptal — yanlışlıkla dokunulmayacak yerde.'], ['44px minimum dokunma alanı', 'Apple ve Google yönergelerine uygun hedef boyutları.'], ['Geri bildirim her dokunuşta', 'Mikro animasyon ve dokunsal titreşimle “anladım” deriz.']].map(([a, b]) => <li key={a}><strong>{a}</strong><span>{b}</span></li>)}
+              {[['Birincil aksiyonlar alt bölgede', 'Kaydet, ekle, öde — tek elle, rahat bölgede.'], ['Yıkıcı aksiyonlar uzakta', 'Sil, çıkış, iptal — yanlışlıkla dokunulmayacak yerde.'], ['44px minimum dokunma alanı', 'Apple ve Google yönergelerine uygun hedef boyutları.'], ['Geri bildirim her dokunuşta', 'Mikro animasyon ve dokunsal titreşimle “anladım” derim.']].map(([a, b]) => <li key={a}><strong>{a}</strong><span>{b}</span></li>)}
             </ul>
           </div>
         </div>
@@ -122,9 +122,9 @@ export default function MobilePage() {
       </section>
 
       <FAQ items={[
-        { q: 'iOS ve Android için ayrı ayrı mı geliştiriyorsunuz?', a: 'Projeye göre değişir: iPhone ağırlıklı kitlelerde SwiftUI ile native, iki platform hedefleniyorsa çapraz platform, hızlı lansman için PWA öneriyoruz.' },
-        { q: 'Uygulamamın bir web sitesi / paneli de olacak mı?', a: 'Çoğu uygulama içerik ve kullanıcıları yönetmek için bir panele ihtiyaç duyar. Panel ve API’yi aynı ekip olarak birlikte kuruyoruz.' },
-        { q: 'Mağaza yayın sürecini siz mi yürütüyorsunuz?', a: 'Evet. Geliştirici hesabı sizin adınıza açılır; mağaza görselleri, açıklamalar ve inceleme sürecini biz hazırlarız.' },
+        { q: 'iOS ve Android için ayrı ayrı mı geliştiriyorsun?', a: 'Projeye göre değişir: iPhone ağırlıklı kitlelerde SwiftUI ile native, iki platform hedefleniyorsa çapraz platform, hızlı lansman için PWA öneriyorum.' },
+        { q: 'Uygulamamın bir web sitesi / paneli de olacak mı?', a: 'Çoğu uygulama içerik ve kullanıcıları yönetmek için bir panele ihtiyaç duyar. Panel ve API’yi de uygulamayla birlikte ben kuruyorum.' },
+        { q: 'Mağaza yayın sürecini sen mi yürütüyorsun?', a: 'Evet. Geliştirici hesabı sizin adınıza açılır; mağaza görselleri, açıklamalar ve inceleme sürecini ben hazırlarım.' },
       ]} title={['Mobil', 'üzerine.']} />
       <CtaBand color="var(--mint)" title={['Fikriniz', 'cebe sığar.']} />
       <NextService current={svc.slug} />

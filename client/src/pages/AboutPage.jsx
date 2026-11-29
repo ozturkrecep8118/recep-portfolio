@@ -8,33 +8,33 @@ import { pageSeo, tools } from '../data/site';
 import { sectorOf } from '../lib/projects';
 
 const values = [
-  ['Az ama öz', 'Her bölüm, her animasyon bir işe yaramalı. Süs için süs yapmayız.', 'var(--sun)', '-3deg'],
-  ['Açık iletişim', 'Ne yaptığımızı, ne kadar süreceğini ve neden öyle yaptığımızı baştan söyleriz.', 'var(--mint)', '2deg'],
-  ['Teslimden sonra da', 'Site yayına girdiğinde iş bitmez; ölçer, düzeltir, büyütürüz.', 'var(--blush)', '-1.5deg'],
+  ['Az ama öz', 'Her bölüm, her animasyon bir işe yaramalı. Süs için süs yapmam.', 'var(--sun)', '-3deg'],
+  ['Açık iletişim', 'Ne yaptığımı, ne kadar süreceğini ve neden öyle yaptığımı baştan söylerim.', 'var(--mint)', '2deg'],
+  ['Teslimden sonra da', 'Site yayına girdiğinde iş bitmez; ölçer, düzeltir, büyütürüm.', 'var(--blush)', '-1.5deg'],
   ['Zanaat', 'Piksel hizası da, veritabanı indeksi de aynı özeni hak eder.', 'var(--white)', '3deg'],
 ];
 
 export default function AboutPage() {
-  useSeo({ ...pageSeo['/hakkimizda'], path: '/hakkimizda' });
+  useSeo({ ...pageSeo['/hakkimda'], path: '/hakkimda' });
   const sectors = new Set(featuredProjects.map(sectorOf)).size;
   const timeline = [
     ...profile.education.map(e => ({ period: e.period, title: e.degree, where: e.school, text: e.detail, kind: 'Eğitim' })),
     ...[...profile.experience].reverse().map(e => ({ period: e.period, title: e.role, where: e.company, text: e.points[0], kind: 'Deneyim' })),
-    { period: 'Bugün', title: 'rö/stüdyo', where: 'Düzce, TR', text: 'Ajansta öğrendiklerimizi bağımsız bir stüdyo disipliniyle markalara sunuyoruz.', kind: 'Şimdi' },
+    { period: 'Bugün', title: 'Yeni projeler', where: 'Düzce, TR · uzaktan', text: 'Ajansta edindiğim deneyimle web, yazılım ve mobil projeler geliştiriyorum; yeni iş birliklerine ve fırsatlara açığım.', kind: 'Şimdi' },
   ];
   return (
     <div className="about">
       <section className="page-hero about-hero">
         <div className="wrap ab-grid">
           <div className="ab-copy">
-            <span className="kicker">Hakkımızda</span>
-            <SplitLines as="h1" immediate delay={.3} className="display-l" lines={['Ajans temposunda', 'yetişti,', 'stüdyo titizliğiyle', 'çalışır.']} />
+            <span className="kicker">Hakkımda</span>
+            <SplitLines as="h1" immediate delay={.3} className="display-l" lines={['Ajans temposunda', 'yetiştim,', 'mühendis gözüyle', 'çalışırım.']} />
           </div>
           <motion.figure className="ab-portrait" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: .3 }}>
             <motion.div className="ab-photo" initial={{ clipPath: 'inset(100% 0 0 0)' }} animate={{ clipPath: 'inset(0% 0 0 0)' }} transition={{ duration: 1.3, ease, delay: .4 }}>
               <img src={import.meta.env.BASE_URL + 'recep.jpg'} alt="Recep Öztürk portresi" width="520" height="650" />
             </motion.div>
-            <figcaption><b>{profile.name}</b><span>Kurucu · {profile.title}</span></figcaption>
+            <figcaption><b>{profile.name}</b><span>{profile.title} · {profile.location}</span></figcaption>
             <span className="ab-shape s1" aria-hidden="true" /><span className="ab-shape s2" aria-hidden="true" />
           </motion.figure>
         </div>
@@ -43,7 +43,7 @@ export default function AboutPage() {
       <section className="section ab-story">
         <div className="wrap">
           <div className="sec-index"><b>01</b><span>Hikâye</span></div>
-          <ScrollText className="mf-text" text="rö/stüdyo, Recep Öztürk’ün Düzce’de bir dijital ajansta geçirdiği yoğun yılların üzerine kuruldu. Onlarca sektörde, yüzlerce sayfada tasarımı koda, kodu canlı bir ürüne dönüştürmeyi öğrendik. Şimdi aynı deneyimi, her projeyle bire bir ilgilenen küçük ve titiz bir stüdyo olarak sunuyoruz." />
+          <ScrollText className="mf-text" text="Ben Recep. Düzce Üniversitesi’nde bilgisayar mühendisliği okudum, ardından Düzce’de bir dijital ajansta stajyer olarak başladım ve orada yaklaşık iki yıl çalıştım. Onlarca sektörde, yüzlerce sayfada tasarımı koda, kodu canlı bir ürüne dönüştürmeyi öğrendim. Bugün aynı titizliği her projeye bire bir ilgilenerek taşıyorum." />
         </div>
       </section>
 
@@ -78,7 +78,7 @@ export default function AboutPage() {
       <section className="section ab-values">
         <div className="wrap">
           <div className="sec-index"><b>03</b><span>Değerler</span></div>
-          <SplitLines className="display-m" lines={['Masamızın', 'kuralları.']} />
+          <SplitLines className="display-m" lines={['Masamın', 'kuralları.']} />
           <div className="val-board">
             {values.map(([t, d, c, r], i) => (
               <motion.div key={t} className="val-note" style={{ '--c': c, '--r': r }} drag dragSnapToOrigin whileDrag={{ scale: 1.05, rotate: 0, zIndex: 5 }}
@@ -94,7 +94,7 @@ export default function AboutPage() {
         <div className="wrap ac-grid">
           <div>
             <div className="sec-index"><b>04</b><span>Belgeler & yetkinlik</span></div>
-            <SplitLines className="display-m" lines={['Öğrenmeyi', 'bırakmadık.']} />
+            <SplitLines className="display-m" lines={['Öğrenmeyi', 'bırakmadım.']} />
             <p className="muted ac-ref">Akademik referans: {profile.references[0].name} ({profile.references[0].role}). İletişim bilgileri talep üzerine paylaşılır.</p>
           </div>
           <div className="stamps">

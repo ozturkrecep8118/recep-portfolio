@@ -4,7 +4,7 @@ import { sectorOf, domainOf } from './projects';
 const T = {
   'Sanayi & Üretim': {
     need: 'Üretim gücünü, ürün gamını ve sertifikalarını yurt içi ve yurt dışındaki satın almacılara net biçimde anlatmak.',
-    idea: 'Katalog mantığında, teknik bilginin kaybolmadığı ama göz yormayan bir ürün mimarisi kurduk. Teklif almak her sayfadan bir tık uzakta.',
+    idea: 'Katalog mantığında, teknik bilginin kaybolmadığı ama göz yormayan bir ürün mimarisi kuruldu. Teklif almak her sayfadan bir tık uzakta.',
     build: ['Kategori → ürün → teknik detay akışı', 'Panelden yönetilen ürün kataloğu ve galeriler', 'Teklif / iletişim formu ve harita', 'Çok dilli yapıya uygun içerik iskeleti'],
     tone: 'güven',
   },

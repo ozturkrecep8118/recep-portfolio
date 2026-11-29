@@ -41,8 +41,8 @@ export default function ProjectDetailPage() {
   const project = items[idx];
   const story = project ? storyOf(project) : null;
   useSeo(project
-    ? { title: `${project.title} — Proje Hikâyesi | rö/stüdyo`, description: `${story.summary} ${story.need}`.slice(0, 158), path: `/projeler/${slug}` }
-    : { title: 'Proje bulunamadı | rö/stüdyo', description: 'Aradığınız proje bulunamadı.' });
+    ? { title: `${project.title} — Proje Hikâyesi | Recep Öztürk`, description: `${story.summary} ${story.need}`.slice(0, 158), path: `/projeler/${slug}` }
+    : { title: 'Proje bulunamadı | Recep Öztürk', description: 'Aradığınız proje bulunamadı.' });
 
   if (!project) {
     return (

@@ -16,7 +16,7 @@ export function FAQ({ items = allFaqs, title = ['Sorular,', 'net cevaplar.'], in
         <div className="faq-side">
           <div className="sec-index"><b>SSS</b><span>Merak edilenler</span></div>
           <SplitLines as="h2" className="display-m" lines={title} />
-          <p className="muted faq-intro">{intro || 'Burada olmayan bir sorunuz mu var? Bir e-posta uzağınızdayız.'}</p>
+          <p className="muted faq-intro">{intro || 'Burada olmayan bir sorunuz mu var? Bir e-posta uzağınızdayım.'}</p>
           <a className="text-link" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={15} /></a>
         </div>
         <div className="faq-list" id="sss">
@@ -73,7 +73,7 @@ export function BriefForm({ preset = [], compact = false }) {
     setState({ kind: 'wait', msg: 'Gönderiliyor…' });
     try {
       await sendMessage({ fullName: f.fullName, email: f.email, subject, message: body() });
-      setState({ kind: 'ok', msg: 'Teşekkürler! Mesajınız ulaştı, en geç bir iş günü içinde dönüş yapıyoruz.' });
+      setState({ kind: 'ok', msg: 'Teşekkürler! Mesajınız ulaştı, en geç bir iş günü içinde dönüş yapıyorum.' });
       setF({ fullName: '', email: '', phone: '', message: '' }); setSvc([]); setBudget(''); setTime('');
     } catch {
       // Sunucu yoksa (ör. statik barındırma) e-posta istemcisine düş.
@@ -129,7 +129,7 @@ export function Vignette({ slug }) {
   );
 }
 
-/* ---------- Şablon / stüdyo karşılaştırma kaydırıcısı ---------- */
+/* ---------- Şablon / özel tasarım karşılaştırma kaydırıcısı ---------- */
 export function CompareSlider() {
   const [v, setV] = useState(52);
   const box = useRef(null);
@@ -155,8 +155,8 @@ export function CompareSlider() {
         <div className="st-foot"><span>01 — El işçiliği</span><span>02 — 48 saatte teklif</span><span>03 — 10 yıl garanti</span></div>
       </div>
       <div className="cmp-handle" aria-hidden="true"><span>⟷</span></div>
-      <span className="cmp-label l">Hazır şablon</span><span className="cmp-label r">Stüdyo işi</span>
-      <input className="cmp-range" type="range" min="4" max="96" value={Math.round(v)} onChange={e => setV(+e.target.value)} aria-label="Karşılaştırma kaydırıcısı: hazır şablon ve stüdyo tasarımı" />
+      <span className="cmp-label l">Hazır şablon</span><span className="cmp-label r">Özel tasarım</span>
+      <input className="cmp-range" type="range" min="4" max="96" value={Math.round(v)} onChange={e => setV(+e.target.value)} aria-label="Karşılaştırma kaydırıcısı: hazır şablon ve özel tasarımı" />
     </div>
   );
 }

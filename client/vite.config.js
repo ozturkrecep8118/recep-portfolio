@@ -25,7 +25,7 @@ function staticRoutes() {
       const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
       const routes = { ...pageSeo };
       services.forEach(s => { routes[s.path] = s.seo; });
-      featuredProjects.forEach(p => { const st = storyOf(p); routes[`/projeler/${projectSlug(p)}`] = { title: `${p.title} — Proje Hikâyesi | rö/stüdyo`, description: `${st.summary} ${st.need}`.slice(0, 158) }; });
+      featuredProjects.forEach(p => { const st = storyOf(p); routes[`/projeler/${projectSlug(p)}`] = { title: `${p.title} — Proje Hikâyesi | Recep Öztürk`, description: `${st.summary} ${st.need}`.slice(0, 158) }; });
       const render = (route, { title, description }) => html
         .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
         .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(description)}"`)

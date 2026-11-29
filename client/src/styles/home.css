@@ -367,3 +367,7 @@
   .quote-mark { top: -20px; }
 }
 .lab-loading{min-height:420px}
+.hero-me { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 6px 18px 6px 6px; border: 1.5px solid var(--ink); border-radius: 99px; background: var(--white); }
+.hero-me img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: top; }
+.hero-me b { display: block; font-family: var(--f-display); font-size: 1rem; letter-spacing: -.02em; line-height: 1.1; }
+.hero-me span { display: block; font-size: .78rem; color: var(--muted); }

@@ -44,8 +44,8 @@ function Hero() {
     <section className="hero">
       <div className="wrap hero-grid">
         <div className="hero-top">
-          <motion.span className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .5 }}>Tasarım & yazılım stüdyosu — Düzce, TR</motion.span>
-          <motion.span className="hero-avail mono" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .7 }}><span className="pulse" /> Yeni projelere açığız</motion.span>
+          <motion.span className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .5 }}>Merhaba, ben Recep — bilgisayar mühendisi, Düzce</motion.span>
+          <motion.span className="hero-avail mono" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .7 }}><span className="pulse" /> Yeni projelere açığım</motion.span>
         </div>
         <h1 className="hero-title display-xl">
           <SplitLines as="span" immediate delay={.35} lines={['Ekranda', 'iz bırakan']} />
@@ -53,10 +53,11 @@ function Hero() {
         </h1>
         <div className="hero-bottom">
           <Reveal className="hero-copy" delay={.8}>
-            <p className="lead">Tasarımı, kodu ve yayını aynı masada çözüyoruz. Sanayiden yeme-içmeye <b>{featuredProjects.length}+ canlı proje</b>, sıfır hazır tema.</p>
+            <p className="lead">Tasarımı, kodu ve yayını tek elden düşünen bir web geliştiricisiyim. Ajansta sanayiden yeme-içmeye <b>{featuredProjects.length}+ canlı projede</b> görev aldım; hazır tema kullanmadan.</p>
+            <div className="hero-me"><img src={import.meta.env.BASE_URL + 'recep.jpg'} alt="" width="48" height="48" /><div><b>{profile.name}</b><span>{profile.title} · {profile.location}</span></div></div>
             <div className="hero-ctas">
-              <Magnetic><Link to="/projeler" className="btn btn-ink">İşlerimizi görün <ArrowUpRight size={16} /></Link></Magnetic>
-              <a href="#hizmetler" className="btn btn-ghost">Neler yapıyoruz <ArrowDownRight size={16} /></a>
+              <Magnetic><Link to="/projeler" className="btn btn-ink">İşlerime göz atın <ArrowUpRight size={16} /></Link></Magnetic>
+              <a href="#hizmetler" className="btn btn-ghost">Neler yapıyorum <ArrowDownRight size={16} /></a>
             </div>
           </Reveal>
           <motion.div className="hero-art" initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, ease, delay: .5 }}>
@@ -77,10 +78,10 @@ function Manifesto() {
   return (
     <section className="section manifesto">
       <div className="wrap mf-grid">
-        <div className="sec-index"><b>01</b><span>Yaklaşımımız</span></div>
-        <ScrollText className="mf-text" text="Bir web sitesi broşür değildir. Gece yarısı da çalışan en iyi satış temsilcinizdir. Biz onu öyle tasarlıyor, öyle kodluyor ve öyle yayına alıyoruz — hazır tema yok, kopyala-yapıştır yok, ölçmeden karar yok." />
+        <div className="sec-index"><b>01</b><span>Yaklaşımım</span></div>
+        <ScrollText className="mf-text" text="Bir web sitesi broşür değildir. Gece yarısı da çalışan en iyi satış temsilcinizdir. Ben onu öyle tasarlıyor, öyle kodluyor ve öyle yayına alıyorum — hazır tema yok, kopyala-yapıştır yok, ölçmeden karar yok." />
         <div className="mf-principles">
-          {[['Önce dinleriz', 'Renk seçmeden önce işinizi, müşterinizi ve rakibinizi anlarız.'], ['Sonra çizeriz', 'Her proje markaya özel tipografi, renk ve hareket diliyle sıfırdan tasarlanır.'], ['En son kodlarız', 'Hızlı, erişilebilir ve sizin yönetebileceğiniz temiz bir altyapıyla.']].map(([t, d], i) => (
+          {[['Önce dinlerim', 'Renk seçmeden önce işinizi, müşterinizi ve rakibinizi anlarım.'], ['Sonra çizerim', 'Her proje markaya özel tipografi, renk ve hareket diliyle sıfırdan tasarlanır.'], ['En son kodlarım', 'Hızlı, erişilebilir ve sizin yönetebileceğiniz temiz bir altyapıyla.']].map(([t, d], i) => (
             <Reveal key={t} delay={i * .1} className="mf-p"><span className="mf-n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></Reveal>
           ))}
         </div>
@@ -104,8 +105,8 @@ function ServiceIndex() {
     <section className="section services" id="hizmetler">
       <div className="wrap">
         <div className="sec-head">
-          <div><div className="sec-index"><b>02</b><span>Hizmet endeksi</span></div><SplitLines className="display-l" lines={['Beş disiplin,', 'tek masa.']} /></div>
-          <p className="lead">Her biri ayrı bir zanaat; ama hepsi aynı ekipten, aynı dilde ve birbirine bağlı çıkar. Üzerine gelin, ne yaptığımızı izleyin.</p>
+          <div><div className="sec-index"><b>02</b><span>Hizmet endeksi</span></div><SplitLines className="display-l" lines={['Beş disiplin,', 'tek kişi.']} /></div>
+          <p className="lead">Her biri ayrı bir zanaat; hepsini aynı dilde ve birbirine bağlı düşünüyorum. Üzerine gelin, ne yaptığımı izleyin.</p>
         </div>
         <div className="svc-list" ref={listRef} onPointerMove={move} onPointerLeave={() => setHover(null)}>
           {services.map((s, i) => (
@@ -137,7 +138,7 @@ function FeaturedWork() {
         <div className="sec-head">
           <div><div className="sec-index"><b>03</b><span>Seçili işler</span></div><SplitLines className="display-l" lines={['Canlıda,', 'çalışıyor.']} /></div>
           <div className="work-head-side">
-            <p className="lead">Ekran görüntüsü değil, şu an yayında olan siteler. Her birinin arkasında panelden yönetilen bir altyapı var.</p>
+            <p className="lead">Ajansta geliştirme ve yayın süreçlerinde görev aldığım kurumsal sitelerden seçmeler. Her birinin arkasında panelden yönetilen bir altyapı var.</p>
             <Link to="/projeler" className="text-link">Tüm {featuredProjects.length} projeyi görün <ArrowUpRight size={15} /></Link>
           </div>
         </div>
@@ -168,7 +169,7 @@ function FeaturedWork() {
 
 const labTabs = [
   { id: 'site', name: 'Site kurucu', hint: 'Renk, stil ve tipografiyi değiştirin', path: '/web-tasarim', svc: 'Web Tasarım' },
-  { id: 'shop', name: 'Ürün stüdyosu', hint: 'Çantayı kişiselleştirin, sepete ekleyin', path: '/e-ticaret', svc: 'E-Ticaret' },
+  { id: 'shop', name: 'Ürün atölyesi', hint: 'Çantayı kişiselleştirin, sepete ekleyin', path: '/e-ticaret', svc: 'E-Ticaret' },
   { id: 'app', name: 'Mobil prototip', hint: 'Dokunun, kaydedin, temayı değiştirin', path: '/mobil-uygulama', svc: 'Mobil Uygulama' },
   { id: 'panel', name: 'Yönetim paneli', hint: 'Sipariş ekleyin, durum değiştirin', path: '/ozel-yazilim', svc: 'Özel Yazılım' },
 ];
@@ -180,7 +181,7 @@ function Lab() {
       <div className="wrap">
         <div className="lab-head">
           <div><div className="sec-index"><b>04</b><span>Deneyim alanı</span></div><SplitLines className="display-l" lines={['Anlatmayalım,', 'deneyin.']} /></div>
-          <p className="lead">Yaptığımız işin küçük ama gerçekten çalışan örnekleri. Kurcalayın — bozamazsınız.</p>
+          <p className="lead">Yaptığım işin küçük ama gerçekten çalışan örnekleri. Kurcalayın — bozamazsınız.</p>
         </div>
         <div className="lab-tabs" role="tablist" aria-label="Demolar">
           {labTabs.map((x, i) => (
@@ -240,16 +241,16 @@ function Process() {
 function WhyUs() {
   const sectors = new Set(featuredProjects.map(sectorOf)).size;
   const facts = [
-    { n: `${featuredProjects.length}+`, t: 'canlı proje', d: 'Ajans temposunda, farklı sektörlerde yayına alınmış ve hâlâ çalışan siteler.' },
+    { n: `${featuredProjects.length}+`, t: 'canlı proje', d: 'Ajans temposunda, farklı sektörlerde geliştirme ve yayın süreçlerinde görev aldığım siteler.' },
     { n: `${sectors}`, t: 'farklı sektör', d: 'Sanayiden belediyelere, otellerden diyetisyenlere — her birinin dili ayrı.' },
     { n: '0', t: 'hazır tema', d: 'Her proje sıfırdan tasarlanır. Rakibinizin sitesine benzemez.' },
-    { n: '1', t: 'muhatap', d: 'Tasarımcı, yazılımcı ve yayıncı aynı kişi. Bilgi el değiştirirken kaybolmaz.' },
+    { n: '1', t: 'muhatap', d: 'Tasarım, kod ve yayın aynı kişide: bende. Bilgi el değiştirirken kaybolmaz.' },
   ];
   return (
     <section className="section why">
       <div className="wrap">
         <div className="sec-head">
-          <div><div className="sec-index"><b>06</b><span>Neden biz</span></div><SplitLines className="display-l" lines={['Farkı', 'kaydırarak görün.']} /></div>
+          <div><div className="sec-index"><b>06</b><span>Neden ben</span></div><SplitLines className="display-l" lines={['Farkı', 'kaydırarak görün.']} /></div>
           <p className="lead">Soldaki tanıdık geldiyse yalnız değilsiniz. Aynı içerik, iki farklı yaklaşım — tutamacı sürükleyin.</p>
         </div>
         <Reveal><CompareSlider /></Reveal>
@@ -274,7 +275,7 @@ function Toolbox() {
         <div className="tb-side">
           <div className="sec-index"><b>07</b><span>Alet çantası</span></div>
           <SplitLines className="display-m" lines={['Doğru iş için', 'doğru alet.']} />
-          <p className="muted">Teknolojiyi moda diye değil, işinize yaradığı için seçeriz. Etiketleri sürükleyip karıştırabilirsiniz.</p>
+          <p className="muted">Teknolojiyi moda diye değil, işinize yaradığı için seçerim. Etiketleri sürükleyip karıştırabilirsiniz.</p>
           <div className="tb-filters" role="group" aria-label="Kategori">
             {groups.map(x => <button key={x} type="button" className="chip" aria-pressed={g === x} onClick={() => setG(x)}>{x}</button>)}
           </div>

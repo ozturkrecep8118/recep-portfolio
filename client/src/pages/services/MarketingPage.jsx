@@ -52,7 +52,7 @@ export default function MarketingPage() {
   return (
     <div className="svc-page svc-mkt">
       <ServiceIntro svc={svc} title={['Bulunmayan site,', 'kapalı dükkândır.']}
-        lead="Müşterileriniz sizi her gün arıyor — sadece sizi bulamıyorlar. Teknik SEO, reklam ve ölçümleme ile doğru aramada, doğru anda karşılarına çıkıyoruz.">
+        lead="Müşterileriniz sizi her gün arıyor — sadece sizi bulamıyorlar. Teknik SEO, reklam ve ölçümleme ile doğru aramada, doğru anda karşılarına çıkmanızı sağlıyorum.">
         <Reveal delay={.5}><TypingSearch /></Reveal>
       </ServiceIntro>
 
@@ -70,7 +70,7 @@ export default function MarketingPage() {
         <div className="wrap">
           <div className="sec-head">
             <div><div className="sec-index"><b>02</b><span>Kanallar</span></div><SplitLines className="display-m" lines={['Her kanal', 'bir rol oynar.']} /></div>
-            <p className="lead">Hepsini birden değil; işinize en çok dönen kanaldan başlıyoruz.</p>
+            <p className="lead">Hepsini birden değil; işinize en çok dönen kanaldan başlıyorum.</p>
           </div>
         </div>
         <div className="ch-strip">
@@ -94,7 +94,7 @@ export default function MarketingPage() {
 
       <FAQ items={[
         { q: 'SEO sonuçları ne zaman görülür?', a: 'Teknik iyileştirmelerin etkisi birkaç hafta içinde görülmeye başlar; rekabetli kelimelerde kalıcı sıralama genellikle 3–6 ay sürer. Garanti sıralama vaat eden herkese şüpheyle yaklaşın.' },
-        { q: 'Reklam bütçesini siz mi yönetiyorsunuz?', a: 'Reklam hesabı sizin adınıza açılır ve bütçe doğrudan reklam platformuna ödenir. Biz kurgu, optimizasyon ve raporlamayı yürütürüz.' },
+        { q: 'Reklam bütçesini sen mi yönetiyorsun?', a: 'Reklam hesabı sizin adınıza açılır ve bütçe doğrudan reklam platformuna ödenir. Ben kurgu, optimizasyon ve raporlamayı yürütürüm.' },
         { q: 'Raporları nasıl alacağız?', a: 'Her ay; trafik, dönüşüm, maliyet ve sonraki ayın planını içeren sade bir rapor. Ham veriye erişiminiz her zaman açık.' },
       ]} title={['Pazarlama', 'üzerine.']} />
       <CtaBand color="var(--blush)" title={['Bulunmaya', 'hazır mısınız?']} />

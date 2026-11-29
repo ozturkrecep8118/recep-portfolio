@@ -62,7 +62,7 @@ export default function ProjectsPage() {
       <section className="page-hero pj-hero">
         <div className="wrap">
           <span className="kicker">Projeler — {items.length} canlı iş</span>
-          <SplitLines as="h1" immediate delay={.3} className="display-xl" lines={['İz bıraktığımız', 'yerler.']} />
+          <SplitLines as="h1" immediate delay={.3} className="display-xl" lines={['İz bıraktığım', 'yerler.']} />
           <div className="pj-sectors" aria-hidden="true">
             {SECTOR_KEYS.filter(k => counts[k]).map(k => <span key={k} style={{ flex: counts[k], background: sectorColor(k) }} title={`${k}: ${counts[k]}`} />)}
           </div>
@@ -116,7 +116,7 @@ export default function ProjectsPage() {
           )}
         </div>
       </section>
-      <CtaBand title={['Listede bir', 'boşluk var.']} text="Sıradaki proje sizinki olabilir. Sektörünüz ne olursa olsun, önce dinleriz." />
+      <CtaBand title={['Listede bir', 'boşluk var.']} text="Sıradaki proje sizinki olabilir. Sektörünüz ne olursa olsun, önce dinlerim." />
     </div>
   );
 }

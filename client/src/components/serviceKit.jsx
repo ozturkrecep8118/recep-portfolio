@@ -24,7 +24,7 @@ export function ServiceIntro({ svc, title, lead, children, className = '' }) {
   );
 }
 
-export function RelatedWork({ titles, heading = ['Bu alanda', 'yaptıklarımız.'], index = '05' }) {
+export function RelatedWork({ titles, heading = ['Bu alanda', 'yaptıklarım.'], index = '05' }) {
   const list = titles.map(t => featuredProjects.find(p => p.title === t)).filter(Boolean);
   return (
     <section className="section related">
@@ -68,7 +68,7 @@ export function Deliverables({ items, index = '01', title }) {
     <section className="section deliver">
       <div className="wrap dl-grid">
         <div className="dl-side">
-          <div className="sec-index"><b>{index}</b><span>Ne teslim ediyoruz</span></div>
+          <div className="sec-index"><b>{index}</b><span>Ne teslim ediyorum</span></div>
           <SplitLines className="display-m" lines={title} />
         </div>
         <ol className="dl-list">

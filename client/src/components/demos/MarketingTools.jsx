@@ -18,9 +18,9 @@ function truncate(text, max, font) {
 }
 
 export function SerpPreview() {
-  const [title, setTitle] = useState('Düzce Web Tasarım | Kurumsal Site ve E-Ticaret — rö/stüdyo');
+  const [title, setTitle] = useState('Düzce Web Tasarım | Kurumsal Site ve E-Ticaret — Recep Öztürk');
   const [path, setPath] = useState('web-tasarim');
-  const [desc, setDesc] = useState('Şablonsuz, hızlı ve yönetilebilir kurumsal web siteleri. 240+ canlı proje deneyimiyle sitenizi tasarlıyor, kodluyor ve yayına alıyoruz. Ücretsiz keşif görüşmesi için yazın.');
+  const [desc, setDesc] = useState('Şablonsuz, hızlı ve yönetilebilir kurumsal web siteleri. 240+ canlı proje deneyimiyle sitenizi tasarlıyor, kodluyor ve yayına alıyorum. Ücretsiz keşif görüşmesi için yazın.');
   const [device, setDevice] = useState('desk');
   const tFont = device === 'desk' ? '20px Arial' : '18px Arial';
   const dFont = '14px Arial';
@@ -51,7 +51,7 @@ export function SerpPreview() {
           <button type="button" className={`chip ${device === 'mob' ? 'is-on' : ''}`} aria-pressed={device === 'mob'} onClick={() => setDevice('mob')}><Smartphone size={14} /> Mobil</button>
         </div>
         <div className={`serp-card ${device}`} aria-live="polite">
-          <div className="serp-site"><span className="serp-fav">r</span><div><b>rö/stüdyo</b><small>https://siteniz.com › {path || ''}</small></div></div>
+          <div className="serp-site"><span className="serp-fav">r</span><div><b>Recep Öztürk</b><small>https://siteniz.com › {path || ''}</small></div></div>
           <h4 className="serp-title">{t.out || 'Başlık yok'}</h4>
           <p className="serp-desc">{d.out || 'Açıklama yok — Google sayfadan rastgele bir metin seçer.'}</p>
         </div>
@@ -103,7 +103,7 @@ export function CampaignCalc() {
           <div><span>ROAS</span><b>{r.roas.toFixed(1).replace('.', ',')}×</b></div>
         </div>
         <div className="cc-verdict" style={{ '--c': verdict[1] }}><i /> {verdict[0]} bir kurgu</div>
-        <p className="cc-fine">Bu basit bir tahmin modelidir; gerçek sonuçlar sektöre, rekabete ve sayfa kalitesine göre değişir. Gerçek planlamayı sizin verilerinizle yaparız.</p>
+        <p className="cc-fine">Bu basit bir tahmin modelidir; gerçek sonuçlar sektöre, rekabete ve sayfa kalitesine göre değişir. Gerçek planlamayı sizin verilerinizle yaparım.</p>
       </div>
     </div>
   );

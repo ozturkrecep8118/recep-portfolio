@@ -20,10 +20,10 @@ const MobilePage = lazy(() => import('./pages/services/MobilePage'));
 const MarketingPage = lazy(() => import('./pages/services/MarketingPage'));
 
 const labels = {
-  '/': 'Ana Sayfa', '/hakkimizda': 'Hakkımızda', '/projeler': 'Projeler', '/iletisim': 'İletişim', '/laboratuvar': 'Laboratuvar', '/panel': 'Panel',
+  '/': 'Ana Sayfa', '/hakkimda': 'Hakkımda', '/projeler': 'Projeler', '/iletisim': 'İletişim', '/laboratuvar': 'Laboratuvar', '/panel': 'Panel',
   ...Object.fromEntries(services.map(s => [s.path, s.name])),
 };
-const labelFor = (p) => labels[p] || (p.startsWith('/projeler/') ? 'Proje' : 'rö/stüdyo');
+const labelFor = (p) => labels[p] || (p.startsWith('/projeler/') ? 'Proje' : 'Recep Öztürk');
 
 function Loading() { return <div className="page-loading" role="status"><span>Yükleniyor</span></div>; }
 
@@ -46,7 +46,7 @@ export default function App() {
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/hakkimizda" element={<AboutPage />} />
+            <Route path="/hakkimda" element={<AboutPage />} />
             <Route path="/web-tasarim" element={<WebDesignPage />} />
             <Route path="/ozel-yazilim" element={<SoftwarePage />} />
             <Route path="/e-ticaret" element={<EcommercePage />} />
@@ -58,7 +58,7 @@ export default function App() {
             <Route path="/laboratuvar" element={<LabPage />} />
             <Route path="/panel" element={<AdminPage />} />
             {/* Eski adresler */}
-            <Route path="/hakkimda" element={<Navigate to="/hakkimizda" replace />} />
+            <Route path="/hakkimizda" element={<Navigate to="/hakkimda" replace />} />
             <Route path="/playground" element={<Navigate to="/laboratuvar" replace />} />
             <Route path="/oyunlar" element={<Navigate to="/laboratuvar#oyun" replace />} />
             <Route path="*" element={<NotFoundPage />} />
