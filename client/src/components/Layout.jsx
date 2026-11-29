@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ArrowUp } from 'lucide-react';
-import { nav, now } from '../data/site';
+import { nav, navExtra, now } from '../data/site';
 import { profile } from '../data/profile';
 import { makeSignature, shapeMarkup } from '../lib/signature';
 import { Magnetic, Marquee, ease } from './motion';
@@ -83,7 +83,7 @@ export function Header() {
           <motion.div className="mobile-menu" role="dialog" aria-modal="true" aria-label="Menü"
             initial={{ clipPath: 'circle(0% at 92% 4%)' }} animate={{ clipPath: 'circle(150% at 92% 4%)' }} exit={{ clipPath: 'circle(0% at 92% 4%)' }} transition={{ duration: .6, ease }}>
             <div className="mm-group mm-main">
-              {[{ to: '/', label: 'Ana Sayfa' }, ...nav].map((l, i) => (
+              {[{ to: '/', label: 'Ana Sayfa' }, ...nav, ...navExtra].map((l, i) => (
                 <motion.div key={l.to} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .15 + i * .05, ease }}>
                   <NavLink to={l.to} end className={({ isActive }) => `mm-link ${isActive ? 'is-active' : ''}`}><small>{String(i).padStart(2, '0')}</small>{l.label}</NavLink>
                 </motion.div>
@@ -119,7 +119,7 @@ export function Footer() {
         </div>
         <div className="footer-col">
           <h3>Site</h3>
-          {nav.map(l => <Link key={l.to} to={l.to}>{l.label}</Link>)}
+          {[...nav, ...navExtra].map(l => <Link key={l.to} to={l.to}>{l.label}</Link>)}
         </div>
         <div className="footer-col">
           <h3>Bağlantılar</h3>

@@ -34,3 +34,17 @@ export function sectorColor(key) {
   return (SECTORS.find(s => s.key === key) || { color: 'var(--paper-3)' }).color;
 }
 export const SECTOR_KEYS = [...SECTORS.map(s => s.key), 'Marka & Kişisel'];
+
+// Not: Servisin "fullpage" modu bu sitelerde bozuk sonuç veriyor (kahraman alanını esnetiyor,
+// alt içerik çizilmiyor). Bu yüzden yalnızca güvenilir ilk ekran görüntüleri kullanılır.
+
+/** Gerçek mobil ilk ekran (390px görünüm genişliği). */
+export function mobileShotUrl(url) {
+  if (!url || url === '#') return '';
+  return `https://image.thum.io/get/width/400/crop/860/viewportWidth/390/noanimate/${url}`;
+}
+/** Gerçek tablet ilk ekranı (820px görünüm genişliği). */
+export function tabletShotUrl(url) {
+  if (!url || url === '#') return '';
+  return `https://image.thum.io/get/width/600/crop/1100/viewportWidth/820/noanimate/${url}`;
+}

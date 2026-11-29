@@ -15,12 +15,15 @@ export const now = {
 };
 
 export const nav = [
-  { to: '/projeler', label: 'Projelerim' },
-  { to: '/uzmanlik', label: 'Uzmanlık' },
+  { to: '/projeler', label: 'Projeler' },
   { to: '/hakkimda', label: 'Hakkımda' },
   { to: '/notlar', label: 'Notlar' },
-  { to: '/laboratuvar', label: 'Lab' },
   { to: '/iletisim', label: 'İletişim' },
+];
+// Menüde olmayan ama altbilgiden ulaşılan sayfalar.
+export const navExtra = [
+  { to: '/uzmanlik', label: 'Uzmanlık & demolar' },
+  { to: '/laboratuvar', label: 'Laboratuvar' },
 ];
 
 // Uzmanlık alanları — her birinin sayfada çalışan bir demosu var.
@@ -96,9 +99,9 @@ export const ideas = [
 ];
 
 export const pageSeo = {
-  '/': { title: 'Recep Öztürk | Web Geliştirici & Bilgisayar Mühendisi', description: 'Recep Öztürk’ün kişisel sitesi: güzel görünen ve düzgün çalışan web işleri, 240+ projelik ajans deneyimi, çalışan demolar ve notlar.' },
+  '/': { title: 'Recep Öztürk — Projeler | Web Geliştirici', description: 'Recep Öztürk’ün proje galerisi: Kefeli Sanat, Esmak Makine, Aluform, Pronom, DMall ve 240+ kurumsal web projesi; gerçek masaüstü ve mobil görünümleriyle.' },
   '/hakkimda': { title: 'Hakkımda | Recep Öztürk', description: 'Düzce’de yaşayan bilgisayar mühendisi. Nasıl çalıştığım, problem çözme yaklaşımım, deneyimim ve üzerinde çalıştığım fikirler.' },
-  '/projeler': { title: 'Projelerim | Recep Öztürk', description: 'Öne çıkan proje hikâyeleri ve görev aldığım 240+ canlı web projesinin arşivi.' },
+  '/projeler': { title: 'Projeler | Recep Öztürk', description: 'Öne çıkan proje hikâyeleri ve görev aldığım 240+ canlı web projesinin arşivi.' },
   '/uzmanlik': { title: 'Uzmanlık Alanlarım | Recep Öztürk', description: 'Arayüz, yönetim paneli, katalog/e-ticaret, mobil ve SEO — her alan için tarayıcıda çalışan bir demo ve teknoloji kâşifi.' },
   '/notlar': { title: 'Notlar | Recep Öztürk', description: 'Web geliştirme, panel tasarımı ve yayına alma üzerine kısa notlar.' },
   '/iletisim': { title: 'İletişim | Recep Öztürk', description: 'Bir proje, iş fırsatı ya da sadece merhaba için bana yazın.' },

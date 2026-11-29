@@ -6,7 +6,7 @@ import { RemixDock } from './components/Remix';
 import Cursor from './components/Cursor';
 import HomePage from './pages/HomePage';
 import { useTheme } from './lib/theme';
-import { nav } from './data/site';
+import { nav, navExtra } from './data/site';
 
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
@@ -19,7 +19,7 @@ const LabPage = lazy(() => import('./pages/LabPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
-const labels = { '/': 'Merhaba', '/panel': 'Panel', ...Object.fromEntries(nav.map(n => [n.to, n.label])) };
+const labels = { '/': 'Merhaba', '/panel': 'Panel', ...Object.fromEntries([...nav, ...navExtra].map(n => [n.to, n.label])) };
 const labelFor = (p) => labels[p] || (p.startsWith('/projeler/') ? 'Proje' : p.startsWith('/notlar/') ? 'Not' : 'Recep Öztürk');
 
 // Eski hizmet sayfaları artık Uzmanlık sayfasındaki ilgili bölüme gider.

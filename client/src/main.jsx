@@ -8,6 +8,7 @@ import './styles/layout.css';
 import './styles/home.css';
 import './styles/pages.css';
 import './styles/personal.css';
+import './styles/showcase.css';
 import './styles/demos.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');

@@ -27,7 +27,7 @@ function staticRoutes() {
       const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
       const routes = { ...pageSeo };
       notes.forEach(n => { routes[`/notlar/${n.slug}`] = { title: `${n.title} | Notlar — Recep Öztürk`, description: n.excerpt }; });
-      featuredProjects.forEach(p => { const st = storyOf(p); const c = caseByTitle[p.title]; routes[`/projeler/${projectSlug(p)}`] = { title: `${p.title} — Proje Hikâyesi | Recep Öztürk`, description: (c ? `${c.tagline} ${c.purpose}` : `${st.summary} ${st.need}`).slice(0, 158) }; });
+      featuredProjects.forEach(p => { const st = storyOf(p); const c = caseByTitle[p.title]; routes[`/projeler/${projectSlug(p)}`] = { title: `${p.title} — Proje | Recep Öztürk`, description: (c ? `${c.tagline} ${c.purpose}` : `${st.summary} ${st.need}`).slice(0, 158) }; });
       const render = (route, { title, description }) => html
         .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
         .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(description)}"`)
