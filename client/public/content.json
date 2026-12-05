@@ -1,0 +1,4273 @@
+{
+  "updatedAt": "2026-12-05T08:13:15.785Z",
+  "profile": {
+    "name": "Recep Öztürk",
+    "title": "Bilgisayar Mühendisi",
+    "headline": "Bilgisayar Mühendisi & Full-Stack Web Developer",
+    "tagline": "Kodla. Tasarla. Yayınla.",
+    "summary": "Yaklaşık 2 yıllık ajans ve kurumsal proje deneyimine sahip, HTML, CSS, JavaScript, Classic ASP ve MySQL teknolojileriyle uçtan uca (front-end ve back-end) web uygulamaları geliştirip yayına alan bir Bilgisayar Mühendisiyim. Farklı sektörlere yönelik onlarca kurumsal web projesinde ön yüz mimarisi, arka uç geliştirme, veritabanı yönetimi ve canlıya alma süreçlerini aktif olarak yürüttüm.",
+    "location": "Düzce",
+    "email": "ozturkrecep8118@gmail.com",
+    "phone": "0534 520 69 39",
+    "linkedin": "https://linkedin.com/in/recep-%C3%B6zt%C3%BCrk-340aa4285",
+    "github": "https://github.com/ozturkrecep8118",
+    "photo": "recep.jpg",
+    "cv": "",
+    "available": true,
+    "availableText": "Yeni fırsatlara açığım"
+  },
+  "stats": [
+    {
+      "value": "2+",
+      "label": "Yıl deneyim"
+    },
+    {
+      "value": "244",
+      "label": "Kurumsal proje"
+    },
+    {
+      "value": "3.52",
+      "label": "GNO / 4.00"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Aktif Kullanılan Teknolojiler",
+      "note": "Front-End & Back-End Geliştirme, Veritabanı Yönetimi",
+      "items": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ]
+    },
+    {
+      "group": "Temel / Proje Düzeyi Diller",
+      "note": "",
+      "items": [
+        "Python",
+        "C#",
+        "Swift",
+        "C"
+      ]
+    },
+    {
+      "group": "Tasarım ve Dijital Araçlar",
+      "note": "",
+      "items": [
+        "Adobe Photoshop",
+        "Inkscape",
+        "Teknik SEO ve İçerik Yapılandırma"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Bilgisayar Mühendisi (Web Geliştirme)",
+      "company": "Serbay Interactive",
+      "location": "Düzce",
+      "period": "2024 – 2026",
+      "points": [
+        "HTML, CSS, JavaScript, Classic ASP ve MySQL teknolojileriyle farklı sektörlerdeki kurumlar için onlarca web projesinin hem front-end hem de back-end geliştirme süreçlerinde görev aldım.",
+        "Dinamik sayfa yapıları, yönetim paneli entegrasyonları, ilişkisel veritabanı tasarımı ve sunucu üzerinden projelerin canlı ortama alınması (yayınlama) adımlarını yürüttüm.",
+        "Referans Kurumsal Projeler: Çabuk Tedarik, Esmak Makine, Pekintaş, TM Turkey, Aluform, Kefeli Sanat, Sofort Küche ve Pronom başta olmak üzere geniş bir müşteri portföyüne yönelik web çözümleri geliştirdim."
+      ]
+    },
+    {
+      "role": "Stajyer (Web Geliştirme)",
+      "company": "Serbay Interactive",
+      "location": "Düzce",
+      "period": "2024",
+      "points": [
+        "Kurumsal web sitesi arayüzlerinin kodlanması, duyarlı (responsive) tasarım uyarlamaları ve mevcut projelerin bakımı süreçlerinde görev aldım."
+      ]
+    },
+    {
+      "role": "Stajyer (Swift)",
+      "company": "Düzce Üniversitesi",
+      "location": "Düzce",
+      "period": "2023",
+      "points": [
+        "Mac ortamında Swift programlama diliyle temel uygulama geliştirme prensipleri ve pratik projeler üzerinde çalıştım."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bilgisayar Mühendisliği (Lisans)",
+      "school": "Düzce Üniversitesi",
+      "period": "2020 – 2024",
+      "detail": "Genel Not Ortalaması (GNO): 3.52 / 4.00"
+    }
+  ],
+  "certificates": [
+    "Her Yönüyle SQL Server",
+    "Uygulamalarla SQL Öğreniyorum",
+    "Veri Bilimi için Python ve TensorFlow",
+    "SwiftUI ile iOS Mobil Geliştirme",
+    "HTML5 ile Web Geliştirme"
+  ],
+  "references": [
+    {
+      "name": "İbrahim Yücedağ",
+      "title": "Profesör",
+      "contact": ""
+    }
+  ],
+  "github": {
+    "username": "ozturkrecep8118",
+    "showRepos": true,
+    "hidden": []
+  },
+  "projects": [
+    {
+      "id": "p1",
+      "title": "Çabuk Tedarik",
+      "subtitle": "Kurumsal Web & Tedarik Platformu",
+      "url": "https://cabuktedarik.com",
+      "description": "Kullanıcı dostu ön yüz arayüzlerinin kodlanması, dinamik içerik/ürün listeleme altyapısı ve veritabanı bağlantılarının geliştirilmesinde görev aldım.",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": true
+    },
+    {
+      "id": "p2",
+      "title": "Esmak Makine",
+      "subtitle": "Kurumsal Ürün Kataloğu & Web Sitesi",
+      "url": "https://esmakmakine.com.tr",
+      "description": "Çok dilli/kategorili makine ve ürün tanıtım sayfalarının arayüz geliştirmesi, yönetim paneli veri akışı ve canlı yayın süreçlerini yürüttüm.",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": true
+    },
+    {
+      "id": "p3",
+      "title": "Pekintaş",
+      "subtitle": "Kurumsal Web Sitesi & İçerik Altyapısı",
+      "url": "https://pekintas.com.tr",
+      "description": "Kurumsal kimliğe uygun arayüz geliştirmesi, dinamik sayfa/ürün modülleri ve veritabanı entegrasyonu süreçlerinde aktif rol aldım.",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": true
+    },
+    {
+      "id": "p4",
+      "title": "Aluform Pekintaş",
+      "subtitle": "",
+      "url": "https://aluform.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p5",
+      "title": "Kefeli Sanat",
+      "subtitle": "",
+      "url": "https://www.kefelisanat.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p6",
+      "title": "Sofort Kueche",
+      "subtitle": "",
+      "url": "https://sofort-kueche.de",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p7",
+      "title": "Pronom Makine",
+      "subtitle": "",
+      "url": "https://www.pronom.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p8",
+      "title": "Recep Sivrikaya Orman Ürünleri",
+      "subtitle": "",
+      "url": "https://www.recepsivrikaya.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p9",
+      "title": "Zafer AKBAŞ",
+      "subtitle": "",
+      "url": "https://zaferakbas.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p10",
+      "title": "Ertürk Gayrimenkul",
+      "subtitle": "",
+      "url": "https://erturkgayrimenkul.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p11",
+      "title": "Yıldız Lokantası",
+      "subtitle": "",
+      "url": "https://duzceyildiz.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p12",
+      "title": "İlde Gıda",
+      "subtitle": "",
+      "url": "https://ildegida.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p13",
+      "title": "Tm Turkey Gıda",
+      "subtitle": "",
+      "url": "https://tmturkey.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p14",
+      "title": "GDC Lojistik",
+      "subtitle": "",
+      "url": "https://gdclojistik.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p15",
+      "title": "Eybosan Boya",
+      "subtitle": "",
+      "url": "https://www.eybosan.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p16",
+      "title": "Düzce Beltaş",
+      "subtitle": "",
+      "url": "https://duzcebeltas.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p17",
+      "title": "Fırın Jet",
+      "subtitle": "",
+      "url": "https://firinjet.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p18",
+      "title": "DMall Alışveriş ve Yaşam Merkezi",
+      "subtitle": "",
+      "url": "https://dmall.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p19",
+      "title": "YJF BEST Unlu Mamülleri",
+      "subtitle": "",
+      "url": "https://yjfbest.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p20",
+      "title": "Düzce Fenerbahçe Gönüllüleri Derneği",
+      "subtitle": "",
+      "url": "https://duzcefb.org",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p21",
+      "title": "Oxijen Medya",
+      "subtitle": "",
+      "url": "https://oxijenmedya.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p22",
+      "title": "Aladağ Orman Ürünleri",
+      "subtitle": "",
+      "url": "https://aladagorman.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p23",
+      "title": "Düzsan Lojistik",
+      "subtitle": "",
+      "url": "https://duzsanlojistik.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p24",
+      "title": "Abant Kahvecisi",
+      "subtitle": "",
+      "url": "https://abantkahvecisi.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p25",
+      "title": "Düzce BelTEM",
+      "subtitle": "",
+      "url": "https://duzcebeltem.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p26",
+      "title": "Tok Otomotiv",
+      "subtitle": "",
+      "url": "https://www.tokotomotiv.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p27",
+      "title": "The Mono Atelier",
+      "subtitle": "",
+      "url": "https://themonoatelier.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p28",
+      "title": "Ana Petek",
+      "subtitle": "",
+      "url": "https://anapetek.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p29",
+      "title": "Düzce Mutfak Sanatları Merkezi",
+      "subtitle": "",
+      "url": "https://msmduzce.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p30",
+      "title": "Acaroğlu Düğün Salonu",
+      "subtitle": "",
+      "url": "https://acaroglu.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p31",
+      "title": "Düzce Medikal Market",
+      "subtitle": "",
+      "url": "https://duzcemedikal.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p32",
+      "title": "Teksan - Senkrojen Jeneratör",
+      "subtitle": "",
+      "url": "https://senkrojen.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p33",
+      "title": "Beyaz Elmas Pişmaniye",
+      "subtitle": "",
+      "url": "https://beyazelmas.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p34",
+      "title": "Cumayeri Belediyesi",
+      "subtitle": "",
+      "url": "https://cumayeri.bel.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p35",
+      "title": "TGM Kule Vinç Yedek Parça",
+      "subtitle": "",
+      "url": "https://www.kulevincyedekparca.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p36",
+      "title": "Serotonin Otel",
+      "subtitle": "",
+      "url": "https://www.serotoninhotel.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p37",
+      "title": "Uganda Cumhuriyeti İstanbul Fahri Konsolosluğu",
+      "subtitle": "",
+      "url": "https://www.ugandahc.istanbul",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p38",
+      "title": "SPI Energy",
+      "subtitle": "",
+      "url": "https://www.spienergy.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p39",
+      "title": "Apcon",
+      "subtitle": "",
+      "url": "https://www.apcon.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p40",
+      "title": "Schmid Pekintaş",
+      "subtitle": "",
+      "url": "https://www.schmid-pekintas.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p41",
+      "title": "TGM Kule Vinç",
+      "subtitle": "",
+      "url": "https://www.tgmkulevinc.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p42",
+      "title": "Yeşil Filo Kiralama",
+      "subtitle": "",
+      "url": "https://www.yesilfilokiralama.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p43",
+      "title": "Office Wa",
+      "subtitle": "",
+      "url": "https://www.officewa.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p44",
+      "title": "GSMU Mekatronik",
+      "subtitle": "",
+      "url": "https://www.gsmu.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p45",
+      "title": "Müsiad Düzce",
+      "subtitle": "",
+      "url": "https://www.musiadduzce.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p46",
+      "title": "Nur Temizlik ve Site Yönetimi",
+      "subtitle": "",
+      "url": "https://www.nurtemizlikveyonetim.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p47",
+      "title": "Filiz Fidan İnşaat",
+      "subtitle": "",
+      "url": "https://filizfidaninsaat.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p48",
+      "title": "Kum Mob",
+      "subtitle": "",
+      "url": "https://kummob.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p49",
+      "title": "Yığılca Belediyesi",
+      "subtitle": "",
+      "url": "https://yigilca.bel.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p50",
+      "title": "Atak Taşımacılık",
+      "subtitle": "",
+      "url": "https://ataktasimacilik.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p51",
+      "title": "Diyetisyen Zehra Şen",
+      "subtitle": "",
+      "url": "https://zehrasen.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p52",
+      "title": "Akfa Petrol",
+      "subtitle": "",
+      "url": "https://akfapetrol.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p53",
+      "title": "Düzce'den Alsana",
+      "subtitle": "",
+      "url": "https://duzcedenalsana.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p54",
+      "title": "Düzcespor Kulübü",
+      "subtitle": "",
+      "url": "https://www.duzcespor.org.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p55",
+      "title": "Enge Energy",
+      "subtitle": "",
+      "url": "https://en.engeenergy.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p56",
+      "title": "3S Filtrasyon Sistemleri",
+      "subtitle": "",
+      "url": "https://3sfiltre.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p57",
+      "title": "Aydogann.com",
+      "subtitle": "",
+      "url": "https://aydogann.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p58",
+      "title": "Avcı Dünyası",
+      "subtitle": "",
+      "url": "https://www.avcidunyasi.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p59",
+      "title": "Düzce 2. OSB",
+      "subtitle": "",
+      "url": "https://duzce2osb.org.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p60",
+      "title": "MEZPKA",
+      "subtitle": "",
+      "url": "https://mezpka.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p61",
+      "title": "Seçkin Soğutma",
+      "subtitle": "",
+      "url": "https://en.seckinsogutma.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p62",
+      "title": "USS ALUMINIUM",
+      "subtitle": "",
+      "url": "https://ussaluminium.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p63",
+      "title": "Çilimli Belediyesi",
+      "subtitle": "",
+      "url": "https://cilimli.bel.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p64",
+      "title": "Glova Otomotiv",
+      "subtitle": "",
+      "url": "https://glova.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p65",
+      "title": "Demyıl Mühendislik",
+      "subtitle": "",
+      "url": "https://www.demyil.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p66",
+      "title": "Kaya Alüminyum",
+      "subtitle": "",
+      "url": "https://en.kayaaluminyum.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p67",
+      "title": "Konsopa Otel",
+      "subtitle": "",
+      "url": "https://konsopa.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p68",
+      "title": "Esen Ambalaj",
+      "subtitle": "",
+      "url": "https://www.esenambalaj.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p69",
+      "title": "Evanergy A.Ş.",
+      "subtitle": "",
+      "url": "https://evanergy.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p70",
+      "title": "Suluova TDİ BESİ OSB",
+      "subtitle": "",
+      "url": "https://suluovabesiosb.org.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p71",
+      "title": "Gölyaka Belediyesi",
+      "subtitle": "",
+      "url": "https://golyaka.bel.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p72",
+      "title": "Triest",
+      "subtitle": "",
+      "url": "https://en.triest.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p73",
+      "title": "3S Mühendislik",
+      "subtitle": "",
+      "url": "https://3-s.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p74",
+      "title": "Whoopnow",
+      "subtitle": "",
+      "url": "https://en.whoopnow.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p75",
+      "title": "Perder İstanbul | Gıda ve İhtiyaç Maddeleri Perakendeciler Derneği",
+      "subtitle": "",
+      "url": "https://istanbulperder.org.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p76",
+      "title": "Berfa Silah",
+      "subtitle": "",
+      "url": "https://berfa.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p77",
+      "title": "Organicure",
+      "subtitle": "",
+      "url": "https://en.organicure.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p78",
+      "title": "Teslasan Enerji",
+      "subtitle": "",
+      "url": "https://teslasan.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p79",
+      "title": "3S TEKNİK",
+      "subtitle": "",
+      "url": "https://3steknik.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p80",
+      "title": "Hacı Abdullah Efendi",
+      "subtitle": "",
+      "url": "https://en.haciabdullahefendi.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p81",
+      "title": "Sakarya Sarraf Kuyumcu ve Mücevherciler Derneği",
+      "subtitle": "",
+      "url": "https://www.sakuyder.org.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p82",
+      "title": "DÜZCEYE GELSENE",
+      "subtitle": "",
+      "url": "https://duzceyegelsene.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p83",
+      "title": "ARTI 2 FUARCILIK",
+      "subtitle": "",
+      "url": "https://fr.arti2fuar.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p84",
+      "title": "KSM Çelik Metal",
+      "subtitle": "",
+      "url": "https://en.ksmcelik.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p85",
+      "title": "A-Tech Fuarı",
+      "subtitle": "",
+      "url": "https://fr.atechfuari.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p86",
+      "title": "Savaşlar Ticaret",
+      "subtitle": "",
+      "url": "https://cn.savaslarticaret.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p87",
+      "title": "Wints Kış Bahçesi",
+      "subtitle": "",
+      "url": "https://en.wints.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p88",
+      "title": "Emes Makina",
+      "subtitle": "",
+      "url": "https://en.emesmakina.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p89",
+      "title": "Mercanlar Wood",
+      "subtitle": "",
+      "url": "https://en.mercanlarwood.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p90",
+      "title": "Naps Pilates",
+      "subtitle": "",
+      "url": "https://napspilates.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p91",
+      "title": "Hasmer",
+      "subtitle": "",
+      "url": "https://hasmer.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p92",
+      "title": "Jer Havalandırma",
+      "subtitle": "",
+      "url": "https://en.jerhavalandirma.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p93",
+      "title": "Modes Prefabrik",
+      "subtitle": "",
+      "url": "https://modesprefabrik.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p94",
+      "title": "Almika Turizm Vip Transfer",
+      "subtitle": "",
+      "url": "https://ru.almika.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p95",
+      "title": "Bolu Gazeteciler Cemiyeti",
+      "subtitle": "",
+      "url": "https://bolugazetecilercemiyeti.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p96",
+      "title": "Muflon Caravan",
+      "subtitle": "",
+      "url": "https://muflonwohnwagen.de",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p97",
+      "title": "Lozan Sigorta",
+      "subtitle": "",
+      "url": "https://lozansigorta.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p98",
+      "title": "EMR Steel Construction",
+      "subtitle": "",
+      "url": "https://emrsteelconstruction.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p99",
+      "title": "Caretta Rent A Car",
+      "subtitle": "",
+      "url": "https://carettarentacar.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p100",
+      "title": "Woodimex Wood Veneer",
+      "subtitle": "",
+      "url": "https://en.woodimex.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p101",
+      "title": "Tüfekçioğlu Ticaret",
+      "subtitle": "",
+      "url": "https://tufekciogluticaret.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p102",
+      "title": "İki Derece Mimarlık",
+      "subtitle": "",
+      "url": "https://en.ikiderece.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p103",
+      "title": "Bolu Teknokent",
+      "subtitle": "",
+      "url": "https://boluteknokent.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p104",
+      "title": "ALG Farm",
+      "subtitle": "",
+      "url": "https://en.algfarm.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p105",
+      "title": "As Teknik Mühendislik",
+      "subtitle": "",
+      "url": "https://asteknikmuhendislik.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p106",
+      "title": "Topçu Kardeşler",
+      "subtitle": "",
+      "url": "https://en.topcukardesler.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p107",
+      "title": "İstikbal Düzce",
+      "subtitle": "",
+      "url": "https://istikbalduzce.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p108",
+      "title": "Melih Tekstil",
+      "subtitle": "",
+      "url": "https://en.melihtekstil.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p109",
+      "title": "Coşkun Yemek",
+      "subtitle": "",
+      "url": "https://coskunyemek.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p110",
+      "title": "Frt Dizayn",
+      "subtitle": "",
+      "url": "https://frtdizayn.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p111",
+      "title": "Endmaksan Mühendislik",
+      "subtitle": "",
+      "url": "https://en.endmaksan.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p112",
+      "title": "PNB Mühendislik",
+      "subtitle": "",
+      "url": "https://pnbmuhendislik.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p113",
+      "title": "By Ozan Global Trade",
+      "subtitle": "",
+      "url": "https://en.ozanglobaltrade.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p114",
+      "title": "Türsan Park",
+      "subtitle": "",
+      "url": "https://tursanpark.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p115",
+      "title": "Bedir Kılıç",
+      "subtitle": "",
+      "url": "https://bedirkilic.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p116",
+      "title": "Transcom International",
+      "subtitle": "",
+      "url": "https://transcom-international.de",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p117",
+      "title": "Label Kimya",
+      "subtitle": "",
+      "url": "https://www.labelkimya.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p118",
+      "title": "Beyaz Bahçe Kır Organizasyonları",
+      "subtitle": "",
+      "url": "https://www.beyazbahce.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p119",
+      "title": "Kopalit",
+      "subtitle": "",
+      "url": "https://kopalit.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p120",
+      "title": "Has-Mer Sigorta",
+      "subtitle": "",
+      "url": "https://has-mersigorta.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p121",
+      "title": "The Oba Hotel",
+      "subtitle": "",
+      "url": "https://www.theobahotel.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p122",
+      "title": "Mintaş Döviz",
+      "subtitle": "",
+      "url": "https://mintasdoviz.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p123",
+      "title": "Serbesler | Nahit Serbes",
+      "subtitle": "",
+      "url": "https://serbesler.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p124",
+      "title": "Şeker Oto Kiralama",
+      "subtitle": "",
+      "url": "https://www.sekerotokiralama.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p125",
+      "title": "Düzce Kalkınma ve Tanıtma Vakfı",
+      "subtitle": "",
+      "url": "https://duzcekalkinmavakfi.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p126",
+      "title": "Sinem Süsgelen | Bioenerji Uzmanı",
+      "subtitle": "",
+      "url": "https://www.susgelen.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p127",
+      "title": "Yağmur Yapı Dekor",
+      "subtitle": "",
+      "url": "https://www.yagmuryapidekor.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p128",
+      "title": "Konuralp Bey OSGB",
+      "subtitle": "",
+      "url": "https://www.konuralpgrup.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p129",
+      "title": "Kardeniz İnşaat",
+      "subtitle": "",
+      "url": "https://www.kardenizinsaat.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p130",
+      "title": "Nt Mimarlık",
+      "subtitle": "",
+      "url": "https://www.ntmimarlik.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p131",
+      "title": "Mera Chocolate",
+      "subtitle": "",
+      "url": "https://www.meracikolata.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p132",
+      "title": "Balcı Market",
+      "subtitle": "",
+      "url": "https://www.balcimarketler.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p133",
+      "title": "Her Makina Kalıp",
+      "subtitle": "",
+      "url": "https://en.her.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p134",
+      "title": "Düzce Elektrikçiler Esnaf ve Sanatkarlar Odası",
+      "subtitle": "",
+      "url": "https://www.deeso.org.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p135",
+      "title": "Düzce Esnaf Ve Sanatkarlar Odaları Birliği",
+      "subtitle": "",
+      "url": "https://www.desob.org.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p136",
+      "title": "Erpet Lojistik",
+      "subtitle": "",
+      "url": "https://en.erpetlojistik.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p137",
+      "title": "Acar Yörükoğlu Yapı",
+      "subtitle": "",
+      "url": "https://www.acaryorukogluyapi.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p138",
+      "title": "Meet Point Cafe & Bistro",
+      "subtitle": "",
+      "url": "https://www.meetpointcafe.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p139",
+      "title": "Hasel Teknik Ahşap",
+      "subtitle": "",
+      "url": "https://en.haselahsap.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p140",
+      "title": "Urban Camp",
+      "subtitle": "",
+      "url": "https://www.urbancamp.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p141",
+      "title": "Mate Drink Dessert",
+      "subtitle": "",
+      "url": "https://www.matedrinkdessert.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p142",
+      "title": "Başkonuş Yaylası",
+      "subtitle": "",
+      "url": "https://www.baskonusyaylasi.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p143",
+      "title": "Telas Asansör ve Mühendislik",
+      "subtitle": "",
+      "url": "https://www.telaslift.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p144",
+      "title": "Düzce GOSB",
+      "subtitle": "",
+      "url": "https://www.dgosb.org.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p145",
+      "title": "Düzce Ticaret ve Sanayi Odası",
+      "subtitle": "",
+      "url": "https://www.duzcetso.org.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p146",
+      "title": "KRK Elektrik",
+      "subtitle": "",
+      "url": "https://en.krkelektrik.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p147",
+      "title": "Karaaslanoğulları İnşaat",
+      "subtitle": "",
+      "url": "https://en.karaaslanogullari.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p148",
+      "title": "Diyetisten Gizem Kahraman",
+      "subtitle": "",
+      "url": "https://www.gizemkahraman.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p149",
+      "title": "Aydoğdu Otomotiv",
+      "subtitle": "",
+      "url": "https://www.aydogduotomotiv.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p150",
+      "title": "Pur Teknik",
+      "subtitle": "",
+      "url": "https://en.purteknik.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p151",
+      "title": "Oled Düzce",
+      "subtitle": "",
+      "url": "https://www.oledduzce.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p152",
+      "title": "Düzce Boğaziçi Belediyesi",
+      "subtitle": "",
+      "url": "https://www.bogazici.bel.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p153",
+      "title": "Aybil Yapı",
+      "subtitle": "",
+      "url": "https://www.aybilteknik.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p154",
+      "title": "Gerd Wolff Makina",
+      "subtitle": "",
+      "url": "https://en.gerdwolff.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p155",
+      "title": "Boğaziçi Düğün Sarayı",
+      "subtitle": "",
+      "url": "https://www.bogazicidugunsarayi.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p156",
+      "title": "Pehlivan Avize",
+      "subtitle": "",
+      "url": "https://www.pehlivan.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p157",
+      "title": "Aşıkoğlu Gıda",
+      "subtitle": "",
+      "url": "https://www.asikoglugida.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p158",
+      "title": "Metrik Mimarlık",
+      "subtitle": "",
+      "url": "https://www.metrikmimarlik.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p159",
+      "title": "Hızel Otel",
+      "subtitle": "",
+      "url": "https://www.hizelotel.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p160",
+      "title": "Uzay Gazoz",
+      "subtitle": "",
+      "url": "https://www.uzaygazoz.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p161",
+      "title": "Özel Saray Leman Sevan Anaokulu",
+      "subtitle": "",
+      "url": "https://www.sarayanaokulu.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p162",
+      "title": "Gökçek İzolasyon",
+      "subtitle": "",
+      "url": "https://www.gokcekizolasyon.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p163",
+      "title": "Gülsoy Sigorta",
+      "subtitle": "",
+      "url": "https://www.duzcegulsoysigorta.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p164",
+      "title": "Kibar Kılıç",
+      "subtitle": "",
+      "url": "https://www.kibarkilic.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p165",
+      "title": "Yücelbey Zeytincilik",
+      "subtitle": "",
+      "url": "https://www.yucelbey.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p166",
+      "title": "Mekatro Mühendislik",
+      "subtitle": "",
+      "url": "https://www.mekatromuhendislik.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p167",
+      "title": "Pastacı Düzce",
+      "subtitle": "",
+      "url": "https://www.duzcepastaci.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p168",
+      "title": "Doğanın Sesi Türkiye",
+      "subtitle": "",
+      "url": "https://www.doganinsesiturkiye.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p169",
+      "title": "BY Man Mobilya",
+      "subtitle": "",
+      "url": "https://www.byman.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p170",
+      "title": "Akınlar Hafriyat",
+      "subtitle": "",
+      "url": "https://www.akinlarhafriyat.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p171",
+      "title": "Burger Mix",
+      "subtitle": "",
+      "url": "https://www.burgermix.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p172",
+      "title": "DOSB Restaurant",
+      "subtitle": "",
+      "url": "https://www.dosbrestaurant.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p173",
+      "title": "Hakan Unlu Mamülleri",
+      "subtitle": "",
+      "url": "https://www.hakanunlumamulleri.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p174",
+      "title": "Bulvar Sürücü Kursu",
+      "subtitle": "",
+      "url": "https://www.bulvarsurucukursu.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p175",
+      "title": "Olgun Kırmızı Beyaz",
+      "subtitle": "",
+      "url": "https://www.olgunkirmizibeyaz.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p176",
+      "title": "Hempel Türkiye",
+      "subtitle": "",
+      "url": "https://hempel.bry.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p177",
+      "title": "Bu Emlak",
+      "subtitle": "",
+      "url": "https://www.buemlak.net",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p178",
+      "title": "Tera Eğitim İnovasyon ve Danışmanlık",
+      "subtitle": "",
+      "url": "https://www.teradanismanlik.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p179",
+      "title": "Möbel Khum",
+      "subtitle": "",
+      "url": "https://www.mobelkhum.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p180",
+      "title": "Abant Park",
+      "subtitle": "",
+      "url": "https://www.abantpark.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p181",
+      "title": "Özay Bilişim",
+      "subtitle": "",
+      "url": "https://ozaybilisim.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p182",
+      "title": "Branda ve Tente Sistemleri",
+      "subtitle": "",
+      "url": "https://www.duzcetente.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p183",
+      "title": "Aksoftaoğlu Mısır Ürünleri",
+      "subtitle": "",
+      "url": "https://www.aksoftaoglu.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p184",
+      "title": "Emlak8",
+      "subtitle": "",
+      "url": "https://www.emlak8.net",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p185",
+      "title": "Örtsan Kapalı Alan Sistemleri",
+      "subtitle": "",
+      "url": "https://www.ortsan.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p186",
+      "title": "Örtsan İnşaat",
+      "subtitle": "",
+      "url": "https://www.ortsaninsaat.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p187",
+      "title": "Lotus Gayrimenkul",
+      "subtitle": "",
+      "url": "https://www.lotusemlak.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p188",
+      "title": "Atılım Orman Ürünleri",
+      "subtitle": "",
+      "url": "https://www.boluatilimkereste.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p189",
+      "title": "Melih Petrol",
+      "subtitle": "",
+      "url": "https://www.melihpetrol.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p190",
+      "title": "Candan Biyomedikal",
+      "subtitle": "",
+      "url": "https://www.candanbiyomedikal.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p191",
+      "title": "Quick Pizza",
+      "subtitle": "",
+      "url": "https://www.quickpizza.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p192",
+      "title": "Online DOSB",
+      "subtitle": "",
+      "url": "https://online.duzceosb.org.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p193",
+      "title": "Düzce EML Derneği",
+      "subtitle": "",
+      "url": "https://www.emldernegi.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p194",
+      "title": "Naturel Metal Yüzey Temizleme",
+      "subtitle": "",
+      "url": "https://www.naturelmetalyt.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p195",
+      "title": "Düzce TV",
+      "subtitle": "",
+      "url": "https://www.duzcetv.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p196",
+      "title": "Gözde Yapı Dekorasyon",
+      "subtitle": "",
+      "url": "https://www.gozdeyapidekorasyon.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p197",
+      "title": "Demir Mangal Kömürü",
+      "subtitle": "",
+      "url": "https://www.demirmangalkomuru.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p198",
+      "title": "CBC Sigorta",
+      "subtitle": "",
+      "url": "https://www.cbcsigorta.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p199",
+      "title": "Mavi Dergisi",
+      "subtitle": "",
+      "url": "https://www.maviduzce.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p200",
+      "title": "Kılıçlar Yumurta",
+      "subtitle": "",
+      "url": "https://www.kiliclaryumurta.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p201",
+      "title": "Bir Emlak",
+      "subtitle": "",
+      "url": "https://www.duzcebiremlak.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p202",
+      "title": "Düzce OSB",
+      "subtitle": "",
+      "url": "https://www.duzceosb.org.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p203",
+      "title": "Pehlivan Elektrik",
+      "subtitle": "",
+      "url": "https://www.pehlivanelektrik.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p204",
+      "title": "Kalacak Yer Portalı",
+      "subtitle": "",
+      "url": "https://www.kalacakyer.net",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p205",
+      "title": "Akser İşaat",
+      "subtitle": "",
+      "url": "https://www.akser-insaat.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p206",
+      "title": "Celiloğlu Grup",
+      "subtitle": "",
+      "url": "https://www.celiloglugrup.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p207",
+      "title": "Acarhan Grup",
+      "subtitle": "",
+      "url": "https://www.acarhangrup.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p208",
+      "title": "Acarhan Yapı",
+      "subtitle": "",
+      "url": "https://www.acarhanyapi.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p209",
+      "title": "Taçmahall Kuşçuoğlu",
+      "subtitle": "",
+      "url": "https://www.tacmahallkuscuoglu.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p210",
+      "title": "Oto 81",
+      "subtitle": "",
+      "url": "https://www.oto81.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p211",
+      "title": "Düzce Çevre ve OSGB",
+      "subtitle": "",
+      "url": "https://www.duzcev.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p212",
+      "title": "Kubilay Mali Müşavirlik",
+      "subtitle": "",
+      "url": "https://www.bayramalikubilay.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p213",
+      "title": "Özel Fizema Tıp Merkezi",
+      "subtitle": "",
+      "url": "https://www.fizema.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p214",
+      "title": "Baysem İnşaat",
+      "subtitle": "",
+      "url": "https://www.bayseminsaat.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p215",
+      "title": "Murat Ahşap",
+      "subtitle": "",
+      "url": "https://www.muratahsap.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p216",
+      "title": "Düzce Uzman Temizlik",
+      "subtitle": "",
+      "url": "https://www.duzceuzmantemizlik.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p217",
+      "title": "Fatih Sigorta",
+      "subtitle": "",
+      "url": "https://www.fatihsigorta.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p218",
+      "title": "Firuze Kuyumculuk",
+      "subtitle": "",
+      "url": "https://www.firuzekuyumculuk.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p219",
+      "title": "Hanzade Baklava",
+      "subtitle": "",
+      "url": "https://www.hanzadebaklava.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p220",
+      "title": "Procarmat",
+      "subtitle": "",
+      "url": "https://www.procarmat.com/en",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p221",
+      "title": "Karaman Döküm",
+      "subtitle": "",
+      "url": "https://www.karamandokum.com/en/",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p222",
+      "title": "Varollar Yapı",
+      "subtitle": "",
+      "url": "https://www.varollaryapi.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p223",
+      "title": "Turgut Reklam",
+      "subtitle": "",
+      "url": "https://www.turgutreklam.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p224",
+      "title": "İnsan Bu",
+      "subtitle": "",
+      "url": "https://www.insanbu.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p225",
+      "title": "Özkan Gözütok",
+      "subtitle": "",
+      "url": "https://www.ozkann.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p226",
+      "title": "Forofis",
+      "subtitle": "",
+      "url": "https://www.forofis.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p227",
+      "title": "Sedir Sigorta",
+      "subtitle": "",
+      "url": "https://www.sedirsigorta.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p228",
+      "title": "Öztürk Boya ve Yapı",
+      "subtitle": "",
+      "url": "https://www.ozturkboyaveyapi.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p229",
+      "title": "Torunay İnsaat",
+      "subtitle": "",
+      "url": "https://www.torunay.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p230",
+      "title": "Medlife Laboratuvar",
+      "subtitle": "",
+      "url": "https://www.medlifelab.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p231",
+      "title": "Küçük Göl Kır Bahçesi",
+      "subtitle": "",
+      "url": "https://www.kucukgol.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p232",
+      "title": "Bry Boya",
+      "subtitle": "",
+      "url": "https://www.bry.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p233",
+      "title": "Avifarm Veterinerlik",
+      "subtitle": "",
+      "url": "https://www.avifarm.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p234",
+      "title": "Turan Ofset",
+      "subtitle": "",
+      "url": "https://www.turanofset.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p235",
+      "title": "Çakmak Yapı",
+      "subtitle": "",
+      "url": "https://cakmakyapias.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p236",
+      "title": "Öztorun Sigorta",
+      "subtitle": "",
+      "url": "https://www.oztorunsigorta.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p237",
+      "title": "Sancak Ofis",
+      "subtitle": "",
+      "url": "https://www.sancakmobilya.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p238",
+      "title": "Üstünel Boya",
+      "subtitle": "",
+      "url": "https://www.ustunelboya.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p239",
+      "title": "SeraPey Bahçe Seraları",
+      "subtitle": "",
+      "url": "https://www.serapey.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p240",
+      "title": "Ub Menajerlik",
+      "subtitle": "",
+      "url": "https://www.ubmenajerlik.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p241",
+      "title": "Doğru Klima",
+      "subtitle": "",
+      "url": "https://www.dogruklima.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p242",
+      "title": "Minkale Mühendislik",
+      "subtitle": "",
+      "url": "https://www.minkalemuhendislik.com.tr",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p243",
+      "title": "Türkiye Boya",
+      "subtitle": "",
+      "url": "https://www.turkiyeboya.com",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    },
+    {
+      "id": "p244",
+      "title": "Düzce Web Tasarım",
+      "subtitle": "",
+      "url": "https://duzcewebtasarim.net",
+      "description": "",
+      "category": "Kurumsal Web Sitesi",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Classic ASP",
+        "MySQL"
+      ],
+      "image": "",
+      "featured": false
+    }
+  ]
+}
