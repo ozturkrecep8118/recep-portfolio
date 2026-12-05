@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
-import { Mail, Phone, Github, Linkedin, MapPin, Send, Copy, Check } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Mail, Phone, Github, Linkedin, MapPin, Send, Copy, Check, MessageCircle, Contact as ContactIcon, Clock } from 'lucide-react';
+import { downloadVCard, whatsappUrl } from '../lib/vcard';
+import { toast } from '../lib/toast';
 import { useContent } from '../lib/content';
 import { useSeo } from '../lib/util';
 
 function Row({ icon: Icon, label, value, href }) {
   const [ok, setOk] = useState(false);
-  const copy = async () => { try { await navigator.clipboard.writeText(value); setOk(true); setTimeout(() => setOk(false), 1500); } catch {} };
+  const copy = async () => { try { await navigator.clipboard.writeText(value); setOk(true); toast(label + ' kopyalandı'); setTimeout(() => setOk(false), 1500); } catch {} };
   return (
     <li className="crow">
       <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
@@ -14,6 +16,13 @@ function Row({ icon: Icon, label, value, href }) {
       <button type="button" onClick={copy} aria-label={`${label} kopyala`}>{ok ? <Check size={15} /> : <Copy size={15} />}</button>
     </li>
   );
+}
+
+function LocalTime({ location }) {
+  const fmt = () => new Date().toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' });
+  const [t, setT] = useState(fmt);
+  useEffect(() => { const i = setInterval(() => setT(fmt()), 15000); return () => clearInterval(i); }, []);
+  return <span className="local-time mono"><Clock size={14} /> {location}'de saat <b>{t}</b></span>;
 }
 
 export default function Contact() {
@@ -47,8 +56,13 @@ export default function Contact() {
           <ul className="channels">
             {p.email && <Row icon={Mail} label="E-posta" value={p.email} href={`mailto:${p.email}`} />}
             {p.phone && <Row icon={Phone} label="Telefon" value={p.phone} href={`tel:+${tel}`} />}
+            {p.phone && <Row icon={MessageCircle} label="WhatsApp" value={p.phone} href={whatsappUrl(p.phone)} />}
             {p.linkedin && <Row icon={Linkedin} label="LinkedIn" value={decodeURIComponent(p.linkedin.replace(/^https?:\/\/(www\.)?/, ''))} href={p.linkedin} />}
             {p.github && <Row icon={Github} label="GitHub" value={p.github.replace(/^https?:\/\/(www\.)?/, '')} href={p.github} />}
+            <li className="contact-extras">
+              <LocalTime location={p.location} />
+              <button type="button" className="btn btn-sm" onClick={() => downloadVCard(p)}><ContactIcon size={15} /> Kartviziti indir</button>
+            </li>
           </ul>
           <form className="form" onSubmit={send} noValidate>
             <h2>Mesaj gönder</h2>

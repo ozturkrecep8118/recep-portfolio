@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { ContentProvider } from './lib/content';
+import { initAccent } from './lib/accent';
 import './styles.css';
+
+initAccent();
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 

@@ -27,6 +27,7 @@ function staticRoutes() {
         '/hakkimda': { title: `Hakkımda | ${p.name}`, description: cut(p.summary) },
         '/projeler': { title: `Projeler | ${p.name}`, description: cut(`${c.projects.length} proje: ${featured} ve diğerleri.`) },
         '/github': { title: `GitHub | ${p.name}`, description: `${p.name} — GitHub üzerindeki herkese açık depolar.` },
+        '/oyun': { title: `Kod Oyunu | ${p.name}`, description: 'Kod yazarak oyna: hız yarışında yazdıkça ekranın rengi değişir, tema editöründe siteyi yeniden boya, bug avında hatayı bul.' },
         '/iletisim': { title: `İletişim | ${p.name}`, description: `${p.name} ile iletişime geçin: e-posta, telefon, LinkedIn ve GitHub.` },
       };
       const html = fs.readFileSync(htmlPath, 'utf8');

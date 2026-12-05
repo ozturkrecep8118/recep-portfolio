@@ -1,40 +1,16 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, FileDown, Github, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileDown, Github, Mail, MapPin, Contact, MessageCircle, Copy, Gamepad2, Keyboard, Bug } from 'lucide-react';
 import { useContent } from '../lib/content';
 import { useGitHub } from '../lib/useGitHub';
 import { asset, useSeo } from '../lib/util';
-import { CountUp, Marquee, SplitText, usePointerFx, useTypewriter, useInView } from '../lib/motion';
+import { CountUp, Marquee, SplitText, usePointerFx, useInView } from '../lib/motion';
+import { Terminal } from '../components/Terminal';
+import { ThemeCode } from '../components/ThemeCode';
+import { copyText } from '../lib/toast';
+import { downloadVCard, whatsappUrl } from '../lib/vcard';
 import { Reveal, SectionHead } from '../components/Layout';
 import { ProjectCard, RepoCard, ShotTile } from '../components/Cards';
-
-function Terminal({ c }) {
-  const p = c.profile;
-  const lines = useMemo(() => [
-    ['whoami', p.name.toLocaleLowerCase('tr').replace(/\s+/g, '-')],
-    ['cat rol.txt', p.headline],
-    ['cat stack.txt', (c.skills[0]?.items || []).join(' · ')],
-    ['ls projeler | wc -l', String(c.projects.length)],
-  ], [p.name, p.headline, c.skills, c.projects.length]);
-  const t = useTypewriter(lines);
-  const fx = usePointerFx({ tilt: 5 });
-  return (
-    <div className="term fx-card" aria-label="Kısa özet" {...fx}>
-      <span className="fx-glow" aria-hidden="true" />
-      <div className="term-bar"><i /><i /><i /><span className="mono">{c.github?.username || 'recep'}@portfolio: ~</span></div>
-      <div className="term-body mono" aria-hidden="true">
-        {lines.map(([cmd, out], i) => i <= t.line && (
-          <div key={cmd} className="term-row">
-            <span className="term-cmd"><b>$</b> {i === t.line && !t.done ? cmd.slice(0, t.chars) : cmd}{i === t.line && !t.done && <span className="term-cursor" />}</span>
-            {i < t.line && <span className="term-out">{out}</span>}
-          </div>
-        ))}
-        {t.done && <div className="term-row"><span className="term-cmd"><b>$</b> <span className="term-cursor" /></span></div>}
-      </div>
-      <dl className="sr-only">{lines.map(([cmd, out]) => <React.Fragment key={cmd}><dt>{cmd}</dt><dd>{out}</dd></React.Fragment>)}</dl>
-    </div>
-  );
-}
 
 function Hero({ c }) {
   const p = c.profile;
@@ -174,10 +150,24 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section play-sec">
+        <div className="wrap">
+          <SectionHead index="05" title="Kod alanı" action={<Link to="/oyun" className="link">Tüm oyunlar <ArrowRight size={14} /></Link>}>
+            Aşağıdaki kodu değiştir; sitenin renkleri sen yazdıkça değişsin. Beğendiğini sakla.
+          </SectionHead>
+          <Reveal><ThemeCode compact /></Reveal>
+          <div className="play-cards">
+            <Link to="/oyun#yaris" className="play-card"><Keyboard size={20} /><span><b>Hız yarışı</b><small>Yazdıkça ekran rengi değişir, rekorunu kır.</small></span><ArrowRight size={16} /></Link>
+            <Link to="/oyun#bug" className="play-card"><Bug size={20} /><span><b>Bug avı</b><small>Kod parçalarındaki hatalı satırı bul.</small></span><ArrowRight size={16} /></Link>
+            <button type="button" className="play-card" onClick={() => document.querySelector('.term input')?.focus({ preventScroll: false })}><Gamepad2 size={20} /><span><b>Terminal</b><small>Yukarıdaki terminale “yardim” yaz.</small></span><ArrowRight size={16} /></button>
+          </div>
+        </div>
+      </section>
+
       {c.github?.showRepos && (
-        <section className="section">
+        <section className="section section-alt">
           <div className="wrap">
-            <SectionHead index="05" title="GitHub" action={<Link to="/github" className="link">Tümü <ArrowRight size={14} /></Link>}>
+            <SectionHead index="06" title="GitHub" action={<Link to="/github" className="link">Tümü <ArrowRight size={14} /></Link>}>
               Herkese açık depolarım, GitHub'dan canlı olarak listelenir.
             </SectionHead>
             {gh.status === 'loading' && <div className="repos">{[0, 1].map(i => <div key={i} className="repo skeleton" />)}</div>}
@@ -196,6 +186,9 @@ export default function Home() {
             </div>
             <div className="cta-actions">
               {p.email && <a className="btn btn-primary btn-shine" href={`mailto:${p.email}`}><Mail size={16} /> {p.email}</a>}
+              {p.email && <button type="button" className="btn icon-only" onClick={() => copyText(p.email, 'E-posta kopyalandı')} aria-label="E-posta adresini kopyala" title="Kopyala"><Copy size={16} /></button>}
+              {p.phone && <a className="btn" href={whatsappUrl(p.phone)} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> WhatsApp</a>}
+              <button type="button" className="btn" onClick={() => downloadVCard(p)}><Contact size={16} /> Rehbere ekle</button>
               <Link className="btn" to="/iletisim">Tüm kanallar <ArrowRight size={16} /></Link>
             </div>
           </Reveal>

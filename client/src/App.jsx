@@ -8,6 +8,7 @@ const About = lazy(() => import('./pages/About'));
 const Projects = lazy(() => import('./pages/Projects'));
 const GitHubPage = lazy(() => import('./pages/GitHubPage'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Game = lazy(() => import('./pages/Game'));
 const Panel = lazy(() => import('./pages/Panel'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
@@ -28,8 +29,10 @@ function Site() {
           <Route path="/projeler" element={<Projects />} />
           <Route path="/github" element={<GitHubPage />} />
           <Route path="/iletisim" element={<Contact />} />
+          <Route path="/oyun" element={<Game />} />
           {/* Eski adresler */}
-          {['/hakkimizda', '/uzmanlik', '/notlar', '/laboratuvar', '/playground', '/oyunlar', '/web-tasarim', '/ozel-yazilim', '/e-ticaret', '/mobil-uygulama', '/dijital-pazarlama'].map(p =>
+          {['/laboratuvar', '/playground', '/oyunlar'].map(p => <Route key={p} path={p} element={<Navigate to="/oyun" replace />} />)}
+          {['/hakkimizda', '/uzmanlik', '/notlar', '/web-tasarim', '/ozel-yazilim', '/e-ticaret', '/mobil-uygulama', '/dijital-pazarlama'].map(p =>
             <Route key={p} path={p} element={<Navigate to={p === '/hakkimizda' ? '/hakkimda' : '/'} replace />} />)}
           <Route path="/projeler/:slug" element={<Navigate to="/projeler" replace />} />
           <Route path="/notlar/:slug" element={<Navigate to="/" replace />} />

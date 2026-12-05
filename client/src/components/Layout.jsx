@@ -1,15 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Github, Linkedin, Mail, Menu, X, FileDown, Sun, Moon, ArrowUp } from 'lucide-react';
+import { Github, Linkedin, Mail, Menu, X, FileDown, Sun, Moon, ArrowUp, Search } from 'lucide-react';
 import { useContent, exitPreview } from '../lib/content';
 import { useInView } from '../lib/motion';
+import { useTheme } from '../lib/themeMode';
+import { Toaster } from '../lib/toast';
 import { asset } from '../lib/util';
 import { Logo } from './Logo';
+import { CommandPalette, openPalette } from './CommandPalette';
+import { Effects } from './Effects';
 
 const links = [
   { to: '/hakkimda', label: 'Hakkımda' },
   { to: '/projeler', label: 'Projeler' },
   { to: '/github', label: 'GitHub' },
+  { to: '/oyun', label: 'Kod Oyunu' },
   { to: '/iletisim', label: 'İletişim' },
 ];
 
@@ -31,19 +36,6 @@ export function SectionHead({ index, title, children, action }) {
       {action}
     </div>
   );
-}
-
-export function useTheme() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
-  const toggle = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    const apply = () => { document.documentElement.dataset.theme = next; setTheme(next); };
-    try { localStorage.setItem('ro-theme', next); } catch {}
-    // Destekleyen tarayıcılarda tema geçişi daire şeklinde yayılır.
-    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
-    else apply();
-  };
-  return [theme, toggle];
 }
 
 function ThemeButton() {
@@ -97,6 +89,7 @@ function Header() {
         <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Ana menü">
           {links.map((l, i) => <NavLink key={l.to} to={l.to} style={{ '--i': i }} className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}>{l.label}</NavLink>)}
           <span className="nav-sep" aria-hidden="true" />
+          <button type="button" className="kbd-btn" onClick={openPalette} aria-label="Ara ve komut çalıştır (Ctrl+K)"><Search size={15} /><span>Ara</span><kbd>Ctrl K</kbd></button>
           {p.github && <a className="icon-btn" href={p.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profilim"><Github size={18} /></a>}
           {p.linkedin && <a className="icon-btn" href={p.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profilim"><Linkedin size={18} /></a>}
           <ThemeButton />
@@ -144,6 +137,9 @@ export function Layout({ children }) {
       <Header />
       <main id="icerik">{children}</main>
       <Footer />
+      <CommandPalette />
+      <Toaster />
+      <Effects />
     </>
   );
 }
