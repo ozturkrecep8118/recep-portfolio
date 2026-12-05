@@ -14,11 +14,12 @@ export default function GitHubPage() {
   return (
     <>
       <section className="page-head">
+        <div className="page-glow" aria-hidden="true" />
         <div className="wrap gh-head">
           {gh.profile && <img className="gh-avatar" src={gh.profile.avatar_url} alt="" width="96" height="96" />}
           <div>
-            <p className="mono hero-kicker">// github.com/{user}</p>
-            <h1>GitHub</h1>
+            <p className="mono hero-kicker anim-up">// github.com/{user}</p>
+            <h1 className="anim-up" style={{ '--d': '80ms' }}>GitHub</h1>
             {gh.profile && (
               <p className="gh-stats mono">
                 <span><BookMarked size={14} /> {gh.profile.public_repos} depo</span>

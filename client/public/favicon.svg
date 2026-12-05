@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#F4F0E8"/>
-  <circle cx="26" cy="26" r="16" fill="#FF4F2B"/>
-  <circle cx="38" cy="38" r="16" fill="#2B45F5" style="mix-blend-mode:multiply"/>
-  <rect x="46" y="8" width="10" height="10" fill="#FFC22E"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="g" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8aa4ff"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="#11141b" stroke="url(#g)" stroke-width="1.5"/>
+  <g fill="none" stroke="url(#g)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.5 34V20"/>
+    <path d="M14.5 25.5c0-3.8 2.6-6 6.6-6"/>
+    <circle cx="29.5" cy="27.5" r="6.5"/>
+  </g>
+  <g fill="url(#g)">
+    <circle cx="26.6" cy="14.6" r="1.9"/>
+    <circle cx="32.4" cy="14.6" r="1.9"/>
+  </g>
 </svg>

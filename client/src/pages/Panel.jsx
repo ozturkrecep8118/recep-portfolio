@@ -6,6 +6,7 @@ import {
 import { BASE, DRAFT_KEY, PREVIEW_KEY, REPO } from '../lib/config';
 import { checkAccess, deployStatus, fetchRepos, getSha, loadRemoteContent, saveContent, uploadFile } from '../lib/github';
 import { asset, domainOf, slugify } from '../lib/util';
+import { LogoMark } from '../components/Logo';
 
 const TOKEN_KEY = 'ro-gh-token';
 const TABS = [
@@ -292,6 +293,7 @@ function Connect({ onToken, busy, error }) {
   const newTokenUrl = `https://github.com/settings/personal-access-tokens/new?name=${encodeURIComponent('Portfolyo paneli')}&description=${encodeURIComponent('recep-portfolio içerik paneli')}`;
   return (
     <div className="pconnect">
+      <LogoMark size={52} />
       <h1>İçerik paneli</h1>
       <p>Panel, sitenin içerik dosyasını doğrudan GitHub’daki <code>{REPO.owner}/{REPO.name}</code> deposuna kaydeder. Kaydettiğinizde site otomatik olarak yeniden yayınlanır (yaklaşık 1 dakika).</p>
       <ol className="psteps">
@@ -407,6 +409,7 @@ export default function Panel() {
   return (
     <div className="panel-root">
       <header className="pbar">
+        <LogoMark size={34} animated={false} />
         <div className="pbar-left">
           <strong>İçerik paneli</strong>
           <span className="mono muted"><Github size={13} /> {REPO.owner}/{REPO.name}</span>

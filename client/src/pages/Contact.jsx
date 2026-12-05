@@ -35,10 +35,11 @@ export default function Contact() {
   return (
     <>
       <section className="page-head">
+        <div className="page-glow" aria-hidden="true" />
         <div className="wrap">
-          <p className="mono hero-kicker">// iletişim</p>
-          <h1>İletişim</h1>
-          <p className="hero-summary"><MapPin size={16} /> {p.location}{p.availableText && ` · ${p.availableText}`}</p>
+          <p className="mono hero-kicker anim-up">// iletişim</p>
+          <h1 className="anim-up" style={{ '--d': '80ms' }}>İletişim</h1>
+          <p className="hero-summary anim-up" style={{ '--d': '160ms' }}><MapPin size={16} /> {p.location}{p.availableText && ` · ${p.availableText}`}</p>
         </div>
       </section>
       <section className="section section-tight">

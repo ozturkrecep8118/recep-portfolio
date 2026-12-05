@@ -15,11 +15,13 @@ function Loading() { return <div className="loading" role="status"><span classNa
 
 function Site() {
   const { status } = useContent();
+  const { pathname } = useLocation();
   if (status === 'loading') return <Loading />;
   if (status === 'error') return <div className="loading"><p>İçerik yüklenemedi. Sayfayı yenilemeyi deneyin.</p></div>;
   return (
     <Layout>
       <Suspense fallback={<Loading />}>
+        <div className="page" key={pathname}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/hakkimda" element={<About />} />
@@ -33,6 +35,7 @@ function Site() {
           <Route path="/notlar/:slug" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </div>
       </Suspense>
     </Layout>
   );

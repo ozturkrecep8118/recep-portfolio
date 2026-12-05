@@ -19,7 +19,7 @@ export function asset(p) {
 export function projectImage(project) {
   if (project.image) return asset(project.image);
   if (!project.url) return '';
-  return `https://image.thum.io/get/width/1000/crop/640/noanimate/${project.url}`;
+  return `https://image.thum.io/get/width/1200/crop/750/noanimate/${project.url}`;
 }
 
 export function timeAgo(iso) {

@@ -1,8 +1,10 @@
 import React from 'react';
-import { FileDown } from 'lucide-react';
+import { FileDown, Award, GraduationCap } from 'lucide-react';
 import { useContent } from '../lib/content';
 import { asset, useSeo } from '../lib/util';
+import { SplitText } from '../lib/motion';
 import { Reveal, SectionHead } from '../components/Layout';
+import { SkillCards, Timeline } from './Home';
 
 export default function About() {
   const { content: c } = useContent();
@@ -11,33 +13,23 @@ export default function About() {
   return (
     <>
       <section className="page-head">
+        <div className="page-glow" aria-hidden="true" />
         <div className="wrap about-head">
           <div>
-            <p className="mono hero-kicker">// hakkımda</p>
-            <h1>{p.name}</h1>
-            <p className="hero-headline">{p.title}</p>
-            <p className="hero-summary">{p.summary}</p>
-            {p.cv && <a className="btn" href={asset(p.cv)} download><FileDown size={16} /> Özgeçmişi indir</a>}
+            <p className="mono hero-kicker anim-up">// hakkımda</p>
+            <SplitText as="h1" text={p.name} delay={80} />
+            <p className="hero-headline anim-up" style={{ '--d': '400ms' }}><span className="grad-text">{p.title}</span></p>
+            <p className="hero-summary anim-up" style={{ '--d': '500ms' }}>{p.summary}</p>
+            {p.cv && <a className="btn anim-up" style={{ '--d': '600ms' }} href={asset(p.cv)} download><FileDown size={16} /> Özgeçmişi indir</a>}
           </div>
-          {p.photo && <img className="about-photo" src={asset(p.photo)} alt={`${p.name} portresi`} width="320" height="400" />}
+          {p.photo && <div className="about-photo-wrap anim-up" style={{ '--d': '250ms' }}><div className="about-photo"><img src={asset(p.photo)} alt={`${p.name} portresi`} width="320" height="400" /></div></div>}
         </div>
       </section>
 
       <section className="section">
         <div className="wrap">
           <SectionHead index="01" title="İş deneyimi" />
-          <ol className="timeline">
-            {c.experience.map((e, i) => (
-              <Reveal as="li" key={e.role + e.period} className="tl-item" delay={i * 60}>
-                <span className="mono tl-period">{e.period}</span>
-                <div>
-                  <h3>{e.role}</h3>
-                  <span className="tl-co">{e.company}{e.location && `, ${e.location}`}</span>
-                  <ul className="bullets">{e.points.map(pt => <li key={pt}>{pt}</li>)}</ul>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
+          <Timeline items={c.experience} full />
         </div>
       </section>
 
@@ -46,17 +38,18 @@ export default function About() {
           <div>
             <SectionHead index="02" title="Eğitim" />
             {c.education.map(e => (
-              <div key={e.school + e.degree} className="edu">
+              <Reveal key={e.school + e.degree} className="edu">
+                <GraduationCap size={22} className="edu-ic" />
                 <span className="mono tl-period">{e.period}</span>
                 <h3>{e.degree}</h3>
                 <span className="tl-co">{e.school}</span>
                 {e.detail && <p>{e.detail}</p>}
-              </div>
+              </Reveal>
             ))}
           </div>
           <div>
             <SectionHead index="03" title="Sertifikalar" />
-            <ul className="certs">{c.certificates.map(x => <li key={x}>{x}</li>)}</ul>
+            <ul className="certs">{c.certificates.map((x, i) => <Reveal as="li" key={x} delay={i * 70}><Award size={17} />{x}</Reveal>)}</ul>
           </div>
         </div>
       </section>
@@ -64,15 +57,7 @@ export default function About() {
       <section className="section">
         <div className="wrap">
           <SectionHead index="04" title="Teknik beceriler" />
-          <div className="skills">
-            {c.skills.map(s => (
-              <div key={s.group} className="skill">
-                <h3>{s.group}</h3>
-                {s.note && <p className="muted">{s.note}</p>}
-                <ul className="tags tags-lg">{s.items.map(t => <li key={t}>{t}</li>)}</ul>
-              </div>
-            ))}
-          </div>
+          <SkillCards skills={c.skills} />
         </div>
       </section>
 
